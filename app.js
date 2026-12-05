@@ -1,5 +1,5 @@
 (function(){try{if(!document.getElementById('rsliveDisplayFont')){var l=document.createElement('link');l.id='rsliveDisplayFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';document.head.appendChild(l);}}catch(e){}})();
-/* Rs Live Go v102 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
+/* Rs Live Go v105 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
 (function(){
   try{
     if(window.top!==window.self){document.documentElement.innerHTML='';location.replace("about:blank");return;}
@@ -64,21 +64,21 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
 .subpage-btn .sp-dot{width:7px;height:7px;border-radius:999px;flex-shrink:0}
 .subpage-btn .sp-cnt{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid transparent}
 
-/* Live button - Dark Surface + Red Text + Red Count Badge with White Text */
+/* Live button - Dark Surface + Red Text; Count Badge highlighted strongly when active */
 .subpage-btn[data-page="live"]{background:#0E1117;border-color:#261C20;color:#FF5252}
 .subpage-btn[data-page="live"] .sp-dot{background:#FF3B30}
-.subpage-btn[data-page="live"] .sp-cnt{background:#E53935;color:#FFFFFF;border-color:#FF5252}
-.subpage-btn.active[data-page="live"]{background:#161115;border-color:#5C2329;color:#FF4D4D}
+.subpage-btn[data-page="live"] .sp-cnt{background:#2A1519;color:#FF8A8A;border-color:#4A2229}
+.subpage-btn.active[data-page="live"]{background:#181116;border-color:#FF3B30;color:#FF5A5A}
 .subpage-btn.active[data-page="live"] .sp-dot{background:#FF3B30}
-.subpage-btn.active[data-page="live"] .sp-cnt{background:#FF2E4D;color:#FFFFFF;border-color:#FF6B6B}
+.subpage-btn.active[data-page="live"] .sp-cnt{background:#FF2442;color:#FFFFFF;border-color:#FF9AA8;box-shadow:0 0 0 2px rgba(255,36,66,.28)}
 
-/* Upcoming button - Dark Surface + Green Text + Green Count Badge with White Text */
+/* Upcoming button - Dark Surface + Green Text; Count Badge highlighted strongly when active */
 .subpage-btn[data-page="upcoming"]{background:#0E1117;border-color:#192822;color:#2ED573}
 .subpage-btn[data-page="upcoming"] .sp-dot{background:#00E676}
-.subpage-btn[data-page="upcoming"] .sp-cnt{background:#1B9E5A;color:#FFFFFF;border-color:#2ED573}
-.subpage-btn.active[data-page="upcoming"]{background:#101815;border-color:#22543D;color:#34E781}
+.subpage-btn[data-page="upcoming"] .sp-cnt{background:#12241C;color:#7AE8A8;border-color:#234435}
+.subpage-btn.active[data-page="upcoming"]{background:#101B16;border-color:#00E676;color:#38F287}
 .subpage-btn.active[data-page="upcoming"] .sp-dot{background:#00E676}
-.subpage-btn.active[data-page="upcoming"] .sp-cnt{background:#00C853;color:#FFFFFF;border-color:#69F0AE}
+.subpage-btn.active[data-page="upcoming"] .sp-cnt{background:#00C853;color:#FFFFFF;border-color:#A5F8C5;box-shadow:0 0 0 2px rgba(0,200,83,.28)}
 
 /* SEARCH BAR */
 #searchOverlay{display:none;position:fixed;top:0;left:0;right:0;z-index:6000;background:var(--bg-main);height:64px;padding:10px 12px;align-items:center;gap:8px;border-bottom:1px solid var(--border-subtle)}
@@ -788,10 +788,10 @@ function normalizeMatch(r){
   }
   if(!m.teamA) m.teamA=m.name;
   if(!m.teamB) m.teamB='';
-  const logoKeysA=['teamAFlag','teamA_flag','teamA_logo','teamALogo','team1_logo','team1Logo','team1_flag','team1Flag','logoA','logo1','homeLogo','home_logo'];
-  const logoKeysB=['teamBFlag','teamB_flag','teamB_logo','teamBLogo','team2_logo','team2Logo','team2_flag','team2Flag','logoB','logo2','awayLogo','away_logo'];
-  m.teamALogo=pickLogoUrl(info,logoKeysA)||pickLogoUrl(r,logoKeysA);
-  m.teamBLogo=pickLogoUrl(info,logoKeysB)||pickLogoUrl(r,logoKeysB);
+  const logoKeysA=['teamAFlag','teamA_flag','teamA_logo','teamALogo','team1_logo','team1Logo','team1_flag','team1Flag','team1Badge','team1_badge','logoA','logo1','homeLogo','home_logo','homeBadge','home_badge','strTeamBadge','badge1','badgeA','flag1','flagA'];
+  const logoKeysB=['teamBFlag','teamB_flag','teamB_logo','teamBLogo','team2_logo','team2Logo','team2_flag','team2Flag','team2Badge','team2_badge','logoB','logo2','awayLogo','away_logo','awayBadge','away_badge','strTeam2Badge','badge2','badgeB','flag2','flagB'];
+  m.teamALogo=pickLogoUrl(info,logoKeysA)||pickLogoUrl(r,logoKeysA)||pickLogoUrl(r.team1||r.home,{logo:['logo','flag','badge','img','image','url']});
+  m.teamBLogo=pickLogoUrl(info,logoKeysB)||pickLogoUrl(r,logoKeysB)||pickLogoUrl(r.team2||r.away,{logo:['logo','flag','badge','img','image','url']});
   m.matchType=r.Category||r.category||r.matchType||info.category||'Cricket';
   m.category=m.matchType;
   m.venue=String(r.venue||info.venue||r.stadium||'').trim();
@@ -841,6 +841,33 @@ function getInitials(name){
   if(words.length>=2) return (words[0][0]+words[1][0]).toUpperCase();
   return clean.slice(0,2).toUpperCase();
 }
+const _TEAM_LOGO_CACHE = {};
+function normalizeLogoSrc(url){
+  let u = String(url||'').trim();
+  if(!u) return '';
+  if(u.startsWith('//')) u = 'https:' + u;
+  else if(u.startsWith('http://')) u = 'https://' + u.slice(7);
+  return u;
+}
+function resolveTeamLogoAsync(teamName, onFound){
+  const key = normName(teamName);
+  if(!key || key.length < 2) return;
+  if(_TEAM_LOGO_CACHE[key]){
+    if(_TEAM_LOGO_CACHE[key] !== '__NONE__') onFound(_TEAM_LOGO_CACHE[key]);
+    return;
+  }
+  fetchWithTimeout('https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=' + encodeURIComponent(teamName.trim()), 4500)
+    .then(r => r.json())
+    .then(d => {
+      const t = Array.isArray(d?.teams) && d.teams[0];
+      const badge = normalizeLogoSrc(t?.strTeamBadge || t?.strTeamLogo || '');
+      _TEAM_LOGO_CACHE[key] = badge || '__NONE__';
+      if(badge) onFound(badge);
+    })
+    .catch(() => {
+      _TEAM_LOGO_CACHE[key] = '__NONE__';
+    });
+}
 function teamNode(name,logo){
   const w=document.createElement('div');
   w.className='match-team';
@@ -851,28 +878,58 @@ function teamNode(name,logo){
   fb.className='team-fallback';
   fb.textContent=getInitials(ln);
   box.appendChild(fb);
-  if(logo){
-    const img=document.createElement('img');
-    img.alt=ln;
-    img.referrerPolicy='no-referrer';
-    img.style.display='none';
-    img.onload=function(){
-      if(this.naturalWidth>0){
-        fb.style.display='none';
-        this.style.display='block';
+  const attachImg = (srcUrl) => {
+    const cleanUrl = normalizeLogoSrc(srcUrl);
+    if(!cleanUrl) return;
+    let img = box.querySelector('img');
+    if(!img){
+      img = document.createElement('img');
+      img.alt = ln;
+      img.referrerPolicy = 'no-referrer';
+      img.style.display = 'none';
+      box.appendChild(img);
+    }
+    img.dataset.origSrc = cleanUrl;
+    delete img.dataset.proxied;
+    img.onload = function(){
+      if(this.naturalWidth > 0){
+        fb.style.display = 'none';
+        this.style.display = 'block';
       }
     };
-    img.onerror=function(){
+    img.onerror = function(){
       if(!this.dataset.proxied){
-        this.dataset.proxied='1';
-        this.src='https://wsrv.nl/?url='+encodeURIComponent(logo)+'&w=92&h=92&fit=contain';
+        this.dataset.proxied = '1';
+        this.src = 'https://wsrv.nl/?url=' + encodeURIComponent(this.dataset.origSrc) + '&w=92&h=92&fit=contain';
         return;
       }
       this.remove();
-      fb.style.display='flex';
+      fb.style.display = 'flex';
+      resolveTeamLogoAsync(ln, (foundBadge) => {
+        if(!box.querySelector('img')){
+          const fImg = document.createElement('img');
+          fImg.alt = ln;
+          fImg.referrerPolicy = 'no-referrer';
+          fImg.onload = function(){
+            if(this.naturalWidth > 0){
+              fb.style.display = 'none';
+              this.style.display = 'block';
+            }
+          };
+          fImg.onerror = function(){ this.remove(); fb.style.display = 'flex'; };
+          fImg.src = 'https://wsrv.nl/?url=' + encodeURIComponent(foundBadge) + '&w=92&h=92&fit=contain';
+          box.appendChild(fImg);
+        }
+      });
     };
-    img.src=logo;
-    box.appendChild(img);
+    img.src = cleanUrl;
+  };
+  if(logo){
+    attachImg(logo);
+  }else{
+    resolveTeamLogoAsync(ln, (foundBadge) => {
+      if(!box.querySelector('img')) attachImg(foundBadge);
+    });
   }
   const lb=document.createElement('b');
   lb.textContent=ln;
