@@ -124,7 +124,7 @@ textarea{min-height:75px;resize:vertical}
 </style>
 </head>
 <body>
-<div class="sync" id="syncBar">☁️ Worker & GitHub এ সিঙ্ক হচ্ছে...</div>
+<div class="sync" id="syncBar">☁️ Cloudflare Worker এ সিঙ্ক হচ্ছে...</div>
 <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
 <div id="login"><div class="box">
 <div class="logo">RsLive <i>Go</i></div><div class="tag">PREMIUM ADMIN • V2.3 WORKER SYNC</div>
@@ -149,7 +149,7 @@ textarea{min-height:75px;resize:vertical}
 <div class="menu-label">SYSTEM</div>
 <button class="nav-btn" data-tab="featured" onclick="showTab('featured',this)"><span class="ico">⭐</span>Featured Live</button>
 <button class="nav-btn" data-tab="ads" onclick="showTab('ads',this)"><span class="ico">💰</span>Ads & SEO</button>
-<button class="nav-btn" data-tab="github" onclick="showTab('github',this)"><span class="ico">🔑</span>Worker & GitHub</button>
+<button class="nav-btn" data-tab="github" onclick="showTab('github',this)"><span class="ico">⚡</span>Cloudflare Worker</button>
 <button class="nav-btn" data-tab="settings" onclick="showTab('settings',this)"><span class="ico">⚙️</span>Settings & Backup</button>
 <div class="foot">
 <div class="user-box"><div class="av">A</div><div><b>Admin</b><span>● Connected - Worker Live</span></div></div>
@@ -179,16 +179,11 @@ textarea{min-height:75px;resize:vertical}
 </div>
 <div class="tab" id="tab-github">
 <div class="grid2">
-<div class="card"><h2>⚡ 1. Worker Endpoint <span class="tag">AUTO</span></h2><p class="desc">মেইন সাইট এবং অ্যাডমিন প্যানেল এই Worker থেকে কনফিগ লোড নেয়</p>
+<div class="card"><h2>⚡ Cloudflare Worker Config <span class="tag">LIVE SYNC</span></h2><p class="desc">মেইন সাইট এবং অ্যাডমিন প্যানেল সরাসরি এই Cloudflare Worker (KV) থেকে কনফিগ পড়ে ও সেভ করে</p>
 <label>Worker Config URL</label><input id="workerUrl" value="https://rslive.bestiptv-pro.workers.dev/">
-<div class="worker-pill" id="workerStatusPill">● Worker Connected</div>
-<button class="btn btn-block" style="margin-top:12px" onclick="saveWorkerUrl()">💾 Save Worker URL & Reload</button></div>
-<div class="card"><h2>🔑 2. GitHub Write Setup <span class="tag">১ বারই</span></h2><p class="desc">Worker যে GitHub ফাইল থেকে পড়ে, সেখানে সরাসরি আপডেট পাঠাতে</p>
-<label>GitHub Token</label><input id="ghToken" type="password" placeholder="ghp_...">
-<div class="row"><div><label>Owner</label><input id="ghOwner" placeholder="Repository Owner"></div><div><label>Repo</label><input id="ghRepo" placeholder="Repository Name"></div></div>
-<div class="row"><div><label>Branch</label><input id="ghBranch" value="main"></div><div><label>File Path</label><input id="ghPath" value="data/config.json"></div></div>
-<div class="item"><b>Repo</b><small id="ghRepoInfo">—</small></div>
-<button class="btn btn-block" onclick="saveKeys()">🔑 Save & Load</button></div>
+<label>Worker Admin PIN (যদি Worker-এ সেট করা থাকে)</label><input id="workerPin" type="password" placeholder="Optional X-Admin-Pin">
+<div class="worker-pill" id="workerStatusPill">● https://rslive.bestiptv-pro.workers.dev/</div>
+<button class="btn btn-block" style="margin-top:12px" onclick="saveWorkerUrl()">💾 Save Worker Settings & Reload</button></div>
 </div></div>
 <div class="tab" id="tab-general">
 <div class="grid2">
@@ -379,9 +374,9 @@ textarea{min-height:75px;resize:vertical}
 <script>
 const DEFAULT_WORKER_URL='https://rslive.bestiptv-pro.workers.dev/';
 let WORKER_URL=localStorage.getItem('rslive_worker_url')||DEFAULT_WORKER_URL;
-let GH={token:localStorage.getItem('rslive_gh_token')||'',owner:localStorage.getItem('rslive_gh_owner')||'',repo:localStorage.getItem('rslive_gh_repo')||'',branch:localStorage.getItem('rslive_gh_branch')||'main',path:localStorage.getItem('rslive_gh_path')||'data/config.json'};
+let WORKER_PIN=localStorage.getItem('rslive_worker_pin')||'';
 let CLOUD={siteName:'RS LIVE GO',tagline:'LIVE TV • BANGLADESH',telegram:'https://t.me/RsLiveGo',whatsapp:'',searchPh:'Search channels...',searchOn:true,proxyUrl:'',notice:'',showNotice:false,featName:'',featUrl:'',featDrm:'',featLicense:'',featKeyId:'',featKey:'',featToken:'',showFeat:false,playlists:[],notis:[],matches:[],reports:[],eventsMode:true,tvMode:false,autoQuality:true,quality:'auto',telePopup:true,themeColor:'#FF7A00',bgColor:'#090C10',logoUrl:'',aboutText:'',footerText:'',heroTitle:'',heroSub:'',showHero:true,showLiveSec:true,showChanSec:true,showTrend:true,autoPlay:true,fullBtn:true,waterMark:true,waterText:'RS LIVE GO',popupTitle:'',popupBtn:'',adsOn:false,adImg:'',adLink:'',seoTitle:'',seoDesc:'',seoKey:'',gaId:'G-WFG156QL5T'};
-let FILE_SHA=''; let matchFilter='all';
+let matchFilter='all';
 
 function toggleSw(el){ el.classList.toggle('on'); if(navigator.vibrate) navigator.vibrate(10); }
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3000)}
@@ -400,7 +395,7 @@ function showTab(id,btn){
   const tab=document.getElementById('tab-'+id); if(tab) tab.classList.add('active');
   if(btn) btn.classList.add('active');
   document.querySelector(`.nav-btn[data-tab="${id}"]`)?.classList.add('active');
-  const titles={dashboard:'Worker Config Live Sync • সব আপডেট সাথে সাথে মেইন সাইটে যাবে',general:'Site Info / Search / Modes',appearance:'Theme / Logo / Background',home:'Home Sections ON/OFF',playlist:'Playlist Add / Edit',match:'Match Add / Edit / Live',player:'Player Settings & Quality',notice:'Notice & Popup',noti:'Notification পাঠাও',reports:'User Reports',featured:'Featured Live',ads:'Ads & SEO',github:'Worker & GitHub Connection',settings:'Security / Backup'};
+  const titles={dashboard:'Worker Config Live Sync • সব আপডেট সাথে সাথে মেইন সাইটে যাবে',general:'Site Info / Search / Modes',appearance:'Theme / Logo / Background',home:'Home Sections ON/OFF',playlist:'Playlist Add / Edit',match:'Match Add / Edit / Live',player:'Player Settings & Quality',notice:'Notice & Popup',noti:'Notification পাঠাও',reports:'User Reports',featured:'Featured Live',ads:'Ads & SEO',github:'Cloudflare Worker Connection',settings:'Security / Backup'};
   document.getElementById('topSub').textContent=titles[id]||'';
   toggleSidebar(false); window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -416,54 +411,40 @@ if(sessionStorage.getItem('rslive_admin')==='1'){
   setTimeout(()=>loadConfigSmart(false),100);
 }
 function logout(){sessionStorage.removeItem('rslive_admin');location.reload()}
-function changePass(){const p=document.getElementById('newPass').value.trim();if(p.length<4) return toast('Password কমপক্ষে ৪ অক্ষর');localStorage.setItem('rslive_admin_pass',p);toast('Password Changed ✅')}
-function toggleTokenView(){const el=document.getElementById('ghToken');el.type=el.type==='password'?'text':'password'}
-function toB64(s){return btoa(unescape(encodeURIComponent(s)))} function fromB64(b){return decodeURIComponent(escape(atob(b)))}
 
-function syncGhInfoLabel(){
-  const el=document.getElementById('ghRepoInfo');
-  if(el){
-    if(GH.owner && GH.repo) el.textContent=`${GH.owner} / ${GH.repo} (${GH.branch||'main'} → ${GH.path||'data/config.json'})`;
-    else el.textContent='GitHub Owner & Repo সেট করা হয়নি';
+let tokenHidden = true;
+function toggleTokenView(){
+  tokenHidden = !tokenHidden;
+  const fields = ['workerPin','featToken','featKey','featKeyId'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.type = tokenHidden ? 'password' : 'text';
+  });
+  if (typeof toast === 'function') {
+    toast(tokenHidden ? '🔒 Tokens Hidden' : '👁️ Tokens Visible');
   }
+}
+
+function changePass(){const p=document.getElementById('newPass').value.trim();if(p.length<4) return toast('Password কমপক্ষে ৪ অক্ষর');localStorage.setItem('rslive_admin_pass',p);toast('Password Changed ✅')}
+function syncWorkerLabel(){
   const wp=document.getElementById('workerStatusPill');
   if(wp) wp.textContent='● '+WORKER_URL;
 }
 function fillKeysUI(){
   if(document.getElementById('workerUrl')) document.getElementById('workerUrl').value=WORKER_URL;
-  document.getElementById('ghToken').value=GH.token;
-  document.getElementById('ghOwner').value=GH.owner;
-  document.getElementById('ghRepo').value=GH.repo;
-  document.getElementById('ghBranch').value=GH.branch;
-  document.getElementById('ghPath').value=GH.path;
-  syncGhInfoLabel();
+  if(document.getElementById('workerPin')) document.getElementById('workerPin').value=WORKER_PIN;
+  syncWorkerLabel();
 }
 fillKeysUI();
 
 function saveWorkerUrl(){
   const u=document.getElementById('workerUrl').value.trim()||DEFAULT_WORKER_URL;
   WORKER_URL=u.endsWith('/')?u:u+'/';
+  WORKER_PIN=(document.getElementById('workerPin')?.value||'').trim();
   localStorage.setItem('rslive_worker_url',WORKER_URL);
-  syncGhInfoLabel();
-  toast('Worker URL Saved ✅');
-  loadConfigSmart(true);
-}
-
-function saveKeys(){
-  GH.token=document.getElementById('ghToken').value.trim();
-  GH.owner=document.getElementById('ghOwner').value.trim();
-  GH.repo=document.getElementById('ghRepo').value.trim();
-  GH.branch=document.getElementById('ghBranch').value.trim()||'main';
-  GH.path=document.getElementById('ghPath').value.trim()||'data/config.json';
-  if(!GH.token||!GH.owner||!GH.repo) return toast('Token + Owner + Repo দাও');
-  localStorage.setItem('rslive_gh_token',GH.token);
-  localStorage.setItem('rslive_gh_owner',GH.owner);
-  localStorage.setItem('rslive_gh_repo',GH.repo);
-  localStorage.setItem('rslive_gh_branch',GH.branch);
-  localStorage.setItem('rslive_gh_path',GH.path);
-  FILE_SHA='';
-  syncGhInfoLabel();
-  toast('Keys Saved ✅');
+  localStorage.setItem('rslive_worker_pin',WORKER_PIN);
+  syncWorkerLabel();
+  toast('Worker Settings Saved ✅');
   loadConfigSmart(true);
 }
 
@@ -480,49 +461,26 @@ async function loadFromWorker(){
   try{localStorage.setItem('rslive_config',JSON.stringify(CLOUD))}catch(e){}
 }
 
-async function loadFromGitHub(silent=false){
-  if(!GH.token||!GH.owner||!GH.repo){
-    if(!silent) toast('আগে GitHub Keys + Owner + Repo দাও');
-    return false;
-  }
-  const url=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}?ref=${GH.branch}`;
-  const r=await fetch(url,{headers:{'Authorization':'Bearer '+GH.token,'Accept':'application/vnd.github.v3+json'}});
-  if(!r.ok) throw new Error('GitHub Load Failed '+r.status);
-  const j=await r.json();
-  FILE_SHA=j.sha;
-  const parsed=JSON.parse(fromB64(j.content.replace(/\n/g,'')));
-  CLOUD={...CLOUD,...parsed};
-  if(!Array.isArray(CLOUD.reports)) CLOUD.reports=[];
-  return true;
-}
-
 async function loadConfigSmart(showNotice=true){
   const bar=document.getElementById('syncBar');
-  if(showNotice){bar.style.display='block';bar.textContent='☁️ Worker থেকে কনফিগ লোড হচ্ছে...';}
+  if(showNotice){bar.style.display='block';bar.textContent='☁️ Cloudflare Worker থেকে কনফিগ লোড হচ্ছে...';}
   let loadedFromWorker=false;
   try{
     await loadFromWorker();
     loadedFromWorker=true;
     if(document.getElementById('stSync')) document.getElementById('stSync').textContent='Worker';
     if(document.getElementById('stSyncSub')) document.getElementById('stSyncSub').textContent='● Live Synced';
-  }catch(e){}
-
-  if(GH.token && GH.owner && GH.repo){
+  }catch(e){
     try{
-      if(!loadedFromWorker){
-        await loadFromGitHub(true);
-      }else{
-        const url=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}?ref=${GH.branch}`;
-        const r=await fetch(url,{headers:{'Authorization':'Bearer '+GH.token,'Accept':'application/vnd.github.v3+json'}});
-        if(r.ok){ const j=await r.json(); FILE_SHA=j.sha; }
-      }
-    }catch(e){}
+      const cached=JSON.parse(localStorage.getItem('rslive_config')||'null');
+      if(cached && typeof cached==='object') CLOUD={...CLOUD,...cached};
+    }catch(_){}
   }
 
   fillUI();
   if(showNotice){
     bar.style.display='none';
-    toast(loadedFromWorker?'✅ Worker Config Loaded':'⚠️ Local/GitHub Config Loaded');
+    toast(loadedFromWorker?'✅ Worker Config Loaded':'⚠️ Worker লোড ব্যর্থ হয়েছে, Local ক্যাশ দেখানো হচ্ছে');
   }
 }
 
@@ -531,41 +489,20 @@ async function publishAll(msg){
 
   const bar=document.getElementById('syncBar');
   bar.style.display='block';
-  bar.textContent='☁️ Worker & GitHub এ আপলোড হচ্ছে...';
-  let pushed=false;
+  bar.textContent='☁️ Cloudflare Worker এ সেভ হচ্ছে...';
 
   try{
     const headers={'Content-Type':'application/json'};
-    if(GH.token) headers['Authorization']='Bearer '+GH.token;
+    if(WORKER_PIN) headers['X-Admin-Pin']=WORKER_PIN;
     const wr=await fetch(WORKER_URL,{method:'POST',headers,body:JSON.stringify(CLOUD)});
-    if(wr.ok) pushed=true;
-  }catch(e){}
-
-  if(GH.token && GH.owner && GH.repo){
-    try{
-      if(!FILE_SHA){
-        const checkUrl=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}?ref=${GH.branch}`;
-        const cr=await fetch(checkUrl,{headers:{'Authorization':'Bearer '+GH.token,'Accept':'application/vnd.github.v3+json'}});
-        if(cr.ok){ const cj=await cr.json(); FILE_SHA=cj.sha; }
-      }
-      const url=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
-      const body={message:msg||'Update RsLive Go',content:toB64(JSON.stringify(CLOUD,null,2)),branch:GH.branch};
-      if(FILE_SHA) body.sha=FILE_SHA;
-      const r=await fetch(url,{method:'PUT',headers:{'Authorization':'Bearer '+GH.token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},body:JSON.stringify(body)});
-      const j=await r.json();
-      if(!r.ok) throw new Error(j.message||'GitHub Push Failed');
-      FILE_SHA=j.content.sha;
-      pushed=true;
-    }catch(e){
-      bar.style.display='none';
-      toast('❌ '+e.message);
-      return;
-    }
+    const resData=await wr.json().catch(()=>({}));
+    if(!wr.ok || resData.ok===false) throw new Error(resData.error||('Worker Save Failed '+wr.status));
+    bar.style.display='none';
+    toast('✅ Published! মেইন সাইটে আপডেট হয়ে গেছে');
+  }catch(e){
+    bar.style.display='none';
+    toast('❌ '+e.message);
   }
-
-  bar.style.display='none';
-  if(pushed) toast('✅ Published! মেইন সাইটে আপডেট হয়ে গেছে');
-  else toast('⚠️ GitHub Setup ট্যাবে Token/Owner/Repo দাও');
 }
 
 function fillUI(){
@@ -636,7 +573,7 @@ function fillUI(){
   if($('plCount')) $('plCount').textContent=(CLOUD.playlists||[]).length;
   if($('matchCount')) $('matchCount').textContent=(CLOUD.matches||[]).length;
 
-  syncGhInfoLabel();
+  syncWorkerLabel();
   renderPl();renderNoti();renderMatch();renderRecent();renderReports();
 }
 
