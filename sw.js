@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rslive-go-v100';
+const CACHE_NAME = 'rslive-go-v101';
 const CONFIG_WORKER_HOST = 'rslive.bestiptv-pro.workers.dev';
 
 const STATIC_ASSETS = [
@@ -37,7 +37,6 @@ function isLiveStreamOrConfig(url) {
   if (
     url.hostname.includes(CONFIG_WORKER_HOST) ||
     url.hostname.includes('workers.dev') ||
-    url.hostname.includes('githubusercontent.com') ||
     url.hostname.includes('allorigins.win') ||
     url.hostname.includes('codetabs.com') ||
     url.hostname.includes('corsproxy.io')
@@ -71,7 +70,6 @@ self.addEventListener('fetch', (event) => {
 
   if (!url.protocol.startsWith('http')) return;
 
-  // লাইভ কনফিগ, প্লেলিস্ট, ম্যাচ ও স্ট্রিম সবসময় ফ্রেশ ফেচ হবে
   if (isLiveStreamOrConfig(url)) {
     event.respondWith(
       fetch(new Request(req, { cache: 'no-store' }))
@@ -80,7 +78,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // অ্যাপ শেল ও স্ট্যাটিক ফাইলের জন্য Network First, ব্যর্থ হলে Cache
   event.respondWith(
     fetch(req)
       .then((res) => {
