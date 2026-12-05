@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rslive-go-v102';
+const CACHE_NAME = 'rslive-go-v102;
 const CONFIG_WORKER_HOST = 'rslive.bestiptv-pro.workers.dev';
 
 const STATIC_ASSETS = [
@@ -30,10 +30,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// ===== v107 FIX: লোগো / API কে SW ছুঁবেই না =====
+function shouldBypassSW(url) {
+  const host = url.hostname.toLowerCase();
+  const href = url.href.toLowerCase();
+  if (
+    host.includes('thesportsdb.com') ||
+    host.includes('upload.wikimedia.org') ||
+    host.includes('espncdn.com') ||
+    host.includes('wsrv.nl') ||
+    host.includes('i.postimg.cc') ||
+    host.includes('images.weserv.nl') ||
+    host.includes('logo.clearbit.com') ||
+    href.includes('strTeamBadge') ||
+    href.includes('/teamlogos/')
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function isLiveStreamOrConfig(url) {
   const href = url.href.toLowerCase();
   const pathname = url.pathname.toLowerCase();
-
   if (
     url.hostname.includes(CONFIG_WORKER_HOST) ||
     url.hostname.includes('workers.dev') ||
@@ -43,7 +62,6 @@ function isLiveStreamOrConfig(url) {
   ) {
     return true;
   }
-
   return (
     pathname.endsWith('.m3u') ||
     pathname.endsWith('.m3u8') ||
@@ -60,15 +78,14 @@ function isLiveStreamOrConfig(url) {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   let url;
-  try {
-    url = new URL(req.url);
-  } catch (e) {
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (!url.protocol.startsWith('http')) return;
+
+  // লোগো / API - SW বাইপাস
+  if (shouldBypassSW(url)) {
     return;
   }
-
-  if (!url.protocol.startsWith('http')) return;
 
   if (isLiveStreamOrConfig(url)) {
     event.respondWith(
@@ -77,6 +94,8 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  const isNavigation = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
 
   event.respondWith(
     fetch(req)
@@ -87,7 +106,13 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+      .catch(() => {
+        return caches.match(req).then((cached) => {
+          if (cached) return cached;
+          if (isNavigation) return caches.match('./index.html');
+          return new Response('', { status: 404, statusText: 'Not Found' });
+        });
+      })
   );
 });
 
