@@ -1,5 +1,5 @@
 (function(){try{if(!document.getElementById('rsliveDisplayFont')){var l=document.createElement('link');l.id='rsliveDisplayFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';document.head.appendChild(l);}}catch(e){}})();
-/* Rs Live Go v102 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
+/* Rs Live Go v104 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
 (function(){
   try{
     if(window.top!==window.self){document.documentElement.innerHTML='';location.replace("about:blank");return;}
@@ -64,21 +64,21 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
 .subpage-btn .sp-dot{width:7px;height:7px;border-radius:999px;flex-shrink:0}
 .subpage-btn .sp-cnt{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid transparent}
 
-/* Live button - Dark Surface + Red Text */
+/* Live button - Dark Surface + Red Text + Red Count Badge with White Text */
 .subpage-btn[data-page="live"]{background:#0E1117;border-color:#261C20;color:#FF5252}
 .subpage-btn[data-page="live"] .sp-dot{background:#FF3B30}
-.subpage-btn[data-page="live"] .sp-cnt{background:#181216;color:#FF6B6B;border-color:#331D22}
+.subpage-btn[data-page="live"] .sp-cnt{background:#E53935;color:#FFFFFF;border-color:#FF5252}
 .subpage-btn.active[data-page="live"]{background:#161115;border-color:#5C2329;color:#FF4D4D}
 .subpage-btn.active[data-page="live"] .sp-dot{background:#FF3B30}
-.subpage-btn.active[data-page="live"] .sp-cnt{background:#241418;color:#FF7A7A;border-color:#5C2329}
+.subpage-btn.active[data-page="live"] .sp-cnt{background:#FF2E4D;color:#FFFFFF;border-color:#FF6B6B}
 
-/* Upcoming button - Dark Surface + Green Text */
+/* Upcoming button - Dark Surface + Green Text + Green Count Badge with White Text */
 .subpage-btn[data-page="upcoming"]{background:#0E1117;border-color:#192822;color:#2ED573}
 .subpage-btn[data-page="upcoming"] .sp-dot{background:#00E676}
-.subpage-btn[data-page="upcoming"] .sp-cnt{background:#111916;color:#4CE08A;border-color:#1E362B}
+.subpage-btn[data-page="upcoming"] .sp-cnt{background:#1B9E5A;color:#FFFFFF;border-color:#2ED573}
 .subpage-btn.active[data-page="upcoming"]{background:#101815;border-color:#22543D;color:#34E781}
 .subpage-btn.active[data-page="upcoming"] .sp-dot{background:#00E676}
-.subpage-btn.active[data-page="upcoming"] .sp-cnt{background:#15241E;color:#69F0AE;border-color:#22543D}
+.subpage-btn.active[data-page="upcoming"] .sp-cnt{background:#00C853;color:#FFFFFF;border-color:#69F0AE}
 
 /* SEARCH BAR */
 #searchOverlay{display:none;position:fixed;top:0;left:0;right:0;z-index:6000;background:var(--bg-main);height:64px;padding:10px 12px;align-items:center;gap:8px;border-bottom:1px solid var(--border-subtle)}
@@ -342,7 +342,7 @@ body.view-compact .card p{font-size:12px;text-align:center;-webkit-line-clamp:1}
 <div class="set-row" id="whatsappRow" style="display:none"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div><span>WhatsApp</span></div>
 <div class="set-row" id="aboutRow"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="1" fill="#fff" stroke="none"/></svg></div><span>About</span><span class="arrow">›</span></div>
 </div></div>
-<div id="aboutOverlay"><div class="about-head"><button class="set-back" id="aboutBackBtn"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>About</h2></div><div class="about-body"><div class="about-logo"><img id="aboutLogoImg" src=""></div><h1 id="aboutSiteName">RS <i>LIVE</i> GO</h1><div class="ver">Version 2.3</div><div class="about-info"><b>Developed By : RsLive Team</b><span id="aboutCustomText">App : Rs Live Go</span><span>Dhaka, Bangladesh</span></div><div class="about-thanks"><b>Thanks for using Rs Live Go.</b><p>Join Telegram for updates & support.</p></div><button class="about-btn" id="aboutTeleBtn">Join our Telegram</button><button class="about-btn" id="aboutShareBtn">Share this app</button><div class="about-copy" id="aboutCopyText">© 2026 Rs Live Go. All rights reserved.</div></div></div>
+<div id="aboutOverlay"><div class="about-head"><button class="set-back" id="aboutBackBtn"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>About</h2></div><div class="about-body"><div class="about-logo"><img id="aboutLogoImg" src="https://i.postimg.cc/8zt8qftS/rslivego.png" alt="Rs Live Go Logo" onerror="this.onerror=null;this.src='https://i.postimg.cc/hvk9Sqqf/rsgo.png';"></div><h1 id="aboutSiteName">RS <i>LIVE</i> GO</h1><div class="ver">Version 2.3</div><div class="about-info"><b>Developed By : Rs Live Team</b><span id="aboutCustomText">App : Rs Live Go</span><span>Dhaka, Bangladesh</span></div><div class="about-thanks"><b>Thanks for using Rs Live Go.</b><p>Join Telegram for updates & support.</p></div><button class="about-btn" id="aboutTeleBtn">Join our Telegram</button><button class="about-btn" id="aboutShareBtn">Share this app</button><div class="about-copy" id="aboutCopyText">© 2026 Rs Live Go. All rights reserved.</div></div></div>
 <a class="tele" id="teleBtn" href="https://t.me/RsLiveGo" target="_blank" rel="noopener"></a>
 <nav id="bottomNav"><button class="bnav active" id="navEvents" onclick="switchTab('events')"><span class="b-ico"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M8 6H5a3 3 0 003 5M16 6h3a3 3 0 01-3 5"/><path d="M12 13v4M8 20h8M10 17h4"/></svg></span><span class="b-txt">Events</span></button><button class="bnav" id="navHome" onclick="switchTab('home')"><span class="b-ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="b-txt">Home</span></button><button class="bnav" id="navCategory" onclick="switchTab('category')"><span class="b-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="b-txt">Categories</span></button></nav>
 `;
@@ -508,13 +508,40 @@ function applyCloudUI(){
     document.getElementById('taglineEl').textContent=CFG.tagline||'LIVE TV • BANGLADESH';
     document.getElementById('teleBtn').href=CFG.telegram||'https://t.me/RsLiveGo';
 
+    const attachLogoFallback=(imgEl, primaryUrl, fallbackUrl)=>{
+      if(!imgEl) return;
+      const target=primaryUrl||fallbackUrl||ABOUT_LOGO_URL;
+      imgEl.referrerPolicy='no-referrer';
+      imgEl.onerror=function(){
+        if(!this.dataset.fb1 && fallbackUrl && this.src!==fallbackUrl){
+          this.dataset.fb1='1';
+          this.src=fallbackUrl;
+          return;
+        }
+        if(!this.dataset.fb2 && target){
+          this.dataset.fb2='1';
+          this.src='https://wsrv.nl/?url='+encodeURIComponent(target)+'&w=180&h=180&fit=contain';
+          return;
+        }
+        this.onerror=null;
+        if(imgEl.id==='headerLogoImg') imgEl.style.display='none';
+      };
+      imgEl.src=target;
+    };
     const hLogo=document.getElementById('headerLogoImg');
     if(hLogo){
-      if(CFG.logoUrl){hLogo.src=CFG.logoUrl;hLogo.style.display='block';}
-      else{hLogo.style.display='none';}
+      if(CFG.logoUrl){
+        hLogo.style.display='block';
+        attachLogoFallback(hLogo, CFG.logoUrl, ABOUT_LOGO_URL);
+      }else{
+        hLogo.style.display='none';
+      }
     }
     const aLogo=document.getElementById('aboutLogoImg');
-    if(aLogo) aLogo.src=CFG.logoUrl||ABOUT_LOGO_URL;
+    if(aLogo){
+      aLogo.style.display='block';
+      attachLogoFallback(aLogo, CFG.logoUrl||ABOUT_LOGO_URL, DEFAULT_CAT_LOGO);
+    }
 
     if(CFG.aboutText){
       const ac=document.getElementById('aboutCustomText');
@@ -1308,6 +1335,7 @@ function initApp(){
     const aboutRow=document.getElementById('aboutRow');if(aboutRow)aboutRow.onclick=()=>{
       document.getElementById('settingsOverlay').classList.remove('open');
       unregisterBackHandler('settings');
+      applyCloudUI();
       document.getElementById('aboutOverlay').classList.add('open');
       registerBackHandler('about',closeAboutOverlay);
     };
