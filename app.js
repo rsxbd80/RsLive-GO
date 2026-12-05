@@ -945,9 +945,10 @@ async function getPlaylistsFromSW(){
   const remote=Array.isArray(CFG.playlists)?CFG.playlists.filter(p=>p&&typeof p.url==='string'&&p.url.trim()):[];
   if(remote.length)return remote;
   try{
-    const r=await fetchWithTimeout('/api/playlists?t='+Date.now(),7000);
+    const r=await fetchWithTimeout('./config.json?t='+Date.now(),7000);
     const d=await r.json();
-    if(Array.isArray(d)&&d.length)return d.filter(p=>p&&typeof p.url==='string'&&p.url.trim());
+    const localList=Array.isArray(d?.playlists)?d.playlists.filter(p=>p&&typeof p.url==='string'&&p.url.trim()):[];
+    if(localList.length)return localList;
   }catch(e){}
   return remote;
 }
