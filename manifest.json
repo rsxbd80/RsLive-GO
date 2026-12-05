@@ -1,0 +1,74 @@
+{
+  "name": "Rs Live Go",
+  "short_name": "Rs Live Go",
+  "description": "Rs Live Go - Live TV, Sports & Events - Bangladesh",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090C10",
+  "theme_color": "#090C10",
+  "lang": "bn",
+  "dir": "ltr",
+  "categories": [
+    "entertainment",
+    "sports",
+    "news"
+  ],
+  "display_override": [
+    "standalone",
+    "browser"
+  ],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/hvk9Sqqf/rsgo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/hvk9Sqqf/rsgo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/hvk9Sqqf/rsgo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live Events",
+      "short_name": "Events",
+      "description": "Live & Upcoming Matches",
+      "url": "./?tab=events",
+      "icons": [
+        {
+          "src": "https://i.postimg.cc/hvk9Sqqf/rsgo.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "All TV Channels",
+      "short_name": "All TV",
+      "description": "All Live TV Channels",
+      "url": "./?tab=home",
+      "icons": [
+        {
+          "src": "https://i.postimg.cc/hvk9Sqqf/rsgo.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rs Live Go</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#090C10">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WFG156QL5T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WFG156QL5T');
+</script>
+<!-- Google Analytics End -->
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#090C10;color:#F3F6FA;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+  #loader{position:fixed;inset:0;background:#090C10;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:24px}
+  #loader h1{font-family:'Outfit','Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:900;letter-spacing:.4px;color:#fff}
+  #loader h1 span{color:#FF7A00;font-weight:800;letter-spacing:.6px}
+  .loader-tag{margin-top:4px;font-size:9px;letter-spacing:2.5px;font-weight:700;color:#9AA6B8;text-transform:uppercase}
+  .bar{width:210px;height:4px;background:#1A212B;border-radius:999px;overflow:hidden;margin-top:18px;border:1px solid #222A35}
+  .bar div{width:45%;height:100%;background:#FF7A00;border-radius:999px;animation:load 1.15s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+  #loader p{margin-top:12px;color:#6E7A8C;font-size:12.5px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="loader"><h1>RS <span>LIVE</span> GO</h1><div class="loader-tag">Live TV • Bangladesh</div><div class="bar"><div></div></div><p>Loading live channels...</p></div>
+<div id="app"></div>
+<script>
+  function isAdminLoggedIn(){
+    const login = localStorage.getItem('rslive_admin');
+    const time = Number(localStorage.getItem('rslive_admin_time') || 0);
+    const days30 = 30 * 24 * 60 * 60 * 1000;
+    if(login === 'logged_in' && (Date.now() - time < days30)){ return true; }
+    localStorage.removeItem('rslive_admin'); localStorage.removeItem('rslive_admin_time'); return false;
+  }
+  window.adminLoginSuccess = function(){ localStorage.setItem('rslive_admin', 'logged_in'); localStorage.setItem('rslive_admin_time', Date.now()); }
+  window.adminLogout = function(){ localStorage.removeItem('rslive_admin'); localStorage.removeItem('rslive_admin_time'); location.reload(); }
+  // ===== DRM HELPER - app.js এইটা ব্যবহার করবে =====
+  window.openPlayerWithDRM = function(streamUrl, name, serverObj, matchObj){
+    var s = serverObj || {};
+    if(!s.drm && matchObj){
+      s = { drm: matchObj.drm || '', license: matchObj.license || '', keyId: matchObj.keyId || matchObj.kid || '', key: matchObj.key || matchObj.k || '', token: matchObj.token || '', headers: matchObj.headers || '' };
+    }
+    var url = 'player.html?url=' + encodeURIComponent(streamUrl || '') + '&name=' + encodeURIComponent(name || 'Rs Live Go');
+    if(s.drm) url += '&drm=' + encodeURIComponent(s.drm);
+    if(s.license) url += '&license=' + encodeURIComponent(s.license);
+    if(s.keyId) url += '&keyId=' + encodeURIComponent(s.keyId);
+    if(s.key) url += '&key=' + encodeURIComponent(s.key);
+    if(s.token) url += '&token=' + encodeURIComponent(s.token);
+    if(s.headers) url += '&headers=' + encodeURIComponent(s.headers);
+    window.location.href = url;
+  };
+  window.openFeaturedWithDRM = function(cfg){
+    if(!cfg) return;
+    var url = 'player.html?url=' + encodeURIComponent(cfg.featUrl || cfg.url || '') + '&name=' + encodeURIComponent(cfg.featName || 'Featured Live') + '&fs=' + (cfg.fullBtn===false?'0':'1') + '&autoplay=' + (cfg.autoPlay===false?'0':'1') + '&quality=' + encodeURIComponent(cfg.quality||'auto') + '&water=' + (cfg.waterMark===false?'0':'1') + '&waterText=' + encodeURIComponent(cfg.waterText||'RS LIVE GO');
+    if(cfg.featDrm) url += '&drm=' + encodeURIComponent(cfg.featDrm);
+    if(cfg.featLicense) url += '&license=' + encodeURIComponent(cfg.featLicense);
+    if(cfg.featKeyId) url += '&keyId=' + encodeURIComponent(cfg.featKeyId);
+    if(cfg.featKey) url += '&key=' + encodeURIComponent(cfg.featKey);
+    if(cfg.featToken) url += '&token=' + encodeURIComponent(cfg.featToken);
+    window.location.href = url;
+  };
+  function hideLoader(){ const l = document.getElementById('loader'); if(l) l.style.display = 'none'; }
+  const obs = new MutationObserver(()=>{ if(document.getElementById('app').innerHTML.trim() !== '') hideLoader(); });
+  obs.observe(document.getElementById('app'), {childList:true, subtree:true});
+  setTimeout(hideLoader, 8000);
+</script>
+<script src="app.js"></script>
+<script>
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>

@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RsLive Go - Premium Admin v2.3</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0B0B10;--card:#17171F;--card2:#20202B;--border:#2A2A38;--yellow:#FFC107;--yellow2:#FF8F00;--green:#00E676;--red:#FF5252;--blue:#448AFF;--text:#fff;--dim:#9A9AB5}
+body{background:var(--bg);color:var(--text);font-family:'Poppins','Hind Siliguri',sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,textarea,select{font-family:inherit}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#3a3a4a;border-radius:99px}
+#login{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#2a2410,#0B0B10 70%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+#login .box{background:rgba(23,23,31,.95);border:1px solid #3a3a4a;border-radius:24px;padding:32px 24px;width:100%;max-width:380px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#login .logo{font-size:36px;font-weight:900} #login .logo i{font-style:normal;color:var(--yellow)}
+#login .tag{font-size:10px;letter-spacing:3px;color:var(--dim);font-weight:700;margin:8px 0 20px}
+#login input{width:100%;padding:15px;border-radius:14px;border:1px solid #444;background:#20202B;color:#fff;font-size:14px;outline:none;margin-bottom:12px}
+#login input:focus{border-color:var(--yellow)}
+#login .btn{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#FFC107,#FF8F00);color:#000;font-weight:800;font-size:15px;cursor:pointer}
+.admin{display:flex;min-height:100vh}
+.sidebar{width:272px;flex-shrink:0;background:#121218;border-right:1px solid #22222E;padding:16px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto;z-index:300;transition:transform .3s ease}
+.sidebar .logo{font-size:25px;font-weight:900;padding:6px 10px 14px} .sidebar .logo i{font-style:normal;color:var(--yellow)}
+.sidebar .logo small{display:block;font-size:9px;letter-spacing:2.5px;color:var(--dim);font-weight:700;margin-top:6px}
+.menu-label{font-size:10px;letter-spacing:2px;color:var(--dim);font-weight:700;padding:18px 10px 7px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;border-radius:13px;background:transparent;color:#C8CBD6;font-size:14px;font-weight:600;cursor:pointer;text-align:left;transition:.2s}
+.nav-btn .ico{width:34px;height:34px;min-width:34px;border-radius:10px;background:#20202B;display:flex;align-items:center;justify-content:center;font-size:17px}
+.nav-btn:hover{background:#20202B;color:#fff}
+.nav-btn.active{background:linear-gradient(135deg,#FFC107,#FF8F00);color:#000;box-shadow:0 8px 22px rgba(255,193,7,.35)}
+.nav-btn.active .ico{background:rgba(0,0,0,.15)}
+.nav-btn .badge{margin-left:auto;background:#FF3B30;color:#fff;font-size:10px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.sidebar .foot{margin-top:auto;padding-top:16px;border-top:1px solid #22222E}
+.user-box{display:flex;align-items:center;gap:10px;padding:10px;background:#17171F;border-radius:14px;margin-bottom:10px}
+.user-box .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FFC107,#FF8F00);color:#000;font-weight:900;display:flex;align-items:center;justify-content:center}
+.user-box b{font-size:13px;display:block} .user-box span{font-size:11px;color:var(--green)}
+.main{flex:1;min-width:0;padding:14px 18px 110px;max-width:1250px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;background:#14141B;border:1px solid #22222E;border-radius:18px;padding:12px 14px;position:sticky;top:10px;z-index:100;backdrop-filter:blur(10px)}
+.ham{display:none;width:46px;height:46px;min-width:46px;border-radius:13px;border:1px solid #3a3a4a;background:#20202B;color:#fff;font-size:21px;cursor:pointer;align-items:center;justify-content:center;z-index:101}
+.ham:active{transform:scale(.92);background:var(--yellow);color:#000}
+.topbar h1{font-size:21px;font-weight:900;line-height:1.1} .topbar h1 span{color:var(--yellow)}
+.topbar p{font-size:11px;color:var(--dim);margin-top:2px}
+.topbar .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFC107,#FF8F00);color:#000;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:.2s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn2{background:#20202B;color:#fff;border:1px solid #3a3a4a} .btn-red{background:#2e1515;color:#ff6b6b} .btn-green{background:#142e1a;color:var(--green)} .btn-block{width:100%;padding:14px}
+.sync{position:fixed;top:0;left:0;right:0;background:var(--yellow);color:#000;text-align:center;font-size:12px;font-weight:800;padding:9px;z-index:9999;display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e1e2e;border:1px solid #444;padding:12px 22px;border-radius:99px;font-size:13px;font-weight:700;z-index:9999;display:none;white-space:nowrap;box-shadow:0 15px 40px rgba(0,0,0,.6);max-width:90vw;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{background:linear-gradient(145deg,#1B1B24,#15151D);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--yellow)}
+.stat:nth-child(2):before{background:var(--green)} .stat:nth-child(3):before{background:var(--blue)} .stat:nth-child(4):before{background:var(--red)}
+.stat .ico{width:48px;height:48px;min-width:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.stat b{font-size:23px;display:block;line-height:1} .stat span{font-size:11px;color:var(--dim)} .stat small{font-size:10px;color:var(--green);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:13px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{font-size:16px;display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.card .desc{font-size:11px;color:var(--dim);margin-bottom:13px;line-height:1.6}
+.card h2 .tag{margin-left:auto;font-size:10px;background:#20202B;padding:5px 10px;border-radius:99px;color:var(--dim);font-weight:700}
+label{font-size:11px;letter-spacing:1px;color:var(--dim);font-weight:700;display:block;margin:13px 0 6px;text-transform:uppercase}
+input,textarea,select{width:100%;padding:13px 14px;border-radius:13px;border:1px solid #33333f;background:#20202B;color:#fff;font-size:14px;outline:none;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,193,7,.15);background:#24242F}
+textarea{min-height:75px;resize:vertical}
+.row{display:flex;gap:10px} .row>*{flex:1}
+.toggle{display:flex;justify-content:space-between;align-items:center;background:#20202B;border:1px solid #2E2E3A;border-radius:14px;padding:13px 14px;margin-top:9px;gap:10px;transition:.2s}
+.toggle:active{border-color:#444}
+.toggle b{font-size:14px} .toggle small{display:block;font-size:11px;color:var(--dim);font-weight:500;margin-top:2px}
+.sw{width:54px;height:30px;min-width:54px;border-radius:99px;border:1.5px solid #5a5a6a;position:relative;cursor:pointer;background:#1a1a22;flex-shrink:0;transition:.25s;-webkit-tap-highlight-color:transparent}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#9a9ab5;transition:.25s cubic-bezier(.34,1.56,.64,1)}
+.sw.on{border-color:var(--yellow);background:#2a2410;box-shadow:0 0 14px rgba(255,193,7,.35)} .sw.on:after{left:27px;background:var(--yellow);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.item{background:#20202B;border:1px solid #2E2E3A;border-radius:14px;padding:12px 13px;margin-top:9px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.item .thumb{width:38px;height:38px;border-radius:9px;background:#fff;padding:3px;object-fit:contain;flex-shrink:0}
+.item b{flex:1;min-width:140px;font-size:13px;word-break:break-word;line-height:1.4}
+.item small{display:block;font-size:11px;color:var(--dim);font-weight:500;word-break:break-all}
+.item button{border:0;padding:8px 13px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0}
+.item .edit{background:#1e3a5f;color:#6db3ff} .item .del{background:#3a1a1a;color:#ff6b6b}
+.color-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap} .color-opt{flex:1;min-width:70px;height:42px;border-radius:12px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#000}
+.color-opt.sel{border-color:#fff;transform:scale(1.05)}
+.tab{display:none} .tab.active{display:block;animation:fade .25s} @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.empty{padding:24px;text-align:center;color:var(--dim);font-size:12px}
+.preview{border-radius:14px;overflow:hidden;border:1px solid #444;margin-top:12px}
+.preview .p-head{background:#0B0B10;padding:13px 15px;display:flex;align-items:center;gap:8px}
+.preview .p-head b{font-size:17px} .preview .p-head b i{font-style:normal;color:var(--yellow)}
+.preview .p-body{padding:14px;background:#20202B;font-size:12px;color:var(--dim);line-height:1.6}
+.match-badge{font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;flex-shrink:0}
+.match-badge.live{background:#3a1a1a;color:#ff8fa0;border:1px solid #5a2a2a}
+.match-badge.upcoming{background:#2a2a1a;color:#e8b26a;border:1px solid #4a3a1a}
+.match-badge.expired{background:#222;color:#888;border:1px solid #333}
+.match-badge.drm{background:#2a1a0a;color:#FFC107;border:1px solid #FF8F00}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:250;display:none;backdrop-filter:blur(2px)}
+.server-box{background:#121218;border:1px dashed #555;border-radius:12px;padding:10px;margin-top:8px}
+.server-row{display:flex;gap:8px;margin-bottom:8px} .server-row input{flex:1}
+.server-row .sname{max-width:110px}
+.server-row .sdel{background:#3a1a1a;color:#ff6b6b;border:0;border-radius:10px;padding:0 13px;font-weight:800;cursor:pointer}
+.server-card{background:#1A1A22;border:1px solid #2E2E3A;border-radius:12px;padding:10px;margin-bottom:10px}
+.server-card.drm-on{border-color:#FF8F00;background:#241A08}
+.drm-toggle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-top:8px;cursor:pointer}
+.drm-toggle input{width:16px;height:16px;accent-color:#FFC107}
+.drm-fields{display:none;margin-top:10px;background:#121218;border:1px solid #3a3a4a;border-radius:10px;padding:10px}
+.drm-fields.show{display:block}
+.drm-fields label{margin:8px 0 4px;font-size:10px}
+.drm-fields input,.drm-fields select{padding:10px;font-size:13px}
+.drm-test{margin-top:8px;background:#20202B;color:#FFC107;border:1px solid #FFC107;padding:8px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;width:100%}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filter-row button{border:1px solid #444;background:#20202B;color:#fff;padding:8px 14px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer}
+.filter-row button.on{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.section-title{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--yellow);margin:18px 0 2px;text-transform:uppercase}
+.hint{font-size:11px;color:#00E676;margin-top:5px;font-weight:600}
+.venue-chip{display:inline-flex;align-items:center;gap:5px;background:#1e3a5f;color:#6db3ff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-top:5px}
+.worker-pill{display:inline-flex;align-items:center;gap:6px;background:#142e1a;border:1px solid #23542d;color:var(--green);font-size:11px;font-weight:700;padding:5px 11px;border-radius:99px;margin-top:6px}
+@media(max-width:900px){
+  .ham{display:flex}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;height:100dvh;transform:translateX(-110%);box-shadow:20px 0 60px rgba(0,0,0,.8)}
+  .sidebar.open{transform:translateX(0)}
+  .overlay.show{display:block}
+  .main{padding:10px 10px 30px}
+  .topbar{top:6px;padding:10px 10px;gap:8px}
+  .topbar h1{font-size:18px}
+  .topbar .actions{width:100%;margin-left:0}
+  .topbar .actions .btn{flex:1;padding:11px 10px;font-size:12px}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .card{padding:15px 13px}
+}
+</style>
+</head>
+<body>
+<div class="sync" id="syncBar">☁️ Cloudflare Worker এ সিঙ্ক হচ্ছে...</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+<div id="login"><div class="box">
+<div class="logo">RsLive <i>Go</i></div><div class="tag">PREMIUM ADMIN • V2.3 WORKER SYNC</div>
+<h2 style="font-size:19px">Welcome Back, Boss 👑</h2><p style="font-size:12px;color:var(--dim);margin:6px 0 18px">সবকিছু এখন সরাসরি মেইন সাইটের সাথে কানেক্টেড</p>
+<input id="passInput" type="password" placeholder="Admin Password" onkeydown="if(event.key==='Enter')doLogin()">
+<button class="btn" onclick="doLogin()">Login →</button>
+</div></div>
+<div class="admin">
+<aside class="sidebar" id="sidebar">
+<div class="logo">RsLive <i>Go</i><small>PREMIUM ADMIN • V2.3 WORKER</small></div>
+<div class="menu-label">MAIN MENU</div>
+<button class="nav-btn active" data-tab="dashboard" onclick="showTab('dashboard',this)"><span class="ico">📊</span>Dashboard</button>
+<button class="nav-btn" data-tab="general" onclick="showTab('general',this)"><span class="ico">🌐</span>Website & Modes</button>
+<button class="nav-btn" data-tab="appearance" onclick="showTab('appearance',this)"><span class="ico">🎨</span>Appearance</button>
+<button class="nav-btn" data-tab="home" onclick="showTab('home',this)"><span class="ico">🏠</span>Home Sections</button>
+<button class="nav-btn" data-tab="playlist" onclick="showTab('playlist',this)"><span class="ico">📺</span>Playlists <span class="badge" id="badgePl">0</span></button>
+<button class="nav-btn" data-tab="match" onclick="showTab('match',this)"><span class="ico">🏏</span>Matches <span class="badge" id="badgeMatch">0</span></button>
+<button class="nav-btn" data-tab="player" onclick="showTab('player',this)"><span class="ico">▶️</span>Player</button>
+<button class="nav-btn" data-tab="notice" onclick="showTab('notice',this)"><span class="ico">📢</span>Notice & Popup</button>
+<button class="nav-btn" data-tab="noti" onclick="showTab('noti',this)"><span class="ico">🔔</span>Notifications <span class="badge" id="badgeNoti">0</span></button>
+<button class="nav-btn" data-tab="reports" onclick="showTab('reports',this)"><span class="ico">🚨</span>Reports <span class="badge" id="badgeReport">0</span></button>
+<div class="menu-label">SYSTEM</div>
+<button class="nav-btn" data-tab="featured" onclick="showTab('featured',this)"><span class="ico">⭐</span>Featured Live</button>
+<button class="nav-btn" data-tab="ads" onclick="showTab('ads',this)"><span class="ico">💰</span>Ads & SEO</button>
+<button class="nav-btn" data-tab="github" onclick="showTab('github',this)"><span class="ico">⚡</span>Cloudflare Worker</button>
+<button class="nav-btn" data-tab="settings" onclick="showTab('settings',this)"><span class="ico">⚙️</span>Settings & Backup</button>
+<div class="foot">
+<div class="user-box"><div class="av">A</div><div><b>Admin</b><span>● Connected - Worker Live</span></div></div>
+<button class="nav-btn" onclick="window.open('index.html','_blank')"><span class="ico">🏠</span>View Website</button>
+<button class="nav-btn" style="color:#ff6b6b" onclick="logout()"><span class="ico">🚪</span>Logout</button>
+</div>
+</aside>
+<main class="main">
+<div class="topbar">
+<button class="ham" id="hamBtn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+<div style="min-width:0;flex:1"><h1>RsLive <span>Go</span> Admin</h1><p id="topSub">Worker Config Live Sync • সব আপডেট সাথে সাথে মেইন সাইটে যাবে</p></div>
+<div class="actions"><button class="btn btn2" onclick="loadConfigSmart(true)">↻ Refresh</button><button class="btn" onclick="publishAll('Manual sync')">☁️ Publish All</button></div>
+</div>
+<div class="tab active" id="tab-dashboard">
+<div class="stats">
+<div class="stat"><div class="ico" style="background:#2a2410">📺</div><div><b id="stPl">0</b><span>Playlists</span><br><small>● Active</small></div></div>
+<div class="stat"><div class="ico" style="background:#1a3a1a">🏏</div><div><b id="stMatch">0</b><span>Matches</span><br><small>Live & Upcoming</small></div></div>
+<div class="stat"><div class="ico" style="background:#1e3a5f">🔔</div><div><b id="stNoti">0</b><span>Notifications</span><br><small>Sent to all</small></div></div>
+<div class="stat"><div class="ico" style="background:#3a1a1a">☁️</div><div><b id="stSync">Worker</b><span>Config Source</span><br><small id="stSyncSub">Connected</small></div></div>
+</div>
+<div class="card"><h2>⚡ Quick Actions</h2><p class="desc">এক ক্লিকে সবচেয়ে বেশি ব্যবহৃত কাজ</p>
+<button class="btn btn-block" style="margin-bottom:8px" onclick="showTab('match',document.querySelector('[data-tab=match]'))">🏏 + New Match Add করো</button>
+<button class="btn btn-block btn2" style="margin-bottom:8px" onclick="showTab('noti',document.querySelector('[data-tab=noti]'))">🔔 Notification পাঠাও</button>
+<button class="btn btn-block btn2" onclick="showTab('notice',document.querySelector('[data-tab=notice]'))">📢 Notice / Popup ON করো</button>
+</div>
+<div class="card"><h2>📋 Recent Activity</h2><p class="desc" id="recentDesc">সব Match / Notification</p><div id="recentList"></div></div>
+</div>
+<div class="tab" id="tab-github">
+<div class="grid2">
+<div class="card"><h2>⚡ Cloudflare Worker Config <span class="tag">LIVE SYNC</span></h2><p class="desc">মেইন সাইট এবং অ্যাডমিন প্যানেল সরাসরি এই Cloudflare Worker (KV) থেকে কনফিগ পড়ে ও সেভ করে</p>
+<label>Worker Config URL</label><input id="workerUrl" value="https://rslive.bestiptv-pro.workers.dev/">
+<label>Worker Admin PIN (যদি Worker-এ সেট করা থাকে)</label><input id="workerPin" type="password" placeholder="Optional X-Admin-Pin">
+<div class="worker-pill" id="workerStatusPill">● https://rslive.bestiptv-pro.workers.dev/</div>
+<button class="btn btn-block" style="margin-top:12px" onclick="saveWorkerUrl()">💾 Save Worker Settings & Reload</button></div>
+</div></div>
+<div class="tab" id="tab-general">
+<div class="grid2">
+<div class="card"><h2>🌐 1. Site Identity</h2><p class="desc">নাম, ট্যাগলাইন, লিংক</p>
+<label>Site Name</label><input id="siteName">
+<label>Tagline</label><input id="tagline">
+<label>Telegram Link</label><input id="telegram">
+<label>WhatsApp Link</label><input id="whatsapp" placeholder="https://wa.me/...">
+<button class="btn btn-block" onclick="saveGeneral()">💾 Save Site Info ☁️</button></div>
+<div class="card"><h2>🔍 2. Search & Proxy</h2><p class="desc">সার্চ আর স্ট্রিম সেটিংস</p>
+<label>Search Placeholder</label><input id="searchPh">
+<label>Proxy URL</label><input id="proxyUrl" placeholder="খালি রাখলে Auto">
+<div class="toggle"><div><b>Search ON</b><small>ইউজার সার্চ করতে পারবে</small></div><button class="sw on" id="swSearch" onclick="toggleSw(this)"></button></div>
+<button class="btn btn-block" onclick="saveGeneral()">💾 Save Search ☁️</button></div>
+</div>
+<div class="card"><h2>⚙️ 3. Modes - মেইন সাইটে সরাসরি কাজ করবে</h2>
+<div class="grid2">
+<div><div class="toggle"><div><b>Events Mode</b><small>Live & Upcoming ট্যাব দেখাবে</small></div><button class="sw on" id="swEvents" onclick="toggleSw(this)"></button></div>
+<div class="toggle"><div><b>TV Mode</b><small>List View ডিফল্ট করবে</small></div><button class="sw" id="swTv" onclick="toggleSw(this)"></button></div></div>
+<div><div class="toggle"><div><b>Auto Quality</b><small>নেট স্লো হলে Low</small></div><button class="sw on" id="swAutoQ" onclick="toggleSw(this)"></button></div>
+<div class="toggle"><div><b>Telegram Popup</b><small>নতুন ইউজারকে দেখাবে</small></div><button class="sw on" id="swTelePop" onclick="toggleSw(this)"></button></div></div>
+</div>
+<button class="btn btn-block" style="margin-top:14px" onclick="saveModes()">💾 Save Modes ☁️</button></div>
+</div>
+<div class="tab" id="tab-appearance">
+<div class="grid2">
+<div class="card"><h2>🎨 1. Theme Color</h2><p class="desc">মেইন কালার বদলাও</p>
+<div class="color-row">
+<div class="color-opt sel" style="background:#FF7A00;color:#fff" onclick="pickColor(this,'#FF7A00')">Orange</div>
+<div class="color-opt" style="background:#FFC107" onclick="pickColor(this,'#FFC107')">Yellow</div>
+<div class="color-opt" style="background:#FF3B30;color:#fff" onclick="pickColor(this,'#FF3B30')">Red</div>
+<div class="color-opt" style="background:#00E676" onclick="pickColor(this,'#00E676')">Green</div>
+<div class="color-opt" style="background:#448AFF;color:#fff" onclick="pickColor(this,'#448AFF')">Blue</div>
+</div>
+<label>Custom Color</label><input id="customColor" placeholder="#FF7A00">
+<label>Background Color</label><input id="bgColor" placeholder="#090C10">
+<button class="btn btn-block" onclick="saveAppearance()">🎨 Save Theme ☁️</button></div>
+<div class="card"><h2>🖼️ 2. Logo & Footer</h2>
+<label>Logo URL</label><input id="logoUrl" placeholder="https://.../logo.png">
+<label>About Text</label><textarea id="aboutText"></textarea>
+<label>Footer Text</label><input id="footerText" placeholder="© 2026 RsLive Go">
+<button class="btn btn-block" onclick="saveAppearance()">💾 Save Logo & Footer ☁️</button></div>
+</div></div>
+<div class="tab" id="tab-home">
+<div class="card"><h2>🏠 Home Page - পার্ট বাই পার্ট</h2><p class="desc">কোন সেকশন দেখাবে, কোনটা লুকাবে</p>
+<div class="grid2">
+<div>
+<div class="section-title">Top Sections</div>
+<div class="toggle"><div><b>🔥 Hero Banner</b></div><button class="sw on" id="swHero" onclick="toggleSw(this)"></button></div>
+<div class="toggle"><div><b>⭐ Featured Live</b></div><button class="sw on" id="swFeatHome" onclick="toggleSw(this)"></button></div>
+<div class="toggle"><div><b>📢 Notice Bar</b></div><button class="sw" id="swNoticeHome" onclick="toggleSw(this)"></button></div>
+</div>
+<div>
+<div class="section-title">Content</div>
+<div class="toggle"><div><b>🏏 Live Matches</b></div><button class="sw on" id="swLiveSec" onclick="toggleSw(this)"></button></div>
+<div class="toggle"><div><b>📺 Channels</b></div><button class="sw on" id="swChanSec" onclick="toggleSw(this)"></button></div>
+<div class="toggle"><div><b>🔥 Trending</b></div><button class="sw on" id="swTrend" onclick="toggleSw(this)"></button></div>
+</div>
+</div>
+<label>Hero Title</label><input id="heroTitle" placeholder="আজকের সব লাইভ ম্যাচ এক জায়গায়">
+<label>Hero Subtitle</label><input id="heroSub" placeholder="ফ্রি • HD • No Buffering">
+<button class="btn btn-block" onclick="saveHome()">💾 Save Home Sections ☁️</button></div>
+</div>
+<div class="tab" id="tab-playlist">
+<div class="grid2">
+<div class="card"><h2>📺 Add / Edit Playlist</h2><p class="desc" id="plFormTitle">M3U লিংক দিলেই সবার ফোনে যাবে</p>
+<label>Playlist Name</label><input id="plName" placeholder="Ex: T Sports HD">
+<label>M3U URL</label><input id="plUrl" placeholder="https://.../playlist.m3u">
+<label>Category</label><select id="plCat"><option>Sports</option><option>News</option><option>Entertainment</option><option>Movies</option><option>Others</option></select>
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="plProxy" style="width:auto"> Use Proxy</label>
+<button class="btn btn-block" id="addPlBtn" onclick="addPlaylist()">+ Add & Publish ☁️</button>
+<button class="btn btn-block btn2" id="cancelPlBtn" onclick="cancelEditPl()" style="display:none;margin-top:8px">✕ Cancel Edit</button></div>
+<div class="card"><h2>📋 All Playlists <span class="tag" id="plCount">0</span></h2><div id="plList"></div></div>
+</div></div>
+<div class="tab" id="tab-match">
+<div class="grid2">
+<div class="card"><h2>🏏 Add / Edit Match</h2><p class="desc" id="matchFormTitle">নতুন Match দিলে সবার Events ট্যাবে দেখাবে</p>
+<div class="filter-row"><button class="on" onclick="setMatchFilter('all',this)">All</button><button onclick="setMatchFilter('live',this)">🔴 Live</button><button onclick="setMatchFilter('upcoming',this)">🕐 Upcoming</button><button onclick="setMatchFilter('expired',this)">Expired</button></div>
+<input id="matchSearch" oninput="renderMatch()" placeholder="🔍 Search match..." style="margin-bottom:2px">
+<div class="row"><div><label>Team A</label><input id="mTeamA" placeholder="Bangladesh" oninput="autoLogo('A')"></div><div><label>Team B</label><input id="mTeamB" placeholder="India" oninput="autoLogo('B')"></div></div>
+<div class="row"><div><label>Team A Logo (Auto)</label><input id="mLogoA" placeholder="Auto আসবে..."></div><div><label>Team B Logo (Auto)</label><input id="mLogoB" placeholder="Auto আসবে..."></div></div>
+<div id="logoPreviewA" class="hint" style="display:none"></div>
+<div id="logoPreviewB" class="hint" style="display:none"></div>
+<label>Category</label><input id="mType" placeholder="Cricket | Asia Cup">
+<label>📍 Venue / Stadium (Auto)</label><input id="mVenue" placeholder="Mirpur / Eden Gardens / Dubai..." oninput="autoVenue()">
+<div id="venueHint" class="hint" style="display:none"></div>
+<label>Start Time</label><input id="mStart" type="datetime-local">
+<label>End Time</label><input id="mEnd" type="datetime-local">
+<label>🔗 Stream Servers - প্রতিটা Server এ আলাদা DRM দিতে পারবা</label><div class="server-box" id="serverBox"></div>
+<button class="btn btn2 btn-block" style="margin-top:8px" onclick="addServerRow()">+ Add Server</button>
+<button class="btn btn-block" id="addMatchBtn" onclick="addMatch()">+ Add Match ☁️</button>
+<button class="btn btn-block btn2" id="cancelEditBtn" onclick="cancelEditMatch()" style="display:none;margin-top:8px">✕ Cancel Edit</button>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn2" style="flex:1" onclick="quickAddToday()">⚡ Today 4 PM</button><button class="btn btn2" style="flex:1" onclick="quickAddTomorrow()">📅 Tomorrow 4 PM</button></div></div>
+<div class="card"><h2>📋 All Matches <span class="tag" id="matchCount">0</span></h2><div id="matchList"></div></div>
+</div></div>
+<div class="tab" id="tab-player">
+<div class="grid2">
+<div class="card"><h2>▶️ 1. Player Settings</h2>
+<div class="toggle"><div><b>Auto Play</b><small>ওপেন করলেই চলবে</small></div><button class="sw on" id="swAutoPlay" onclick="toggleSw(this)"></button></div>
+<div class="toggle"><div><b>Auto Quality</b></div><button class="sw on" id="swAutoQ2" onclick="toggleSw(this)"></button></div>
+<div class="toggle"><div><b>Fullscreen Button</b></div><button class="sw on" id="swFull" onclick="toggleSw(this)"></button></div>
+<label>Default Quality</label><select id="defQuality"><option value="auto">Auto</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select>
+<button class="btn btn-block" onclick="savePlayer()">💾 Save Player ☁️</button></div>
+<div class="card"><h2>💧 2. Watermark</h2>
+<div class="toggle"><div><b>Watermark ON</b></div><button class="sw on" id="swWater" onclick="toggleSw(this)"></button></div>
+<label>Watermark Text</label><input id="waterText" placeholder="RsLive Go">
+<button class="btn btn-block" onclick="savePlayer()">💾 Save Watermark ☁️</button></div>
+</div></div>
+<div class="tab" id="tab-notice">
+<div class="grid2">
+<div class="card"><h2>📢 1. Notice Bar</h2>
+<div class="toggle"><div><b>Show Notice</b></div><button class="sw" id="swNotice" onclick="toggleSw(this)"></button></div>
+<label>Notice Text</label><textarea id="noticeText" placeholder="আজ রাত ৮টায় ম্যাচ লাইভ!"></textarea>
+<button class="btn btn-block" onclick="saveNotice()">📢 Publish Notice ☁️</button>
+<button class="btn btn-block btn-red" style="margin-top:8px" onclick="clearNotice()">Clear Notice</button></div>
+<div class="card"><h2>💬 2. Telegram Popup</h2>
+<div class="toggle"><div><b>Popup ON</b></div><button class="sw on" id="swPopup" onclick="toggleSw(this)"></button></div>
+<label>Popup Title</label><input id="popupTitle" placeholder="Telegram এ জয়েন করো">
+<label>Popup Button</label><input id="popupBtn" placeholder="Join Now">
+<button class="btn btn-block" onclick="saveNotice()">💾 Save Popup ☁️</button>
+<div class="preview"><div style="background:#fff;color:#000;font-size:12px;font-weight:700;padding:9px;text-align:center" id="noticePreview">Notice OFF</div><div class="p-body">উপরে প্রিভিউ দেখো</div></div></div>
+</div></div>
+<div class="tab" id="tab-noti">
+<div class="grid2">
+<div class="card"><h2>🔔 Send Notification</h2>
+<label>Title</label><input id="notiTitle" placeholder="Live Match Started!">
+<label>Message</label><textarea id="notiMsg" placeholder="বাংলাদেশ বনাম ভারত এখন লাইভ"></textarea>
+<label>Link (Optional)</label><input id="notiLink" placeholder="https://...">
+<button class="btn btn-block" onclick="sendNoti()">📤 Send to All ☁️</button></div>
+<div class="card"><h2>📋 All Notifications</h2><div id="notiList"></div></div>
+</div></div>
+<div class="tab" id="tab-reports">
+<div class="grid2">
+<div class="card"><h2>🚨 User Reports</h2>
+<button class="btn btn-block btn2" onclick="loadConfigSmart(true)">↻ Refresh Reports</button>
+<button class="btn btn-block btn-red" style="margin-top:8px" onclick="clearReports()">🗑 All Clear</button></div>
+<div class="card"><h2>📋 All Reports <span class="tag" id="reportCount">0</span></h2><div id="reportList"></div></div>
+</div></div>
+<div class="tab" id="tab-featured">
+<div class="grid2">
+<div class="card"><h2>⭐ Featured Live</h2>
+<div class="toggle"><div><b>Show Featured</b></div><button class="sw" id="swFeat" onclick="toggleSw(this)"></button></div>
+<label>Channel Name</label><input id="featName" placeholder="T Sports HD">
+<label>URL (m3u8 / MPD)</label><input id="featUrl" placeholder="https://.../live.m3u8">
+<div style="background:#1A1A22;border:1px solid #2E2E3A;border-radius:12px;padding:10px;margin-top:10px">
+<b style="font-size:13px">🔒 Featured DRM (যদি MPD হয়)</b>
+<label style="margin-top:10px">DRM Type</label><select id="featDrm"><option value="">No DRM - Normal</option><option value="widevine">Widevine</option><option value="clearkey">ClearKey</option><option value="playready">PlayReady</option></select>
+<label>License URL</label><input id="featLicense" placeholder="https://license...">
+<div class="row"><div><label>KeyId</label><input id="featKeyId" placeholder="KeyId"></div><div><label>Key</label><input id="featKey" placeholder="Key"></div></div>
+<label>Token / Headers</label><input id="featToken" placeholder="Token (যদি থাকে)">
+</div>
+<button class="btn btn-block" onclick="saveFeatured()">💾 Save Featured ☁️</button></div>
+<div class="card"><h2>👀 Preview</h2><div class="preview"><div class="p-body"><b style="color:#fff" id="featPreview">FEATURED LIVE</b><br><span id="featPreview2">No featured set</span><br><br><span style="color:#FFC107">Watch Now →</span></div></div></div>
+</div></div>
+<div class="tab" id="tab-ads">
+<div class="grid2">
+<div class="card"><h2>💰 1. Ads Settings</h2><p class="desc">ব্যানার অ্যাড কন্ট্রোল</p>
+<div class="toggle"><div><b>Ads ON</b><small>ব্যানার দেখাবে</small></div><button class="sw" id="swAds" onclick="toggleSw(this)"></button></div>
+<label>Ad Banner Image URL</label><input id="adImg" placeholder="https://.../ad.png">
+<label>Ad Link</label><input id="adLink" placeholder="https://...">
+<button class="btn btn-block" onclick="saveAds()">💾 Save Ads ☁️</button></div>
+<div class="card"><h2>🔍 2. SEO Settings</h2><p class="desc">Google এ ভালো র‍্যাংক পেতে</p>
+<label>SEO Title</label><input id="seoTitle" placeholder="RsLive Go - Free Live TV">
+<label>SEO Description</label><textarea id="seoDesc" placeholder="Watch free live TV..."></textarea>
+<label>Keywords</label><input id="seoKey" placeholder="live tv, cricket, football">
+<label>Google Analytics ID</label><input id="gaId" placeholder="G-XXXXXXXXXX" value="G-WFG156QL5T">
+<button class="btn btn-block" onclick="saveAds()">💾 Save SEO ☁️</button></div>
+</div></div>
+<div class="tab" id="tab-settings">
+<div class="grid2">
+<div class="card"><h2>🔐 Security</h2>
+<label>New Admin Password</label><input id="newPass" type="password" placeholder="Min 4 char">
+<button class="btn btn-block" onclick="changePass()">Change Password</button>
+<label style="margin-top:16px">Token Hide / Show</label>
+<button class="btn btn-block btn2" onclick="toggleTokenView()">👁️ Token দেখো / লুকাও</button>
+<button class="btn btn-block btn-red" style="margin-top:8px" onclick="logout()">🚪 Logout</button></div>
+<div class="card"><h2>💾 Backup & Reset</h2>
+<button class="btn btn-block btn2" onclick="exportData()">⬇ Export Backup (JSON)</button>
+<button class="btn btn-block btn2" style="margin-top:8px" onclick="document.getElementById('importFile').click()">⬆ Import Backup</button>
+<input type="file" id="importFile" accept=".json" hidden onchange="importData(event)">
+<button class="btn btn-block btn-red" style="margin-top:8px" onclick="resetAll()">🗑 Reset All Data</button></div>
+</div>
+<div class="card"><h2>🔗 Quick Links</h2><div class="row"><button class="btn btn2" onclick="window.open('index.html','_blank')">🏠 Website</button><button class="btn btn2" onclick="window.open('player.html','_blank')">▶ Player</button><button class="btn btn2" onclick="window.open('https://github.com','_blank')">🐙 GitHub</button></div></div>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DEFAULT_WORKER_URL='https://rslive.bestiptv-pro.workers.dev/';
+let WORKER_URL=localStorage.getItem('rslive_worker_url')||DEFAULT_WORKER_URL;
+let WORKER_PIN=localStorage.getItem('rslive_worker_pin')||'';
+let CLOUD={siteName:'RS LIVE GO',tagline:'LIVE TV • BANGLADESH',telegram:'https://t.me/RsLiveGo',whatsapp:'',searchPh:'Search channels...',searchOn:true,proxyUrl:'',notice:'',showNotice:false,featName:'',featUrl:'',featDrm:'',featLicense:'',featKeyId:'',featKey:'',featToken:'',showFeat:false,playlists:[],notis:[],matches:[],reports:[],eventsMode:true,tvMode:false,autoQuality:true,quality:'auto',telePopup:true,themeColor:'#FF7A00',bgColor:'#090C10',logoUrl:'',aboutText:'',footerText:'',heroTitle:'',heroSub:'',showHero:true,showLiveSec:true,showChanSec:true,showTrend:true,autoPlay:true,fullBtn:true,waterMark:true,waterText:'RS LIVE GO',popupTitle:'',popupBtn:'',adsOn:false,adImg:'',adLink:'',seoTitle:'',seoDesc:'',seoKey:'',gaId:'G-WFG156QL5T'};
+let matchFilter='all';
+
+function toggleSw(el){ el.classList.toggle('on'); if(navigator.vibrate) navigator.vibrate(10); }
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3000)}
+function toggleSidebar(force){
+  const s=document.getElementById('sidebar'),o=document.getElementById('overlay');
+  const open=force!==undefined?force:!s.classList.contains('open');
+  s.classList.toggle('open',open); o.classList.toggle('show',open);
+  document.body.style.overflow=open?'hidden':'';
+  const ham=document.getElementById('hamBtn'); if(ham) ham.textContent=open?'✕':'☰';
+}
+let touchX=0; document.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX; const s=document.getElementById('sidebar'); if(s.classList.contains('open') && dx<-60) toggleSidebar(false); if(!s.classList.contains('open') && touchX<20 && dx>80 && window.innerWidth<=900) toggleSidebar(true);},{passive:true});
+function showTab(id,btn){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active'));
+  const tab=document.getElementById('tab-'+id); if(tab) tab.classList.add('active');
+  if(btn) btn.classList.add('active');
+  document.querySelector(`.nav-btn[data-tab="${id}"]`)?.classList.add('active');
+  const titles={dashboard:'Worker Config Live Sync • সব আপডেট সাথে সাথে মেইন সাইটে যাবে',general:'Site Info / Search / Modes',appearance:'Theme / Logo / Background',home:'Home Sections ON/OFF',playlist:'Playlist Add / Edit',match:'Match Add / Edit / Live',player:'Player Settings & Quality',notice:'Notice & Popup',noti:'Notification পাঠাও',reports:'User Reports',featured:'Featured Live',ads:'Ads & SEO',github:'Cloudflare Worker Connection',settings:'Security / Backup'};
+  document.getElementById('topSub').textContent=titles[id]||'';
+  toggleSidebar(false); window.scrollTo({top:0,behavior:'smooth'});
+}
+function doLogin(){
+  if(document.getElementById('passInput').value===(localStorage.getItem('rslive_admin_pass')||'rslive123')){
+    sessionStorage.setItem('rslive_admin','1');
+    document.getElementById('login').style.display='none';
+    loadConfigSmart(true);
+  }else toast('❌ Wrong Password');
+}
+if(sessionStorage.getItem('rslive_admin')==='1'){
+  document.getElementById('login').style.display='none';
+  setTimeout(()=>loadConfigSmart(false),100);
+}
+function logout(){sessionStorage.removeItem('rslive_admin');location.reload()}
+function changePass(){const p=document.getElementById('newPass').value.trim();if(p.length<4) return toast('Password কমপক্ষে ৪ অক্ষর');localStorage.setItem('rslive_admin_pass',p);toast('Password Changed ✅')}
+function syncWorkerLabel(){
+  const wp=document.getElementById('workerStatusPill');
+  if(wp) wp.textContent='● '+WORKER_URL;
+}
+function fillKeysUI(){
+  if(document.getElementById('workerUrl')) document.getElementById('workerUrl').value=WORKER_URL;
+  if(document.getElementById('workerPin')) document.getElementById('workerPin').value=WORKER_PIN;
+  syncWorkerLabel();
+}
+fillKeysUI();
+
+function saveWorkerUrl(){
+  const u=document.getElementById('workerUrl').value.trim()||DEFAULT_WORKER_URL;
+  WORKER_URL=u.endsWith('/')?u:u+'/';
+  WORKER_PIN=(document.getElementById('workerPin')?.value||'').trim();
+  localStorage.setItem('rslive_worker_url',WORKER_URL);
+  localStorage.setItem('rslive_worker_pin',WORKER_PIN);
+  syncWorkerLabel();
+  toast('Worker Settings Saved ✅');
+  loadConfigSmart(true);
+}
+
+async function loadFromWorker(){
+  const r=await fetch(WORKER_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok) throw new Error('Worker Load Failed '+r.status);
+  const data=await r.json();
+  if(!data||typeof data!=='object') throw new Error('Invalid Worker JSON');
+  CLOUD={...CLOUD,...data};
+  if(!Array.isArray(CLOUD.reports)) CLOUD.reports=[];
+  if(!Array.isArray(CLOUD.matches)) CLOUD.matches=[];
+  if(!Array.isArray(CLOUD.playlists)) CLOUD.playlists=[];
+  if(!Array.isArray(CLOUD.notis)) CLOUD.notis=[];
+  try{localStorage.setItem('rslive_config',JSON.stringify(CLOUD))}catch(e){}
+}
+
+async function loadConfigSmart(showNotice=true){
+  const bar=document.getElementById('syncBar');
+  if(showNotice){bar.style.display='block';bar.textContent='☁️ Cloudflare Worker থেকে কনফিগ লোড হচ্ছে...';}
+  let loadedFromWorker=false;
+  try{
+    await loadFromWorker();
+    loadedFromWorker=true;
+    if(document.getElementById('stSync')) document.getElementById('stSync').textContent='Worker';
+    if(document.getElementById('stSyncSub')) document.getElementById('stSyncSub').textContent='● Live Synced';
+  }catch(e){
+    try{
+      const cached=JSON.parse(localStorage.getItem('rslive_config')||'null');
+      if(cached && typeof cached==='object') CLOUD={...CLOUD,...cached};
+    }catch(_){}
+  }
+
+  fillUI();
+  if(showNotice){
+    bar.style.display='none';
+    toast(loadedFromWorker?'✅ Worker Config Loaded':'⚠️ Worker লোড ব্যর্থ হয়েছে, Local ক্যাশ দেখানো হচ্ছে');
+  }
+}
+
+async function publishAll(msg){
+  try{localStorage.setItem('rslive_config',JSON.stringify(CLOUD))}catch(e){}
+
+  const bar=document.getElementById('syncBar');
+  bar.style.display='block';
+  bar.textContent='☁️ Cloudflare Worker এ সেভ হচ্ছে...';
+
+  try{
+    const headers={'Content-Type':'application/json'};
+    if(WORKER_PIN) headers['X-Admin-Pin']=WORKER_PIN;
+    const wr=await fetch(WORKER_URL,{method:'POST',headers,body:JSON.stringify(CLOUD)});
+    const resData=await wr.json().catch(()=>({}));
+    if(!wr.ok || resData.ok===false) throw new Error(resData.error||('Worker Save Failed '+wr.status));
+    bar.style.display='none';
+    toast('✅ Published! মেইন সাইটে আপডেট হয়ে গেছে');
+  }catch(e){
+    bar.style.display='none';
+    toast('❌ '+e.message);
+  }
+}
+
+function fillUI(){
+  const $=id=>document.getElementById(id);
+  if($('siteName')) $('siteName').value=CLOUD.siteName||'';
+  if($('tagline')) $('tagline').value=CLOUD.tagline||'';
+  if($('telegram')) $('telegram').value=CLOUD.telegram||'';
+  if($('whatsapp')) $('whatsapp').value=CLOUD.whatsapp||'';
+  if($('searchPh')) $('searchPh').value=CLOUD.searchPh||'';
+  if($('proxyUrl')) $('proxyUrl').value=CLOUD.proxyUrl||'';
+  if($('featName')) $('featName').value=CLOUD.featName||'';
+  if($('featUrl')) $('featUrl').value=CLOUD.featUrl||'';
+  if($('featDrm')) $('featDrm').value=CLOUD.featDrm||'';
+  if($('featLicense')) $('featLicense').value=CLOUD.featLicense||'';
+  if($('featKeyId')) $('featKeyId').value=CLOUD.featKeyId||'';
+  if($('featKey')) $('featKey').value=CLOUD.featKey||'';
+  if($('featToken')) $('featToken').value=CLOUD.featToken||'';
+  if($('noticeText')) $('noticeText').value=CLOUD.notice||'';
+  if($('logoUrl')) $('logoUrl').value=CLOUD.logoUrl||'';
+  if($('aboutText')) $('aboutText').value=CLOUD.aboutText||'';
+  if($('footerText')) $('footerText').value=CLOUD.footerText||'';
+  if($('customColor')) $('customColor').value=CLOUD.themeColor||'#FF7A00';
+  if($('bgColor')) $('bgColor').value=CLOUD.bgColor||'#090C10';
+  if($('heroTitle')) $('heroTitle').value=CLOUD.heroTitle||'';
+  if($('heroSub')) $('heroSub').value=CLOUD.heroSub||'';
+  if($('waterText')) $('waterText').value=CLOUD.waterText||'RS LIVE GO';
+  if($('popupTitle')) $('popupTitle').value=CLOUD.popupTitle||'';
+  if($('popupBtn')) $('popupBtn').value=CLOUD.popupBtn||'';
+  if($('adImg')) $('adImg').value=CLOUD.adImg||'';
+  if($('adLink')) $('adLink').value=CLOUD.adLink||'';
+  if($('seoTitle')) $('seoTitle').value=CLOUD.seoTitle||'';
+  if($('seoDesc')) $('seoDesc').value=CLOUD.seoDesc||'';
+  if($('seoKey')) $('seoKey').value=CLOUD.seoKey||'';
+  if($('gaId')) $('gaId').value=CLOUD.gaId||'G-WFG156QL5T';
+  if($('defQuality')) $('defQuality').value=String(CLOUD.quality||'auto');
+
+  const t=(id,val)=>{const e=$(id); if(e) e.classList.toggle('on',!!val)};
+  t('swFeat',CLOUD.showFeat);
+  t('swNotice',CLOUD.showNotice);
+  t('swEvents',CLOUD.eventsMode!==false);
+  t('swTv',CLOUD.tvMode);
+  t('swAutoQ',CLOUD.autoQuality!==false);
+  t('swTelePop',CLOUD.telePopup!==false);
+  t('swHero',CLOUD.showHero!==false);
+  t('swFeatHome',CLOUD.showFeat);
+  t('swNoticeHome',CLOUD.showNotice);
+  t('swLiveSec',CLOUD.showLiveSec!==false);
+  t('swChanSec',CLOUD.showChanSec!==false);
+  t('swTrend',CLOUD.showTrend!==false);
+  t('swAutoPlay',CLOUD.autoPlay!==false);
+  t('swAutoQ2',CLOUD.autoQuality!==false);
+  t('swFull',CLOUD.fullBtn!==false);
+  t('swWater',CLOUD.waterMark!==false);
+  t('swPopup',CLOUD.telePopup!==false);
+  t('swAds',CLOUD.adsOn);
+  t('swSearch',CLOUD.searchOn!==false);
+
+  if($('noticePreview')) $('noticePreview').textContent=CLOUD.showNotice&&CLOUD.notice?CLOUD.notice:'Notice OFF';
+  if($('featPreview2')) $('featPreview2').textContent=CLOUD.featName||'No featured set';
+  if($('stPl')) $('stPl').textContent=(CLOUD.playlists||[]).length;
+  if($('stMatch')) $('stMatch').textContent=(CLOUD.matches||[]).length;
+  if($('stNoti')) $('stNoti').textContent=(CLOUD.notis||[]).length;
+  if($('badgePl')) $('badgePl').textContent=(CLOUD.playlists||[]).length;
+  if($('badgeMatch')) $('badgeMatch').textContent=(CLOUD.matches||[]).length;
+  if($('badgeNoti')) $('badgeNoti').textContent=(CLOUD.notis||[]).length;
+  if($('badgeReport')) $('badgeReport').textContent=(CLOUD.reports||[]).length;
+  if($('reportCount')) $('reportCount').textContent=(CLOUD.reports||[]).length;
+  if($('plCount')) $('plCount').textContent=(CLOUD.playlists||[]).length;
+  if($('matchCount')) $('matchCount').textContent=(CLOUD.matches||[]).length;
+
+  syncWorkerLabel();
+  renderPl();renderNoti();renderMatch();renderRecent();renderReports();
+}
+
+function renderRecent(){
+  const w=document.getElementById('recentList');w.innerHTML='';
+  const items=[...(CLOUD.matches||[]).map((m,i)=>({type:'match',idx:i,t:'🏏 Match',s:m.teamA+' vs '+m.teamB})),...(CLOUD.notis||[]).map((n,i)=>({type:'noti',idx:i,t:'🔔 Noti',s:n.title}))].reverse();
+  if(!items.length) w.innerHTML='<div class="empty">No activity yet</div>';
+  else items.forEach(it=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<b>${it.t}</b><small>${it.s}</small><button class="edit" onclick="${it.type==='match'?`startEditMatch(${it.idx});showTab('match',document.querySelector('[data-tab=match]'))`:`showTab('noti',document.querySelector('[data-tab=noti]'))`}">Edit</button><button class="del" onclick="${it.type==='match'?`delMatch(${it.idx})`:`delNoti(${it.idx})`}">🗑️</button>`;
+    w.appendChild(d);
+  });
+}
+
+function pickColor(el,c){document.querySelectorAll('.color-opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('customColor').value=c;CLOUD.themeColor=c;}
+
+async function saveGeneral(){
+  CLOUD.siteName=document.getElementById('siteName').value.trim();
+  CLOUD.tagline=document.getElementById('tagline').value.trim();
+  CLOUD.telegram=document.getElementById('telegram').value.trim();
+  CLOUD.whatsapp=document.getElementById('whatsapp').value.trim();
+  CLOUD.searchPh=document.getElementById('searchPh').value.trim();
+  CLOUD.proxyUrl=document.getElementById('proxyUrl').value.trim();
+  CLOUD.searchOn=document.getElementById('swSearch').classList.contains('on');
+  await publishAll('Update general');fillUI();
+}
+async function saveModes(){
+  CLOUD.eventsMode=document.getElementById('swEvents').classList.contains('on');
+  CLOUD.tvMode=document.getElementById('swTv').classList.contains('on');
+  CLOUD.autoQuality=document.getElementById('swAutoQ').classList.contains('on');
+  CLOUD.telePopup=document.getElementById('swTelePop').classList.contains('on');
+  await publishAll('Update modes');fillUI();
+}
+async function saveAppearance(){
+  CLOUD.themeColor=document.getElementById('customColor').value.trim()||'#FF7A00';
+  CLOUD.bgColor=document.getElementById('bgColor').value.trim()||'#090C10';
+  CLOUD.logoUrl=document.getElementById('logoUrl').value.trim();
+  CLOUD.aboutText=document.getElementById('aboutText').value.trim();
+  CLOUD.footerText=document.getElementById('footerText').value.trim();
+  await publishAll('Update appearance');fillUI();
+}
+async function saveHome(){
+  CLOUD.heroTitle=document.getElementById('heroTitle').value.trim();
+  CLOUD.heroSub=document.getElementById('heroSub').value.trim();
+  CLOUD.showHero=document.getElementById('swHero').classList.contains('on');
+  CLOUD.showFeat=document.getElementById('swFeatHome').classList.contains('on');
+  CLOUD.showNotice=document.getElementById('swNoticeHome').classList.contains('on');
+  CLOUD.showLiveSec=document.getElementById('swLiveSec').classList.contains('on');
+  CLOUD.showChanSec=document.getElementById('swChanSec').classList.contains('on');
+  CLOUD.showTrend=document.getElementById('swTrend').classList.contains('on');
+  await publishAll('Update home');fillUI();
+}
+async function savePlayer(){
+  CLOUD.autoPlay=document.getElementById('swAutoPlay').classList.contains('on');
+  CLOUD.autoQuality=document.getElementById('swAutoQ2').classList.contains('on');
+  CLOUD.fullBtn=document.getElementById('swFull').classList.contains('on');
+  CLOUD.quality=document.getElementById('defQuality').value||'auto';
+  CLOUD.waterMark=document.getElementById('swWater').classList.contains('on');
+  CLOUD.waterText=document.getElementById('waterText').value.trim();
+  await publishAll('Update player');fillUI();
+}
+async function saveAds(){
+  CLOUD.adsOn=document.getElementById('swAds').classList.contains('on');
+  CLOUD.adImg=document.getElementById('adImg').value.trim();
+  CLOUD.adLink=document.getElementById('adLink').value.trim();
+  CLOUD.seoTitle=document.getElementById('seoTitle').value.trim();
+  CLOUD.seoDesc=document.getElementById('seoDesc').value.trim();
+  CLOUD.seoKey=document.getElementById('seoKey').value.trim();
+  CLOUD.gaId=document.getElementById('gaId').value.trim();
+  await publishAll('Update ads & seo');fillUI();
+}
+async function saveFeatured(){
+  CLOUD.featName=document.getElementById('featName').value.trim();
+  CLOUD.featUrl=document.getElementById('featUrl').value.trim();
+  CLOUD.featDrm=document.getElementById('featDrm').value;
+  CLOUD.featLicense=document.getElementById('featLicense').value.trim();
+  CLOUD.featKeyId=document.getElementById('featKeyId').value.trim();
+  CLOUD.featKey=document.getElementById('featKey').value.trim();
+  CLOUD.featToken=document.getElementById('featToken').value.trim();
+  CLOUD.showFeat=document.getElementById('swFeat').classList.contains('on');
+  await publishAll('Update featured');fillUI();
+}
+async function saveNotice(){
+  CLOUD.notice=document.getElementById('noticeText').value.trim();
+  CLOUD.showNotice=document.getElementById('swNotice').classList.contains('on');
+  CLOUD.popupTitle=document.getElementById('popupTitle').value.trim();
+  CLOUD.popupBtn=document.getElementById('popupBtn').value.trim();
+  CLOUD.telePopup=document.getElementById('swPopup').classList.contains('on');
+  await publishAll('Update notice & popup');fillUI();
+}
+async function clearNotice(){document.getElementById('noticeText').value='';CLOUD.notice='';CLOUD.showNotice=false;await publishAll('Clear notice');fillUI();}
+
+let editingPlIdx=null;
+async function addPlaylist(){
+  const n=document.getElementById('plName').value.trim(),u=document.getElementById('plUrl').value.trim();
+  if(!n||!u.startsWith('http')) return toast('Name + URL দাও');
+  CLOUD.playlists=CLOUD.playlists||[];
+  if(editingPlIdx!==null){
+    CLOUD.playlists[editingPlIdx]={name:n,url:u,cat:document.getElementById('plCat').value,useProxy:document.getElementById('plProxy').checked};
+    await publishAll('Update playlist: '+n);cancelEditPl();fillUI();toast('Playlist Updated ✅');return;
+  }
+  if(CLOUD.playlists.some(x=>x.url===u)) return toast('এই Playlist আগেই আছে');
+  CLOUD.playlists.push({name:n,url:u,cat:document.getElementById('plCat').value,useProxy:document.getElementById('plProxy').checked});
+  document.getElementById('plName').value='';document.getElementById('plUrl').value='';
+  await publishAll('Add playlist: '+n);fillUI();
+}
+function startEditPl(i){
+  const p=CLOUD.playlists[i];if(!p) return;
+  editingPlIdx=i;
+  document.getElementById('plName').value=p.name||'';
+  document.getElementById('plUrl').value=p.url||'';
+  document.getElementById('plCat').value=p.cat||'Sports';
+  document.getElementById('plProxy').checked=!!p.useProxy;
+  document.getElementById('addPlBtn').textContent='✅ Update Playlist ☁️';
+  document.getElementById('cancelPlBtn').style.display='block';
+  document.getElementById('plFormTitle').textContent='Edit Mode: '+p.name;
+  showTab('playlist',document.querySelector('[data-tab=playlist]'));toast('Edit Mode: '+p.name);
+}
+function cancelEditPl(){
+  editingPlIdx=null;
+  document.getElementById('plName').value='';document.getElementById('plUrl').value='';
+  document.getElementById('addPlBtn').textContent='+ Add & Publish ☁️';
+  document.getElementById('cancelPlBtn').style.display='none';
+  document.getElementById('plFormTitle').textContent='M3U লিংক দিলেই সবার ফোনে চ্যানেল চলে যাবে';
+}
+async function delPl(i){if(!confirm('Delete?\n'+CLOUD.playlists[i].name))return;CLOUD.playlists.splice(i,1);await publishAll('Delete playlist');fillUI();}
+function renderPl(){
+  const w=document.getElementById('plList');w.innerHTML='';
+  (CLOUD.playlists||[]).forEach((p,i)=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<div style="flex:1;min-width:0"><b>${p.name}</b><small>${p.url} • ${p.cat||''}</small></div><button class="edit" onclick="startEditPl(${i})">✏️ Edit</button><button class="del" onclick="delPl(${i})">Delete</button>`;
+    w.appendChild(d);
+  });
+  if(!CLOUD.playlists?.length) w.innerHTML='<div class="empty">No playlist yet</div>';
+}
+
+async function sendNoti(){
+  const t=document.getElementById('notiTitle').value.trim(),m=document.getElementById('notiMsg').value.trim(),l=document.getElementById('notiLink').value.trim();
+  if(!t||!m) return toast('Title + Message দাও');
+  CLOUD.notis=CLOUD.notis||[];
+  CLOUD.notis.push({id:Date.now(),title:t,message:m,link:l,time:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})});
+  document.getElementById('notiTitle').value='';document.getElementById('notiMsg').value='';document.getElementById('notiLink').value='';
+  await publishAll('Send notification: '+t);fillUI();
+}
+async function delNoti(i){CLOUD.notis.splice(i,1);await publishAll('Delete notification');fillUI();}
+function renderNoti(){
+  const w=document.getElementById('notiList');w.innerHTML='';
+  (CLOUD.notis||[]).slice().reverse().forEach((n,ri)=>{
+    const idx=CLOUD.notis.length-1-ri;
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<b>${n.title}</b><small>${n.message.slice(0,80)}</small><button class="del" onclick="delNoti(${idx})">Delete</button>`;
+    w.appendChild(d);
+  });
+  if(!CLOUD.notis?.length) w.innerHTML='<div class="empty">No notification</div>';
+}
+
+function toISO(v){if(!v) return '';try{const d=new Date(v);if(isNaN(d.getTime())) return '';return d.toISOString();}catch(e){return '';}}
+function fmtAdminTime(iso){if(!iso) return '';try{return new Date(iso).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true});}catch(e){return iso;}}
+function getMatchStatus(m){const now=Date.now();const s=Date.parse(m.startTime||m.start||'');const e=Date.parse(m.endTime||m.end||'');if(Number.isFinite(e)&&e>0&&now>=e) return 'expired';if(Number.isFinite(s)&&s>0&&now<s) return 'upcoming';return 'live';}
+function toLocalInput(iso){if(!iso) return '';const d=new Date(iso);if(isNaN(d)) return '';return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
+let editingMatchIdx=null;
+function setMatchFilter(f,btn){matchFilter=f;document.querySelectorAll('.filter-row button').forEach(b=>b.classList.remove('on'));if(btn) btn.classList.add('on');renderMatch();}
+function esc(v){return String(v||'').replace(/"/g,'&quot;');}
+function hasDrm(s){return !!(s && (s.drm || s.license || s.keyId || s.key));}
+function buildDrmCardHTML(s,i){
+  var on = hasDrm(s) ? 'checked' : '';
+  var drmType = s.drm || 'widevine';
+  var show = hasDrm(s) ? 'show' : '';
+  var showLicense = drmType==='clearkey' ? 'none' : 'block';
+  var showClear = drmType==='clearkey' ? 'block' : 'none';
+  return `<label class="drm-toggle"><input type="checkbox" class="drm-check" ${on} onchange="toggleDrmCard(this)"> 🔒 DRM / MPD - এই Server টা DRM হলে টিক দাও</label>
+  <div class="drm-fields ${show}">
+    <label>DRM Type</label>
+    <select class="drm-type" onchange="toggleDrmType(this)"><option value="widevine" ${drmType==='widevine'?'selected':''}>Widevine - License URL</option><option value="clearkey" ${drmType==='clearkey'?'selected':''}>ClearKey - KeyId + Key</option><option value="playready" ${drmType==='playready'?'selected':''}>PlayReady - License URL</option></select>
+    <div class="drm-license-box" style="display:${showLicense}">
+      <label>License URL</label><input class="drm-license" placeholder="https://license.example.com/getkey" value="${esc(s.license)}">
+    </div>
+    <div class="drm-clear-box" style="display:${showClear}">
+      <label>KeyId (KID)</label><input class="drm-keyid" placeholder="abba1234..." value="${esc(s.keyId)}">
+      <label>Key</label><input class="drm-key" placeholder="cdcd5678..." value="${esc(s.key)}">
+    </div>
+    <label>Token (যদি থাকে)</label><input class="drm-token" placeholder="Bearer token..." value="${esc(s.token)}">
+    <label>Headers (যদি থাকে) Ex: Referer:https://example.com</label><input class="drm-headers" placeholder="Referer:https://example.com" value="${esc(s.headers)}">
+    <button type="button" class="drm-test" onclick="testDrmServer(this)">▶ Test This Server</button>
+  </div>`;
+}
+function toggleDrmCard(chk){
+  var card = chk.closest('.server-card');
+  var fields = card.querySelector('.drm-fields');
+  if(chk.checked){ fields.classList.add('show'); card.classList.add('drm-on'); }
+  else{ fields.classList.remove('show'); card.classList.remove('drm-on'); }
+}
+function toggleDrmType(sel){
+  var fields = sel.closest('.drm-fields');
+  var isClear = sel.value==='clearkey';
+  fields.querySelector('.drm-license-box').style.display = isClear?'none':'block';
+  fields.querySelector('.drm-clear-box').style.display = isClear?'block':'none';
+}
+function testDrmServer(btn){
+  var card = btn.closest('.server-card');
+  var url = card.querySelector('.surl').value.trim();
+  var name = card.querySelector('.sname').value.trim()||'Test';
+  if(!url) return toast('আগে Server URL দাও');
+  var p = 'player.html?url='+encodeURIComponent(url)+'&name='+encodeURIComponent(name);
+  if(card.querySelector('.drm-check').checked){
+    var type = card.querySelector('.drm-type').value;
+    var lic = card.querySelector('.drm-license').value.trim();
+    var kid = card.querySelector('.drm-keyid').value.trim();
+    var key = card.querySelector('.drm-key').value.trim();
+    var tok = card.querySelector('.drm-token').value.trim();
+    var hdr = card.querySelector('.drm-headers').value.trim();
+    p+='&drm='+encodeURIComponent(type);
+    if(lic) p+='&license='+encodeURIComponent(lic);
+    if(kid) p+='&keyId='+encodeURIComponent(kid);
+    if(key) p+='&key='+encodeURIComponent(key);
+    if(tok) p+='&token='+encodeURIComponent(tok);
+    if(hdr) p+='&headers='+encodeURIComponent(hdr);
+  }
+  window.open(p,'_blank');
+}
+function normalizeServers(m){
+  if(Array.isArray(m.streams)&&m.streams.length) return m.streams.map((s,i)=>({name:s.name||('Server '+(i+1)),stream_url:s.stream_url||s.url||'',drm:s.drm||'',license:s.license||'',keyId:s.keyId||s.kid||'',key:s.key||s.k||'',token:s.token||'',headers:s.headers||''})).filter(s=>s.stream_url);
+  if(m.url) return [{name:'Server 1',stream_url:m.url,drm:m.drm||'',license:m.license||'',keyId:m.keyId||'',key:m.key||'',token:m.token||'',headers:m.headers||''}];
+  return [{name:'Server 1',stream_url:'',drm:'',license:'',keyId:'',key:'',token:'',headers:''}];
+}
+function renderServerRows(servers){
+  const box=document.getElementById('serverBox');box.innerHTML='';
+  servers.forEach((s,i)=>{
+    const card=document.createElement('div');card.className='server-card'+(hasDrm(s)?' drm-on':'');
+    card.innerHTML=`<div class="server-row"><input class="sname" placeholder="Server ${i+1}" value="${esc(s.name)}"><input class="surl" placeholder="https://.../live.m3u8 or .mpd" value="${esc(s.stream_url)}"><button type="button" class="sdel" onclick="this.closest('.server-card').remove()">✕</button></div>${buildDrmCardHTML(s,i)}`;
+    box.appendChild(card);
+  });
+}
+function addServerRow(){
+  const box=document.getElementById('serverBox');const i=box.querySelectorAll('.server-card').length;
+  const card=document.createElement('div');card.className='server-card';
+  card.innerHTML=`<div class="server-row"><input class="sname" placeholder="Server ${i+1}" value="Server ${i+1}"><input class="surl" placeholder="https://.../live.m3u8 or .mpd"><button type="button" class="sdel" onclick="this.closest('.server-card').remove()">✕</button></div>${buildDrmCardHTML({name:'Server '+(i+1),stream_url:''},i)}`;
+  box.appendChild(card);
+}
+function getServersFromForm(){
+  const cards=[...document.querySelectorAll('#serverBox .server-card')];
+  return cards.map((c,i)=>{
+    var isDrm = c.querySelector('.drm-check').checked;
+    return {
+      name:c.querySelector('.sname').value.trim()||('Server '+(i+1)),
+      stream_url:c.querySelector('.surl').value.trim(),
+      drm: isDrm ? c.querySelector('.drm-type').value : '',
+      license: isDrm ? c.querySelector('.drm-license').value.trim() : '',
+      keyId: isDrm ? c.querySelector('.drm-keyid').value.trim() : '',
+      key: isDrm ? c.querySelector('.drm-key').value.trim() : '',
+      token: isDrm ? c.querySelector('.drm-token').value.trim() : '',
+      headers: isDrm ? c.querySelector('.drm-headers').value.trim() : ''
+    };
+  }).filter(s=>s.stream_url);
+}
+const TEAM_LOGOS={
+  'bangladesh':'https://flagcdn.com/w320/bd.png','ban':'https://flagcdn.com/w320/bd.png',
+  'india':'https://flagcdn.com/w320/in.png','ind':'https://flagcdn.com/w320/in.png',
+  'pakistan':'https://flagcdn.com/w320/pk.png','pak':'https://flagcdn.com/w320/pk.png',
+  'australia':'https://flagcdn.com/w320/au.png','aus':'https://flagcdn.com/w320/au.png',
+  'england':'https://flagcdn.com/w320/gb-eng.png','eng':'https://flagcdn.com/w320/gb-eng.png',
+  'new zealand':'https://flagcdn.com/w320/nz.png','nz':'https://flagcdn.com/w320/nz.png',
+  'south africa':'https://flagcdn.com/w320/za.png','sa':'https://flagcdn.com/w320/za.png',
+  'sri lanka':'https://flagcdn.com/w320/lk.png','sl':'https://flagcdn.com/w320/lk.png',
+  'afghanistan':'https://flagcdn.com/w320/af.png','afg':'https://flagcdn.com/w320/af.png',
+  'west indies':'https://flagcdn.com/w320/jm.png','wi':'https://flagcdn.com/w320/jm.png',
+  'zimbabwe':'https://flagcdn.com/w320/zw.png','zim':'https://flagcdn.com/w320/zw.png',
+  'ireland':'https://flagcdn.com/w320/ie.png','ire':'https://flagcdn.com/w320/ie.png',
+  'nepal':'https://flagcdn.com/w320/np.png','nep':'https://flagcdn.com/w320/np.png',
+  'netherlands':'https://flagcdn.com/w320/nl.png','ned':'https://flagcdn.com/w320/nl.png',
+  'scotland':'https://flagcdn.com/w320/gb-sct.png','sco':'https://flagcdn.com/w320/gb-sct.png',
+  'uae':'https://flagcdn.com/w320/ae.png','oman':'https://flagcdn.com/w320/om.png',
+  'usa':'https://flagcdn.com/w320/us.png','canada':'https://flagcdn.com/w320/ca.png',
+  'namibia':'https://flagcdn.com/w320/na.png','papua':'https://flagcdn.com/w320/pg.png',
+  'argentina':'https://flagcdn.com/w320/ar.png','brazil':'https://flagcdn.com/w320/br.png',
+  'france':'https://flagcdn.com/w320/fr.png','germany':'https://flagcdn.com/w320/de.png',
+  'spain':'https://flagcdn.com/w320/es.png','portugal':'https://flagcdn.com/w320/pt.png',
+  'italy':'https://flagcdn.com/w320/it.png','japan':'https://flagcdn.com/w320/jp.png',
+  'korea':'https://flagcdn.com/w320/kr.png','south korea':'https://flagcdn.com/w320/kr.png',
+  'mexico':'https://flagcdn.com/w320/mx.png','morocco':'https://flagcdn.com/w320/ma.png',
+  'belgium':'https://flagcdn.com/w320/be.png','croatia':'https://flagcdn.com/w320/hr.png',
+  'uruguay':'https://flagcdn.com/w320/uy.png','colombia':'https://flagcdn.com/w320/co.png',
+  'switzerland':'https://flagcdn.com/w320/ch.png','turkey':'https://flagcdn.com/w320/tr.png',
+  'egypt':'https://flagcdn.com/w320/eg.png','nigeria':'https://flagcdn.com/w320/ng.png',
+  'senegal':'https://flagcdn.com/w320/sn.png','saudi':'https://flagcdn.com/w320/sa.png',
+  'saudi arabia':'https://flagcdn.com/w320/sa.png','iran':'https://flagcdn.com/w320/ir.png',
+  'csk':'https://upload.wikimedia.org/wikipedia/en/2/2b/Chennai_Super_Kings_Logo.svg',
+  'mi':'https://upload.wikimedia.org/wikipedia/en/c/cd/Mumbai_Indians_Logo.svg',
+  'rcb':'https://upload.wikimedia.org/wikipedia/en/9/9b/Royal_Challengers_Bengaluru_Logo.png',
+  'kkr':'https://upload.wikimedia.org/wikipedia/en/4/4c/Kolkata_Knight_Riders_Logo.svg',
+  'srh':'https://upload.wikimedia.org/wikipedia/en/8/81/Sunrisers_Hyderabad.svg',
+  'dc':'https://upload.wikimedia.org/wikipedia/en/9/92/Delhi_Capitals.svg',
+  'rr':'https://upload.wikimedia.org/wikipedia/en/8/84/Rajasthan_Royals_Logo.png',
+  'pbks':'https://upload.wikimedia.org/wikipedia/en/d/d4/Punjab_Kings_Logo.svg',
+  'lsg':'https://upload.wikimedia.org/wikipedia/en/a/aa/Lucknow_Super_Giants_Logo.svg',
+  'gt':'https://upload.wikimedia.org/wikipedia/en/0/09/Gujarat_Titans_Logo.svg'
+};
+const VENUES={
+  'mirpur':'Sher-e-Bangla National Stadium, Mirpur',
+  'sher-e-bangla':'Sher-e-Bangla National Stadium, Mirpur',
+  'sher e bangla':'Sher-e-Bangla National Stadium, Mirpur',
+  'chattogram':'Zohur Ahmed Chowdhury Stadium, Chattogram',
+  'chittagong':'Zohur Ahmed Chowdhury Stadium, Chattogram',
+  'sylhet':'Sylhet International Cricket Stadium, Sylhet',
+  'khulna':'Sheikh Abu Naser Stadium, Khulna',
+  'rajshahi':'Shaheed Kamruzzaman Stadium, Rajshahi',
+  'eden gardens':'Eden Gardens, Kolkata',
+  'eden':'Eden Gardens, Kolkata',
+  'wankhede':'Wankhede Stadium, Mumbai',
+  'lords':"Lord's Cricket Ground, London",
+  'lord':"Lord's Cricket Ground, London",
+  'oval':'The Oval, London',
+  'mcg':'Melbourne Cricket Ground, Melbourne',
+  'melbourne':'Melbourne Cricket Ground, Melbourne',
+  'scg':'Sydney Cricket Ground, Sydney',
+  'sydney':'Sydney Cricket Ground, Sydney',
+  'gaddafi':'Gaddafi Stadium, Lahore',
+  'lahore':'Gaddafi Stadium, Lahore',
+  'karachi':'National Stadium, Karachi',
+  'rawalpindi':'Rawalpindi Cricket Stadium',
+  'dubai':'Dubai International Stadium, Dubai',
+  'sharjah':'Sharjah Cricket Stadium, Sharjah',
+  'abu dhabi':'Sheikh Zayed Stadium, Abu Dhabi',
+  'colombo':'R. Premadasa Stadium, Colombo',
+  'premadasa':'R. Premadasa Stadium, Colombo',
+  'kandy':'Pallekele International Stadium, Kandy',
+  'centurion':'SuperSport Park, Centurion',
+  'newlands':'Newlands, Cape Town',
+  'auckland':'Eden Park, Auckland',
+  'eden park':'Eden Park, Auckland',
+  'wellington':'Basin Reserve, Wellington',
+  'kabul':'Kabul International Cricket Stadium',
+  'kathmandu':'TU Cricket Ground, Kathmandu'
+};
+function findTeamLogo(name){ if(!name) return ''; let n=name.toLowerCase().trim(); if(TEAM_LOGOS[n]) return TEAM_LOGOS[n]; for(let k in TEAM_LOGOS){ if(n.includes(k)) return TEAM_LOGOS[k]; } return ''; }
+function autoLogo(side){ let teamEl=document.getElementById(side==='A'?'mTeamA':'mTeamB'); let logoEl=document.getElementById(side==='A'?'mLogoA':'mLogoB'); let prevEl=document.getElementById(side==='A'?'logoPreviewA':'logoPreviewB'); if(!teamEl||!logoEl) return; let logo=findTeamLogo(teamEl.value); if(logo){ logoEl.value=logo; logoEl.style.borderColor='#00E676'; if(prevEl){prevEl.style.display='block';prevEl.innerHTML='✅ Auto Logo: '+teamEl.value+' → <img src="'+logo+'" style="width:26px;height:18px;object-fit:contain;vertical-align:middle;border-radius:3px;background:#fff;padding:1px">';} setTimeout(()=>logoEl.style.borderColor='',900); } else if(prevEl){ prevEl.style.display='none'; } }
+function findVenue(name){ if(!name) return ''; let n=name.toLowerCase().trim(); if(VENUES[n]) return VENUES[n]; for(let k in VENUES){ if(n.includes(k)) return VENUES[k]; } return name; }
+function autoVenue(){ let vEl=document.getElementById('mVenue'); let hint=document.getElementById('venueHint'); if(!vEl) return; let full=findVenue(vEl.value); if(full && full!==vEl.value){ if(hint){hint.style.display='block';hint.innerHTML='📍 Auto Venue: '+full+' <button type="button" onclick="applyVenue()" style="background:#00E676;border:0;padding:3px 10px;border-radius:99px;font-weight:800;cursor:pointer;margin-left:6px">Use This</button>';} vEl.dataset.full=full; } else if(hint){ hint.style.display='none'; } }
+function applyVenue(){ let vEl=document.getElementById('mVenue'); if(vEl && vEl.dataset.full) vEl.value=vEl.dataset.full; let hint=document.getElementById('venueHint'); if(hint) hint.style.display='none'; }
+function quickAddToday(){const t=new Date();t.setHours(16,0,0,0);document.getElementById('mStart').value=toLocalInput(t.toISOString());document.getElementById('mEnd').value=toLocalInput(new Date(t.getTime()+8*3600000).toISOString());toast('Today 4 PM সেট হইছে');}
+function quickAddTomorrow(){const t=new Date();t.setDate(t.getDate()+1);t.setHours(16,0,0,0);document.getElementById('mStart').value=toLocalInput(t.toISOString());document.getElementById('mEnd').value=toLocalInput(new Date(t.getTime()+8*3600000).toISOString());toast('Tomorrow 4 PM সেট হইছে');}
+function startEditMatch(i){const m=CLOUD.matches[i];if(!m) return;editingMatchIdx=i;document.getElementById('mTeamA').value=m.teamA||'';document.getElementById('mTeamB').value=m.teamB||'';document.getElementById('mLogoA').value=m.teamALogo||'';document.getElementById('mLogoB').value=m.teamBLogo||'';document.getElementById('mType').value=m.matchType||'';document.getElementById('mVenue').value=m.venue||'';document.getElementById('mStart').value=toLocalInput(m.startTime||m.start);document.getElementById('mEnd').value=toLocalInput(m.endTime||m.end);renderServerRows(normalizeServers(m));document.getElementById('addMatchBtn').textContent='✅ Update Match ☁️';document.getElementById('cancelEditBtn').style.display='block';document.getElementById('matchFormTitle').textContent='Edit Mode: '+m.name;showTab('match',document.querySelector('[data-tab=match]'));toast('Edit Mode: '+m.name);if(!m.teamALogo) autoLogo('A'); if(!m.teamBLogo) autoLogo('B');}
+function cancelEditMatch(){editingMatchIdx=null;document.getElementById('addMatchBtn').textContent='+ Add Match ☁️';document.getElementById('cancelEditBtn').style.display='none';document.getElementById('matchFormTitle').textContent='নতুন Match দিলে সবার Events ট্যাবে দেখাবে';['mTeamA','mTeamB','mLogoA','mLogoB','mType','mVenue','mStart','mEnd'].forEach(id=>document.getElementById(id).value='');document.getElementById('logoPreviewA').style.display='none';document.getElementById('logoPreviewB').style.display='none';document.getElementById('venueHint').style.display='none';renderServerRows([{name:'Server 1',stream_url:'',drm:'',license:'',keyId:'',key:'',token:'',headers:''}]);}
+async function duplicateMatch(i){const m=JSON.parse(JSON.stringify(CLOUD.matches[i]));m.name=m.name+' (Copy)';CLOUD.matches.push(m);await publishAll('Duplicate match');fillUI();toast('Copy হইছে');}
+async function makeLiveNow(i){const now=new Date();CLOUD.matches[i].startTime=CLOUD.matches[i].start=now.toISOString();CLOUD.matches[i].endTime=CLOUD.matches[i].end=new Date(now.getTime()+8*3600000).toISOString();await publishAll('Make live');fillUI();toast('🔴 এখন LIVE');}
+async function extendMatch(i){const e=new Date(CLOUD.matches[i].endTime||CLOUD.matches[i].end);e.setHours(e.getHours()+2);CLOUD.matches[i].endTime=CLOUD.matches[i].end=e.toISOString();await publishAll('Extend +2H');fillUI();toast('+2 Hours বাড়ছে');}
+async function addMatch(){
+  const teamA=document.getElementById('mTeamA').value.trim();const teamB=document.getElementById('mTeamB').value.trim();const startRaw=document.getElementById('mStart').value;const endRaw=document.getElementById('mEnd').value;const servers=getServersFromForm();
+  if(!teamA||!teamB) return toast('Team A/B দাও');if(!startRaw) return toast('Start Time দাও');if(!servers.length) return toast('কমপক্ষে ১টা Server দাও');
+  for(let s of servers){ if(s.drm==='clearkey' && (!s.keyId||!s.key)) return toast('ClearKey হলে KeyId + Key দুইটাই লাগবে - '+s.name); if((s.drm==='widevine'||s.drm==='playready') && !s.license) return toast('License URL লাগবে - '+s.name); }
+  const startISO=toISO(startRaw);let endISO=toISO(endRaw);if(!endISO){endISO=new Date(new Date(startRaw).getTime()+2*60*60*1000).toISOString();}if(Date.parse(endISO)<=Date.parse(startISO)) return toast('End Time Start এর পরে হতে হবে');
+  const firstDrm = servers[0]||{};
+  const data={name:teamA+' vs '+teamB,teamA:teamA,teamALogo:document.getElementById('mLogoA').value.trim(),teamB:teamB,teamBLogo:document.getElementById('mLogoB').value.trim(),matchType:document.getElementById('mType').value.trim()||'Cricket',venue:document.getElementById('mVenue').value.trim(),startTime:startISO,endTime:endISO,start:startISO,end:endISO,url:servers[0].stream_url,streams:servers,drm:firstDrm.drm||'',license:firstDrm.license||'',keyId:firstDrm.keyId||'',key:firstDrm.key||'',token:firstDrm.token||'',headers:firstDrm.headers||''};
+  CLOUD.matches=CLOUD.matches||[];if(editingMatchIdx!==null){CLOUD.matches[editingMatchIdx]={...CLOUD.matches[editingMatchIdx],...data};}else{CLOUD.matches.push(data);}cancelEditMatch();await publishAll('Add/Update match: '+data.name);fillUI();toast('Match Published ✅');
+}
+async function delMatch(i){if(!confirm('Delete?\n'+CLOUD.matches[i].name))return;CLOUD.matches.splice(i,1);await publishAll('Delete match');fillUI();}
+function renderMatch(){
+  const w=document.getElementById('matchList');w.innerHTML='';const q=(document.getElementById('matchSearch')?.value||'').toLowerCase();
+  (CLOUD.matches||[]).forEach((m,i)=>{
+    if(q && !m.name.toLowerCase().includes(q)) return;const st=getMatchStatus(m);if(matchFilter!=='all' && st!==matchFilter) return;
+    const badge=st==='live'?'<span class="match-badge live">● LIVE</span>':st==='upcoming'?'<span class="match-badge upcoming">UPCOMING</span>':'<span class="match-badge expired">EXPIRED</span>';
+    const srv=normalizeServers(m); const srvCount=srv.length;
+    const hasAnyDrm = srv.some(s=>hasDrm(s));
+    const drmBadge = hasAnyDrm ? '<span class="match-badge drm">🔒 DRM</span>' : '';
+    const venueHtml=m.venue?`<span class="venue-chip">📍 ${m.venue}</span>`:'';
+    const d=document.createElement('div');d.className='item';d.innerHTML=`${m.teamALogo?`<img class="thumb" src="${m.teamALogo}">`:''}<b>${m.teamA} vs ${m.teamB}</b><small>${m.matchType||''} • ${fmtAdminTime(m.startTime||m.start)} • 📡 ${srvCount} Server</small>${badge}${drmBadge}${venueHtml}<div style="display:flex;gap:6px;width:100%;flex-wrap:wrap"><button class="edit" style="flex:1" onclick="startEditMatch(${i})">✏️ Edit</button><button style="flex:1;background:#20202B;color:#fff" onclick="duplicateMatch(${i})">📋 Copy</button><button style="flex:1;background:#3a1a1a;color:#ff8fa0" onclick="makeLiveNow(${i})">🔴 Live</button><button style="flex:1;background:#1e3a5f;color:#6db3ff" onclick="extendMatch(${i})">+2H</button><button class="del" style="flex:1" onclick="delMatch(${i})">🗑️</button></div>`;w.appendChild(d);
+  });
+  if(!w.innerHTML) w.innerHTML='<div class="empty">No match - এই ফিল্টারে কোনো ম্যাচ নাই</div>';
+}
+function renderReports(){const w=document.getElementById('reportList');if(!w) return;w.innerHTML='';(CLOUD.reports||[]).slice().reverse().forEach((r,ri)=>{const idx=CLOUD.reports.length-1-ri;const d=document.createElement('div');d.className='item';d.innerHTML=`<b>${r.channel||r.title||'Report'}</b><small>${r.message||r.text||''} • ${r.time||''}</small><button class="del" onclick="delReport(${idx})">Delete</button>`;w.appendChild(d);});if(!CLOUD.reports?.length) w.innerHTML='<div class="empty">No reports</div>';}
+async function delReport(i){CLOUD.reports.splice(i,1);await publishAll('Delete report');fillUI();}
+async function clearReports(){if(!confirm('All reports clear?'))return;CLOUD.reports=[];await publishAll('Clear reports');fillUI();}
+function exportData(){const b=new Blob([JSON.stringify(CLOUD,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rslive-backup.json';a.click();}
+function importData(e){const f=e.target.files[0];if(!f) return;const r=new FileReader();r.onload=async()=>{try{CLOUD={...CLOUD,...JSON.parse(r.result)};await publishAll('Import backup');fillUI();toast('Imported ✅');}catch(err){toast('Invalid file')}};r.readAsText(f);}
+async function resetAll(){if(!confirm('সব ডিলিট হবে! Sure?'))return;CLOUD={siteName:'RS LIVE GO',tagline:'',telegram:'',playlists:[],matches:[],notis:[],reports:[]};await publishAll('Reset all');fillUI();}
+if(!document.getElementById('serverBox').innerHTML) renderServerRows([{name:'Server 1',stream_url:'',drm:'',license:'',keyId:'',key:'',token:'',headers:''}]);
+fillUI();
+</script>
+</body>
+</html>
