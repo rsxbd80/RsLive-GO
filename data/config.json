@@ -4,6 +4,7 @@
   "telegram": "https://t.me/RsLiveGo",
   "whatsapp": "",
   "searchPh": "Search channels...",
+  "searchOn": true,
   "proxyUrl": "",
   "notice": "",
   "showNotice": false,
