@@ -1,1 +1,109 @@
-
+{
+  "siteName": "RS LIVE GO",
+  "tagline": "LIVE TV • BANGLADESH",
+  "telegram": "https://t.me/RsLiveGo",
+  "whatsapp": "",
+  "searchPh": "Search channels...",
+  "proxyUrl": "",
+  "notice": "",
+  "showNotice": false,
+  "featName": "",
+  "featUrl": "",
+  "featDrm": "",
+  "featLicense": "",
+  "featKeyId": "",
+  "featKey": "",
+  "featToken": "",
+  "showFeat": false,
+  "playlists": [
+    {
+      "name": "Tapmad",
+      "url": "https://raw.githubusercontent.com/sm-monirulislam/Tapmad_Auto_Update_Playlist/refs/heads/main/tapmad_sm.m3u",
+      "useProxy": false
+    },
+    {
+      "name": "Toffee",
+      "url": "https://raw.githubusercontent.com/sm-monirulislam/Toffee-Auto-Update/refs/heads/main/toffee_playlist.m3u",
+      "useProxy": true
+    },
+    {
+      "name": "AynaOTT",
+      "url": "https://raw.githubusercontent.com/sm-monirulislam/AynaOTT_Auto_Update_Playlist/refs/heads/main/aynaott.m3u",
+      "useProxy": false
+    },
+    {
+      "name": "JagoBD",
+      "url": "https://raw.githubusercontent.com/sm-monirulislam/jago_bd_auto_update_playlist-/refs/heads/main/jago_bd_main.m3u",
+      "useProxy": false
+    },
+    {
+      "name": "Bangladesh",
+      "url": "https://iptv-org.github.io/iptv/countries/bd.m3u",
+      "useProxy": false
+    },
+    {
+      "name": "India",
+      "url": "https://iptv-org.github.io/iptv/countries/in.m3u",
+      "useProxy": false
+    },
+    {
+      "name": "Sports",
+      "url": "https://raw.githubusercontent.com/jannatulbusra000/Sports-Playlist/refs/heads/main/sports.m3u",
+      "cat": "Sports",
+      "useProxy": true
+    },
+    {
+      "name": "OTT Play",
+      "url": "https://raw.githubusercontent.com/sm-monirulislam/SM-IPTV/refs/heads/main/ottpl_sm.m3u",
+      "cat": "Others",
+      "useProxy": false
+    }
+  ],
+  "notis": [
+    {
+      "id": 1796112060050,
+      "title": "🏏 Bangladesh 🇧🇩 vs South Africa 🇿🇦",
+      "message": "প্রিয় দলের খেলা উপভোগ করুন RS LIVE GO-এর মাধ্যমে সম্পূর্ণ ফ্রিতে।\n\n❤️ সবাইকে খেলা উপভোগ করার আমন্ত্রণ!",
+      "link": "https://rslivego.pages.dev",
+      "time": "01 Dec, 14:01"
+    },
+    {
+      "id": 1796388551654,
+      "title": "আজকের ম্যাচ",
+      "message": "Bangladesh vs South Africa",
+      "link": "",
+      "time": "04 Dec, 18:49"
+    }
+  ],
+  "matches": [],
+  "reports": [],
+  "eventsMode": true,
+  "tvMode": false,
+  "autoQuality": true,
+  "telePopup": true,
+  "themeColor": "#FFC107",
+  "bgColor": "#0B0B10",
+  "logoUrl": "",
+  "aboutText": "",
+  "footerText": "",
+  "heroTitle": "",
+  "heroSub": "",
+  "showHero": true,
+  "showLiveSec": true,
+  "showChanSec": true,
+  "showTrend": true,
+  "autoPlay": true,
+  "fullBtn": true,
+  "waterMark": true,
+  "waterText": "RS LIVE GO",
+  "popupTitle": "",
+  "popupBtn": "",
+  "adsOn": false,
+  "adImg": "",
+  "adLink": "",
+  "seoTitle": "RS LIVE GO",
+  "seoDesc": "RS LIVE GO – লাইভ টিভি, ক্রিকেট, ফুটবল ও অন্যান্য খেলা উপভোগ করুন অনলাইনে। দেখুন লাইভ ম্যাচ, আসন্ন খেলার সময়সূচি এবং আপনার পছন্দের টিভি চ্যানেল। মোবাইল ও কম্পিউটারে সহজেই উপভোগ করুন লাইভ স্পোর্টস।",
+  "seoKey": "RS LIVE GO, Live TV Bangladesh, Live Cricket, Live Football, Live Sports, Live Cricket Streaming, Football Live Streaming, Upcoming Matches, Live Match Today, Sports Streaming Bangladesh, Bangla Live TV",
+  "gaId": "G-WFG156QL5T",
+  "quality": "auto"
+}
