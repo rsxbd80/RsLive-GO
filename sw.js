@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rslive-go-v101';
+const CACHE_NAME = 'rslive-go-v100';
 const CONFIG_WORKER_HOST = 'rslive.bestiptv-pro.workers.dev';
 
 const STATIC_ASSETS = [
