@@ -174,10 +174,6 @@ body.view-compact .card p{font-size:12px;text-align:center;-webkit-line-clamp:1}
 .cat-box .cat-name{font-size:14px;line-height:1.3;font-weight:700;flex:1;min-width:0;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;color:#eef0f8;pointer-events:none}
 .cat-box .cat-name.fav{color:#ffd54f;font-weight:800}
 .cat-box .cat-count{font-size:12px;font-weight:700;color:#9ea3bc;background:#1c1c28;padding:4px 10px;border-radius:999px;flex-shrink:0;pointer-events:none}
-.cat-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 4px}
-.cat-head .back-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #2c2c3f;cursor:pointer;padding:7px 13px 7px 9px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff;background:#1d1d2b}
-.cat-head .back-btn svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.cat-head b{font-size:15px;font-weight:800;color:#fff}
 
 /* TOAST & MISC */
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#161D27;border:1px solid var(--border-strong);color:#fff;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:99999;opacity:0;pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
@@ -1286,10 +1282,6 @@ function renderGrid(reset=true){
     currentFiltered=list;
     const show=list.slice(0,visibleCount);
     grid.replaceChildren();
-    const hd=document.createElement('div');
-    hd.className='cat-head';
-    hd.innerHTML=`<button class="back-btn" onclick="currentGroupFilter=null;categoryHomeMode=true;renderGrid(true)"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back</button><b>${titleLabel} (${list.length})</b>`;
-    grid.appendChild(hd);
     if(!show.length){
       const em=document.createElement('div');
       em.style.cssText='grid-column:1/-1;text-align:center;color:#9a9ab5;padding:12px 10px 4px;font-size:13px;line-height:1.5';
