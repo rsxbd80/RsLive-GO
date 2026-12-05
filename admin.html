@@ -180,7 +180,7 @@ textarea{min-height:75px;resize:vertical}
 <div class="tab" id="tab-github">
 <div class="grid2">
 <div class="card"><h2>⚡ 1. Worker Endpoint <span class="tag">AUTO</span></h2><p class="desc">মেইন সাইট এবং অ্যাডমিন প্যানেল এই Worker থেকে কনফিগ লোড নেয়</p>
-<label>Worker Config URL</label><input id="workerUrl" value="https://rsgo-config.bestiptv-pro.workers.dev/">
+<label>Worker Config URL</label><input id="workerUrl" value="https://rslive.bestiptv-pro.workers.dev/">
 <div class="worker-pill" id="workerStatusPill">● Worker Connected</div>
 <button class="btn btn-block" style="margin-top:12px" onclick="saveWorkerUrl()">💾 Save Worker URL & Reload</button></div>
 <div class="card"><h2>🔑 2. GitHub Write Setup <span class="tag">১ বারই</span></h2><p class="desc">Worker যে GitHub ফাইল থেকে পড়ে, সেখানে সরাসরি আপডেট পাঠাতে</p>
@@ -377,7 +377,7 @@ textarea{min-height:75px;resize:vertical}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const DEFAULT_WORKER_URL='https://rsgo-config.bestiptv-pro.workers.dev/';
+const DEFAULT_WORKER_URL='https://rslive.bestiptv-pro.workers.dev/';
 let WORKER_URL=localStorage.getItem('rslive_worker_url')||DEFAULT_WORKER_URL;
 let GH={token:localStorage.getItem('rslive_gh_token')||'',owner:localStorage.getItem('rslive_gh_owner')||'',repo:localStorage.getItem('rslive_gh_repo')||'',branch:localStorage.getItem('rslive_gh_branch')||'main',path:localStorage.getItem('rslive_gh_path')||'data/config.json'};
 let CLOUD={siteName:'RS LIVE GO',tagline:'LIVE TV • BANGLADESH',telegram:'https://t.me/RsLiveGo',whatsapp:'',searchPh:'Search channels...',searchOn:true,proxyUrl:'',notice:'',showNotice:false,featName:'',featUrl:'',featDrm:'',featLicense:'',featKeyId:'',featKey:'',featToken:'',showFeat:false,playlists:[],notis:[],matches:[],reports:[],eventsMode:true,tvMode:false,autoQuality:true,quality:'auto',telePopup:true,themeColor:'#FF7A00',bgColor:'#090C10',logoUrl:'',aboutText:'',footerText:'',heroTitle:'',heroSub:'',showHero:true,showLiveSec:true,showChanSec:true,showTrend:true,autoPlay:true,fullBtn:true,waterMark:true,waterText:'RS LIVE GO',popupTitle:'',popupBtn:'',adsOn:false,adImg:'',adLink:'',seoTitle:'',seoDesc:'',seoKey:'',gaId:'G-WFG156QL5T'};
