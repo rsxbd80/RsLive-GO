@@ -1,5 +1,5 @@
 (function(){try{if(!document.getElementById('rsliveDisplayFont')){var l=document.createElement('link');l.id='rsliveDisplayFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';document.head.appendChild(l);}}catch(e){}})();
-/* Rs Live Go v107 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
+/* Rs Live Go v108 - Full Admin Sync + Worker Config + SonyLiv Auto JSON Feed + Dark Red/Green Text Event Buttons + Fixed Team Logos */
 (function(){
   try{
     if(window.top!==window.self){document.documentElement.innerHTML='';location.replace("about:blank");return;}
@@ -353,6 +353,8 @@ const DEFAULT={
   searchPh:'Search Channel...',
   searchOn:true,
   proxyUrl:'',
+  sportsFeedUrl:'',
+  autoFeedOn:true,
   notice:'',
   showNotice:false,
   featName:'',
@@ -434,13 +436,13 @@ async function loadCloudConfig(force=false){
       if(Array.isArray(cloud.notis)) window._cloudNotis=cloud.notis;
       else if(Array.isArray(cloud.notifications)) window._cloudNotis=cloud.notifications;
 
-      const keys=['siteName','tagline','telegram','whatsapp','searchPh','searchOn','proxyUrl','notice','showNotice','featName','featUrl','featDrm','featLicense','featKeyId','featKey','featToken','showFeat','eventsMode','tvMode','autoQuality','quality','autoPlay','fullBtn','themeColor','bgColor','logoUrl','aboutText','footerText','heroTitle','heroSub','showHero','showLiveSec','showChanSec','showTrend','adsOn','adImg','adLink','telePopup','popupTitle','popupBtn','waterMark','waterText','seoTitle','seoDesc','seoKey','gaId'];
+      const keys=['siteName','tagline','telegram','whatsapp','searchPh','searchOn','proxyUrl','sportsFeedUrl','autoFeedOn','notice','showNotice','featName','featUrl','featDrm','featLicense','featKeyId','featKey','featToken','showFeat','eventsMode','tvMode','autoQuality','quality','autoPlay','fullBtn','themeColor','bgColor','logoUrl','aboutText','footerText','heroTitle','heroSub','showHero','showLiveSec','showChanSec','showTrend','adsOn','adImg','adLink','telePopup','popupTitle','popupBtn','waterMark','waterText','seoTitle','seoDesc','seoKey','gaId'];
       keys.forEach(k=>{
         if(cloud[k]!==undefined && cloud[k]!==null){
           if(typeof cloud[k]==='boolean' || cloud[k]!=='') CFG[k]=cloud[k];
         }
       });
-      ['showNotice','showFeat','adsOn','showHero','eventsMode','tvMode','searchOn','waterMark'].forEach(bk=>{
+      ['showNotice','showFeat','adsOn','showHero','eventsMode','tvMode','searchOn','waterMark','autoFeedOn'].forEach(bk=>{
         if(cloud[bk]===false) CFG[bk]=false;
       });
 
@@ -961,16 +963,39 @@ function openCh(u,n,s,g,serial){
   location.href='player.html?'+params.toString();
 }
 let _autoMatchesCache=[];
+function extractMatchArray(d){
+  if(Array.isArray(d)) return d;
+  if(!d || typeof d!=='object') return [];
+  for(const k of ['matches','data','events','live_matches','upcoming_matches','sonyLiv','sonyliv','items','results']){
+    if(Array.isArray(d[k]) && d[k].length) return d[k];
+  }
+  return [];
+}
 async function fetchAutoMatches(){
+  if(CFG.autoFeedOn===false) return [];
   try{
     if(Array.isArray(window._workerAutoMatches) && window._workerAutoMatches.length){
       _autoMatchesCache=window._workerAutoMatches.map(normalizeMatch).filter(Boolean);
       return _autoMatchesCache;
     }
-    const r=await fetchWithTimeout(SPORTS_DATA_URL+'?t='+Date.now(),8000);
-    const d=await r.json();
-    const rawList=Array.isArray(d)?d:(d.matches||d.data||[]);
-    _autoMatchesCache=rawList.map(normalizeMatch).filter(Boolean);
+    const candidates=[];
+    if(CFG.sportsFeedUrl && String(CFG.sportsFeedUrl).trim().startsWith('http')){
+      candidates.push(String(CFG.sportsFeedUrl).trim());
+    }
+    candidates.push(SPORTS_DATA_URL);
+    candidates.push('./sonyLiv_data.json');
+    for(const baseUrl of candidates){
+      try{
+        const sep=baseUrl.includes('?')?'&':'?';
+        const r=await fetchWithTimeout(baseUrl+sep+'t='+Date.now(),8000);
+        const d=await r.json();
+        const rawList=extractMatchArray(d);
+        if(rawList.length){
+          _autoMatchesCache=rawList.map(normalizeMatch).filter(Boolean);
+          return _autoMatchesCache;
+        }
+      }catch(_){}
+    }
     return _autoMatchesCache;
   }catch(e){ return _autoMatchesCache; }
 }
@@ -1126,7 +1151,9 @@ async function loadOne(p){
   try{const proxy=(CFG.proxyUrl||PROXY_BASE_FALLBACK)+encodeURIComponent(playlistUrl);return await tf(proxy)}catch(e){return[]}
 }
 function parse(t){
-  const lines=t.split(/\r?\n/);const out=[];let ch=null;
+  const lines=t.split(/
+?
+/);const out=[];let ch=null;
   for(const line of lines){
     const x=line.trim();
     if(x.startsWith('#EXTINF')){
