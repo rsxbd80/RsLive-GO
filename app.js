@@ -68,14 +68,14 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
 .icon-btn:active{transform:scale(.94);background:var(--bg-card-2)}
 .icon-btn svg{width:20px;height:20px;fill:none;stroke:var(--text-primary);stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 
-/* Highlighted Notification Bell Button & Badge (Screenshot-inspired) */
+/* Notification Bell Button & Badge - Clean White Style */
 #headerBellBtn.has-notis{
-  background:linear-gradient(145deg,#1A202C,#11161F);
-  border-color:rgba(255,122,0,.45);
-  box-shadow:0 0 0 1px rgba(255,122,0,.14),0 6px 18px rgba(0,0,0,.45);
+  background:var(--bg-elev);
+  border-color:var(--border-subtle);
+  box-shadow:none;
 }
 #headerBellBtn.has-notis svg{
-  stroke:#FFB36B;
+  stroke:var(--text-primary);
   animation:notifRing 2.6s ease-in-out infinite;
   transform-origin:top center;
 }
