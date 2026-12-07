@@ -1,5 +1,5 @@
 (function(){try{if(!document.getElementById('rsliveDisplayFont')){var l=document.createElement('link');l.id='rsliveDisplayFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';document.head.appendChild(l);}}catch(e){}})();
-/* Rs Live Go v107 - Full Admin Sync + Worker Config + SonyLiv Auto JSON Feed + Dark Red/Green Text Event Buttons + Fixed Team Logos */
+/* Rs Live Go v107 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
 (function(){
   try{
     if(window.top!==window.self){document.documentElement.innerHTML='';location.replace("about:blank");return;}
@@ -14,6 +14,19 @@ window.addEventListener('beforeinstallprompt', (e)=>{
   e.preventDefault();
   window._deferredPrompt = e;
 });
+
+function hideExternalSplash(){
+  try{
+    const ids=['splash','splashScreen','loadingScreen','preloader','pageLoader','appLoader','initLoader'];
+    ids.forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.style.display='none';
+    });
+    document.querySelectorAll('[data-splash],[data-preloader],.splash,.splash-screen,.preloader,.loading-overlay').forEach(el=>{
+      if(!el.closest('#app')) el.style.display='none';
+    });
+  }catch(e){}
+}
 
 document.getElementById('app').innerHTML=`
 <style>
@@ -33,7 +46,7 @@ document.getElementById('app').innerHTML=`
   --live:#EF4444;
 }
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none}
-*:not(.live-pulse-ring):not(.live-pulse-core):not(.notice-shine-bar){animation:none!important;transition:none!important}
+*{animation:none!important;transition:none!important}
 .card,.match-card,.cat-box{box-shadow:none!important}
 #grid img{content-visibility:auto}
 #grid{content-visibility:auto;contain-intrinsic-size:1000px}
@@ -114,191 +127,6 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 #adsBanner.show{display:block}
 #adsBanner img{width:100%;display:block;max-height:120px;object-fit:cover}
 #adsBanner small{display:block;text-align:center;font-size:9px;letter-spacing:2px;color:var(--text-muted);padding:5px;background:#0D1116}
-
-
-/* HIGHLIGHTED NOTICE BAR */
-#noticeBar{
-  margin:8px 12px 2px!important;
-  padding:10px 13px!important;
-  border-radius:14px!important;
-  background:linear-gradient(135deg,#21160D 0%,#121720 55%,#1D140E 100%)!important;
-  border:1px solid rgba(255,138,28,.45)!important;
-  color:#FFE0B2!important;
-  font-size:12px!important;
-  font-weight:700!important;
-  line-height:1.45!important;
-  text-align:left!important;
-  position:relative!important;
-  overflow:hidden!important;
-  box-shadow:0 8px 24px -8px rgba(255,122,0,.35)!important;
-}
-#noticeBar::before{
-  content:'';
-  position:absolute;
-  left:0;top:0;bottom:0;
-  width:4px;
-  background:linear-gradient(180deg,#FF8A1C,#FF5500);
-}
-#noticeBar .notice-inner{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding-left:4px;
-}
-#noticeBar .notice-tag{
-  flex-shrink:0;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:3px 8px;
-  border-radius:8px;
-  background:linear-gradient(135deg,#FF7A00,#E64A00);
-  color:#090C10;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.6px;
-  text-transform:uppercase;
-}
-#noticeBar .notice-msg{
-  flex:1;
-  min-width:0;
-  color:#FFF1DC;
-  font-weight:600;
-  word-break:break-word;
-}
-.notice-shine-bar{
-  position:absolute;
-  top:0;left:-80%;
-  width:45%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,180,90,.09),transparent);
-  pointer-events:none;
-  animation:rsNoticeSweep 4.5s ease-in-out infinite;
-}
-@keyframes rsNoticeSweep{
-  0%{left:-80%}
-  55%,100%{left:140%}
-}
-
-/* ENHANCED DARK MODE LIVE & UPCOMING SECTIONS */
-#subPageBar{
-  background:linear-gradient(180deg,#0A0E14 0%,#090C10 100%)!important;
-  border-bottom:1px solid #1E2733!important;
-  padding:9px 12px!important;
-  gap:10px!important;
-}
-.subpage-btn{
-  height:40px!important;
-  border-radius:13px!important;
-  border:1px solid #202936!important;
-  background:linear-gradient(180deg,#121720 0%,#0D1118 100%)!important;
-  font-size:12.5px!important;
-  font-weight:800!important;
-}
-.subpage-btn[data-page="live"]{
-  border-color:rgba(239,68,68,.24)!important;
-  color:#F38A8A!important;
-}
-.subpage-btn.active[data-page="live"]{
-  background:linear-gradient(135deg,rgba(239,68,68,.18) 0%,rgba(127,29,29,.12) 55%,#131822 100%)!important;
-  border-color:rgba(248,113,113,.52)!important;
-  color:#FECACA!important;
-  box-shadow:0 6px 18px -6px rgba(239,68,68,.35)!important;
-}
-.subpage-btn[data-page="upcoming"]{
-  border-color:rgba(16,185,129,.22)!important;
-  color:#6EE7B7!important;
-}
-.subpage-btn.active[data-page="upcoming"]{
-  background:linear-gradient(135deg,rgba(16,185,129,.17) 0%,rgba(6,78,59,.14) 55%,#131822 100%)!important;
-  border-color:rgba(52,211,153,.5)!important;
-  color:#A7F3D0!important;
-  box-shadow:0 6px 18px -6px rgba(16,185,129,.3)!important;
-}
-
-#matchesSection{
-  margin:8px 10px 8px!important;
-  padding:13px 12px 14px!important;
-  border-radius:18px!important;
-  background:linear-gradient(180deg,rgba(18,24,33,.92) 0%,rgba(11,15,21,.96) 100%)!important;
-  border:1px solid #1F2835!important;
-}
-.matches-head{
-  margin-bottom:11px!important;
-  padding:0 3px 9px!important;
-  border-bottom:1px solid rgba(255,255,255,.06)!important;
-}
-.matches-head strong{
-  font-size:13px!important;
-  letter-spacing:.8px!important;
-  color:#E2E8F0!important;
-}
-.matches-head span{
-  background:#171E29!important;
-  color:#A5B4C8!important;
-  border:1px solid #263140!important;
-}
-.match-card{
-  background:linear-gradient(160deg,#151C26 0%,#10151D 100%)!important;
-  border:1px solid #222B38!important;
-  border-radius:16px!important;
-}
-.match-card.is-live{
-  background:linear-gradient(145deg,rgba(239,68,68,.09) 0%,#151C26 42%,#10151D 100%)!important;
-  border-color:rgba(248,113,113,.32)!important;
-}
-
-/* LIVE BADGE + PULSING DOT BEFORE LIVE */
-.match-badge.live{
-  display:inline-flex!important;
-  align-items:center!important;
-  gap:6px!important;
-  padding:4px 10px!important;
-  border-radius:999px!important;
-  background:linear-gradient(135deg,rgba(239,68,68,.24),rgba(185,28,28,.16))!important;
-  border:1px solid rgba(248,113,113,.55)!important;
-  color:#FCA5A5!important;
-  font-size:9.5px!important;
-  font-weight:900!important;
-  letter-spacing:.8px!important;
-  box-shadow:0 0 14px rgba(239,68,68,.28),inset 0 0 8px rgba(239,68,68,.14)!important;
-}
-.live-dot-slot{
-  position:relative;
-  width:8px;
-  height:8px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-}
-.live-pulse-core{
-  width:6.5px;
-  height:6.5px;
-  border-radius:999px;
-  background:#FF3B5C;
-  box-shadow:0 0 7px #FF3B5C;
-  position:relative;
-  z-index:2;
-  animation:rsLiveCorePulse 1.5s ease-in-out infinite;
-}
-.live-pulse-ring{
-  position:absolute;
-  inset:0;
-  border-radius:999px;
-  background:#FF3B5C;
-  opacity:.8;
-  z-index:1;
-  animation:rsLiveRingPulse 1.5s cubic-bezier(.22,1,.36,1) infinite;
-}
-@keyframes rsLiveRingPulse{
-  0%{transform:scale(.85);opacity:.85}
-  75%{transform:scale(2.5);opacity:0}
-  100%{transform:scale(2.5);opacity:0}
-}
-@keyframes rsLiveCorePulse{
-  0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.18);opacity:.82}
-}
 
 /* EVENTS MATCH CARDS - DARK-HARMONIZED TONES */
 #matchesSection{display:none;padding:10px 10px 6px}
@@ -527,6 +355,8 @@ body.view-compact .card p{font-size:12px;text-align:center;-webkit-line-clamp:1}
 <a class="tele" id="teleBtn" href="https://t.me/RsLiveGo" target="_blank" rel="noopener"></a>
 <nav id="bottomNav"><button class="bnav active" id="navEvents" onclick="switchTab('events')"><span class="b-ico"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M8 6H5a3 3 0 003 5M16 6h3a3 3 0 01-3 5"/><path d="M12 13v4M8 20h8M10 17h4"/></svg></span><span class="b-txt">Events</span></button><button class="bnav" id="navHome" onclick="switchTab('home')"><span class="b-ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="b-txt">Home</span></button><button class="bnav" id="navCategory" onclick="switchTab('category')"><span class="b-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="b-txt">Categories</span></button></nav>
 `;
+hideExternalSplash();
+
 const ABOUT_LOGO_URL='https://i.postimg.cc/8zt8qftS/rslivego.png';
 const ADMIN_PANEL_URL='https://rsgoadmin.bestiptv-pro.workers.dev/';
 const SITE_URL='https://rslivego.pages.dev';
@@ -538,8 +368,6 @@ const DEFAULT={
   searchPh:'Search Channel...',
   searchOn:true,
   proxyUrl:'',
-  sportsFeedUrl:'',
-  autoFeedOn:true,
   notice:'',
   showNotice:false,
   featName:'',
@@ -591,8 +419,14 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('rslive_config')||'null
 if(!saved||!Array.isArray(saved.playlists))saved=null;
 const CFG={...DEFAULT,...(saved||{})};
 
+let cachedChannels=[];
+try{
+  const rawCh=JSON.parse(localStorage.getItem('rslive_cached_channels')||'[]');
+  if(Array.isArray(rawCh)) cachedChannels=rawCh.filter(c=>c && c.url && c.name);
+}catch(e){}
+
 let _cloudLoaded=false,_cloudPromise=null;
-async function fetchWithTimeout(url,ms=9000){
+async function fetchWithTimeout(url,ms=4500){
   const c=new AbortController();
   const t=setTimeout(()=>c.abort(),ms);
   try{
@@ -612,7 +446,7 @@ async function loadCloudConfig(force=false){
   _cloudPromise=(async()=>{
     try{
       const sep=CONFIG_URL.includes('?')?'&':'?';
-      const r=await fetchWithTimeout(CONFIG_URL+sep+'t='+Date.now(),12000);
+      const r=await fetchWithTimeout(CONFIG_URL+sep+'t='+Date.now(),4500);
       const cloud=await r.json();
       if(!cloud||typeof cloud!=='object'||Array.isArray(cloud))throw new Error('Invalid Worker Config');
       if(Array.isArray(cloud.playlists)) CFG.playlists=cloud.playlists.filter(p=>p&&typeof p.url==='string'&&p.url.trim());
@@ -621,13 +455,13 @@ async function loadCloudConfig(force=false){
       if(Array.isArray(cloud.notis)) window._cloudNotis=cloud.notis;
       else if(Array.isArray(cloud.notifications)) window._cloudNotis=cloud.notifications;
 
-      const keys=['siteName','tagline','telegram','whatsapp','searchPh','searchOn','proxyUrl','sportsFeedUrl','autoFeedOn','notice','showNotice','featName','featUrl','featDrm','featLicense','featKeyId','featKey','featToken','showFeat','eventsMode','tvMode','autoQuality','quality','autoPlay','fullBtn','themeColor','bgColor','logoUrl','aboutText','footerText','heroTitle','heroSub','showHero','showLiveSec','showChanSec','showTrend','adsOn','adImg','adLink','telePopup','popupTitle','popupBtn','waterMark','waterText','seoTitle','seoDesc','seoKey','gaId'];
+      const keys=['siteName','tagline','telegram','whatsapp','searchPh','searchOn','proxyUrl','notice','showNotice','featName','featUrl','featDrm','featLicense','featKeyId','featKey','featToken','showFeat','eventsMode','tvMode','autoQuality','quality','autoPlay','fullBtn','themeColor','bgColor','logoUrl','aboutText','footerText','heroTitle','heroSub','showHero','showLiveSec','showChanSec','showTrend','adsOn','adImg','adLink','telePopup','popupTitle','popupBtn','waterMark','waterText','seoTitle','seoDesc','seoKey','gaId'];
       keys.forEach(k=>{
         if(cloud[k]!==undefined && cloud[k]!==null){
           if(typeof cloud[k]==='boolean' || cloud[k]!=='') CFG[k]=cloud[k];
         }
       });
-      ['showNotice','showFeat','adsOn','showHero','eventsMode','tvMode','searchOn','waterMark','autoFeedOn'].forEach(bk=>{
+      ['showNotice','showFeat','adsOn','showHero','eventsMode','tvMode','searchOn','waterMark'].forEach(bk=>{
         if(cloud[bk]===false) CFG[bk]=false;
       });
 
@@ -687,6 +521,7 @@ function applySEO(){
 
 function applyCloudUI(){
   try{
+    hideExternalSplash();
     renderSiteBrand(CFG.siteName);
     document.getElementById('taglineEl').textContent=CFG.tagline||'LIVE TV • BANGLADESH';
     document.getElementById('teleBtn').href=CFG.telegram||'https://t.me/RsLiveGo';
@@ -751,15 +586,8 @@ function applyCloudUI(){
 
     const n=document.getElementById('noticeBar');
     if(n){
-      if(CFG.showNotice && CFG.notice){
-        n.innerHTML='<div class="notice-shine-bar"></div><div class="notice-inner"><span class="notice-tag">🔔 NOTICE</span><span class="notice-msg"></span></div>';
-        const msgEl=n.querySelector('.notice-msg');
-        if(msgEl) msgEl.textContent=CFG.notice;
-        n.style.display='block';
-      }else{
-        n.innerHTML='';
-        n.style.display='none';
-      }
+      if(CFG.showNotice && CFG.notice){n.textContent=CFG.notice;n.style.display='block';}
+      else{n.style.display='none';}
     }
 
     const feat=document.getElementById('featured');
@@ -816,7 +644,7 @@ function applyCloudUI(){
   }catch(e){}
 }
 
-let all=[],cat='All',currentTab='events',matchSubPage='live',_catCache=null,visibleCount=60,currentFiltered=[],allMatches=[],categoryHomeMode=false,currentGroupFilter=null,selectedPlaylistName='All',isPlaylistLoading=true;
+let all=cachedChannels.slice(),cat='All',currentTab='events',matchSubPage='live',_catCache=null,visibleCount=60,currentFiltered=[],allMatches=[],categoryHomeMode=false,currentGroupFilter=null,selectedPlaylistName='All',isPlaylistLoading=cachedChannels.length===0;
 let currentView=localStorage.getItem('rslive_view')||'grid';
 let tvMode=(localStorage.getItem('rslive_tv_mode_user')==='1')?(localStorage.getItem('rslive_tv_mode')==='1'):!!CFG.tvMode;
 let eventsMode=(localStorage.getItem('rslive_events_mode_user')==='1')?(localStorage.getItem('rslive_events_mode')!=='0'):(CFG.eventsMode!==false);
@@ -902,6 +730,7 @@ function switchMatchSubPage(page){
 }
 
 function switchTab(tab,keepSearch=false){
+  hideExternalSplash();
   document.getElementById('adminOverlay')?.classList.remove('open');
   document.getElementById('settingsOverlay')?.classList.remove('open');
   document.getElementById('aboutOverlay')?.classList.remove('open');
@@ -1046,7 +875,7 @@ function resolveTeamLogoAsync(teamName, onFound){
     if(_TEAM_LOGO_CACHE[key] !== '__NONE__') onFound(_TEAM_LOGO_CACHE[key]);
     return;
   }
-  fetchWithTimeout('https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=' + encodeURIComponent(teamName.trim()), 4500)
+  fetchWithTimeout('https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=' + encodeURIComponent(teamName.trim()), 3500)
     .then(r => r.json())
     .then(d => {
       const t = Array.isArray(d?.teams) && d.teams[0];
@@ -1155,39 +984,16 @@ function openCh(u,n,s,g,serial){
   location.href='player.html?'+params.toString();
 }
 let _autoMatchesCache=[];
-function extractMatchArray(d){
-  if(Array.isArray(d)) return d;
-  if(!d || typeof d!=='object') return [];
-  for(const k of ['matches','data','events','live_matches','upcoming_matches','sonyLiv','sonyliv','items','results']){
-    if(Array.isArray(d[k]) && d[k].length) return d[k];
-  }
-  return [];
-}
 async function fetchAutoMatches(){
-  if(CFG.autoFeedOn===false) return [];
   try{
     if(Array.isArray(window._workerAutoMatches) && window._workerAutoMatches.length){
       _autoMatchesCache=window._workerAutoMatches.map(normalizeMatch).filter(Boolean);
       return _autoMatchesCache;
     }
-    const candidates=[];
-    if(CFG.sportsFeedUrl && String(CFG.sportsFeedUrl).trim().startsWith('http')){
-      candidates.push(String(CFG.sportsFeedUrl).trim());
-    }
-    candidates.push(SPORTS_DATA_URL);
-    candidates.push('./sonyLiv_data.json');
-    for(const baseUrl of candidates){
-      try{
-        const sep=baseUrl.includes('?')?'&':'?';
-        const r=await fetchWithTimeout(baseUrl+sep+'t='+Date.now(),8000);
-        const d=await r.json();
-        const rawList=extractMatchArray(d);
-        if(rawList.length){
-          _autoMatchesCache=rawList.map(normalizeMatch).filter(Boolean);
-          return _autoMatchesCache;
-        }
-      }catch(_){}
-    }
+    const r=await fetchWithTimeout(SPORTS_DATA_URL+'?t='+Date.now(),4000);
+    const d=await r.json();
+    const rawList=Array.isArray(d)?d:(d.matches||d.data||[]);
+    _autoMatchesCache=rawList.map(normalizeMatch).filter(Boolean);
     return _autoMatchesCache;
   }catch(e){ return _autoMatchesCache; }
 }
@@ -1282,16 +1088,7 @@ function renderMatches(forceRebuild = false){
     const bi=getBadgeInfo(m,state);
     const badge=document.createElement('span');
     badge.className='match-badge '+bi.cls;
-    if(state==='live'){
-      const dotWrap=document.createElement('span');
-      dotWrap.className='live-dot-slot';
-      dotWrap.innerHTML='<span class="live-pulse-ring"></span><span class="live-pulse-core"></span>';
-      const lbl=document.createElement('span');
-      lbl.textContent=bi.txt;
-      badge.append(dotWrap,lbl);
-    }else{
-      badge.textContent=bi.txt;
-    }
+    badge.textContent=bi.txt;
     top.append(se,badge);
     const teams=document.createElement('div');
     teams.className='match-teams';
@@ -1333,7 +1130,7 @@ async function getPlaylistsFromSW(){
   const remote=Array.isArray(CFG.playlists)?CFG.playlists.filter(p=>p&&typeof p.url==='string'&&p.url.trim()):[];
   if(remote.length)return remote;
   try{
-    const r=await fetchWithTimeout('./config.json?t='+Date.now(),7000);
+    const r=await fetchWithTimeout('./config.json?t='+Date.now(),3500);
     const d=await r.json();
     const localList=Array.isArray(d?.playlists)?d.playlists.filter(p=>p&&typeof p.url==='string'&&p.url.trim()):[];
     if(localList.length)return localList;
@@ -1343,7 +1140,7 @@ async function getPlaylistsFromSW(){
 async function loadOne(p){
   if(!p||typeof p.url!=='string'||!p.url.trim())return[];
   const playlistUrl=p.url.trim();
-  const tf=async(u)=>{const r=await fetchWithTimeout(u,6500);const body=await r.text();const parsed=parse(body);if(!parsed.length)throw new Error('Empty');return parsed};
+  const tf=async(u)=>{const r=await fetchWithTimeout(u,4000);const body=await r.text();const parsed=parse(body);if(!parsed.length)throw new Error('Empty');return parsed};
   if(p.useProxy){
     try{const proxy=(CFG.proxyUrl||PROXY_BASE_FALLBACK)+encodeURIComponent(playlistUrl);return await tf(proxy)}catch(e){}
     try{return await tf(playlistUrl)}catch(e){return[]}
@@ -1352,9 +1149,7 @@ async function loadOne(p){
   try{const proxy=(CFG.proxyUrl||PROXY_BASE_FALLBACK)+encodeURIComponent(playlistUrl);return await tf(proxy)}catch(e){return[]}
 }
 function parse(t){
-  const lines=t.split(/
-?
-/);const out=[];let ch=null;
+  const lines=t.split(/\r?\n/);const out=[];let ch=null;
   for(const line of lines){
     const x=line.trim();
     if(x.startsWith('#EXTINF')){
@@ -1374,24 +1169,43 @@ function parse(t){
   }
   return out;
 }
-async function loadAll(){
+function persistChannelCache(){
+  try{
+    if(Array.isArray(all) && all.length){
+      localStorage.setItem('rslive_cached_channels',JSON.stringify(all.slice(0,800)));
+    }
+  }catch(e){}
+}
+async function loadAll(force=false){
+  if(force) window._rsliveLoadAllPromise=null;
   if(window._rsliveLoadAllPromise) return window._rsliveLoadAllPromise;
   window._rsliveLoadAllPromise=(async()=>{
-    isPlaylistLoading=true; renderGrid();
-    setTimeout(()=>{ if(isPlaylistLoading){ isPlaylistLoading=false; renderGrid(); } }, 8000);
+    hideExternalSplash();
+    isPlaylistLoading=all.length===0;
+    renderGrid();
+    const safetyTimer=setTimeout(()=>{
+      hideExternalSplash();
+      if(isPlaylistLoading){ isPlaylistLoading=false; renderGrid(); }
+    }, 3500);
     try{
-      await loadCloudConfig();
+      await loadCloudConfig(force);
       applyCloudUI();
-      loadMatches().catch(()=>{});
+      loadMatches(force).catch(()=>{});
       const base=await getPlaylistsFromSW();
       const custom=getCustomPl();
       const combined=[...base,...custom];
       const seen=new Set();
       CFG.playlists=combined.filter(p=>{const u=String(p?.url||'').trim();if(!u||seen.has(u)) return false; seen.add(u); return true;});
       try{localStorage.setItem('rslive_config',JSON.stringify(CFG))}catch(e){}
-      if(!CFG.playlists.length){ isPlaylistLoading=false; renderGrid(); return; }
-      CFG.playlists.forEach(p=>{
-        loadOne(p).then(list=>{
+      if(!CFG.playlists.length){
+        clearTimeout(safetyTimer);
+        isPlaylistLoading=false;
+        renderGrid();
+        return;
+      }
+      await Promise.allSettled(CFG.playlists.map(async p=>{
+        try{
+          const list=await loadOne(p);
           for(const ch of list){
             ch.source=p.name||'TV';
             if(isGenericGroup(ch.group) && p.cat) ch.group=p.cat;
@@ -1400,11 +1214,20 @@ async function loadAll(){
             else{ if(isGenericGroup(ex.group)&&!isGenericGroup(ch.group)) ex.group=ch.group; if(!ex.logo&&ch.logo) ex.logo=ch.logo; }
           }
           _catCache=null;
+          persistChannelCache();
           isPlaylistLoading=false;
-          renderGrid(); renderMatches(false);
-        }).catch(()=>{ isPlaylistLoading=false; renderGrid(); });
-      });
-    }catch(e){ isPlaylistLoading=false; renderGrid(); }
+          renderGrid();
+          renderMatches(false);
+        }catch(e){}
+      }));
+    }catch(e){}
+    finally{
+      clearTimeout(safetyTimer);
+      isPlaylistLoading=false;
+      hideExternalSplash();
+      renderGrid();
+      renderMatches(false);
+    }
   })();
   return window._rsliveLoadAllPromise;
 }
@@ -1466,6 +1289,7 @@ function makeChannelCard(c,i){
 }
 function updateSearchCount(){const q=getSearchQ();const bar=document.getElementById('searchCountBar');const el=document.getElementById('searchCount');if(!bar||!el)return;if(!q){bar.style.display='none';return}bar.style.display='block';el.textContent=currentFiltered.length?('🔍 "'+q+'" — '+currentFiltered.length+' found'):'🔍 No matches'}
 function renderGrid(reset=true){
+  hideExternalSplash();
   const grid=document.getElementById('grid');const wrap=document.getElementById('loadMoreWrap');const feat=document.getElementById('featured');const q=getSearchQ();
   if(isSearchOpen()){
     grid.style.display='grid';if(reset)visibleCount=60;
@@ -1497,8 +1321,8 @@ function renderGrid(reset=true){
   if(CFG.showChanSec===false && currentTab==='home' && !currentGroupFilter){
     grid.style.display='none';grid.replaceChildren();if(wrap)wrap.style.display='none';return;
   }
-  if(isPlaylistLoading&&all.length===0&&currentGroupFilter!=='__fav__'){grid.style.display='grid';grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 10px;color:#9a9ab5;font-size:14px">Loading channels...<br><button onclick="location.reload()" style="margin-top:14px;padding:10px 24px;border-radius:99px;border:0;background:var(--accent);color:#000;font-weight:800">Retry ↻</button></div>';if(wrap)wrap.style.display='none';return}
-  if(!isPlaylistLoading&&all.length===0&&currentTab==='home'&&currentGroupFilter!=='__fav__'){grid.style.display='grid';grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 10px"><b style="font-size:15px">No channels loaded</b><br><button onclick="location.reload()" style="margin-top:12px;padding:10px 24px;border-radius:30px;border:0;background:#FFFFFF;color:#000;font-weight:800;font-size:14px">Retry ↻</button></div>';if(wrap)wrap.style.display='none';return}
+  if(isPlaylistLoading&&all.length===0&&currentGroupFilter!=='__fav__'){grid.style.display='grid';grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 10px;color:#9a9ab5;font-size:14px">Loading channels...<br><button onclick="loadAll(true)" style="margin-top:14px;padding:10px 24px;border-radius:99px;border:0;background:var(--accent);color:#000;font-weight:800">Retry ↻</button></div>';if(wrap)wrap.style.display='none';return}
+  if(!isPlaylistLoading&&all.length===0&&currentTab==='home'&&currentGroupFilter!=='__fav__'){grid.style.display='grid';grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 10px"><b style="font-size:15px">No channels loaded</b><br><button onclick="loadAll(true)" style="margin-top:12px;padding:10px 24px;border-radius:30px;border:0;background:#FFFFFF;color:#000;font-weight:800;font-size:14px">Retry ↻</button></div>';if(wrap)wrap.style.display='none';return}
   if(currentGroupFilter){
     grid.style.display='grid';if(reset)visibleCount=60;
     let list=[];
@@ -1537,7 +1361,7 @@ function loadMore(){visibleCount+=60;renderGrid(false)}
 document.getElementById('search').addEventListener('input',()=>{renderGrid(true);renderMatches(false)});
 function openSettings(){renderMyPlList();applyModes();document.getElementById('addPlBox')?.classList.remove('open');document.getElementById('networkStreamBox')?.classList.remove('open');document.getElementById('settingsOverlay').classList.add('open');updateInstallBtnVisibility();registerBackHandler('settings',()=>closeSettings())}
 function closeSettings(){document.getElementById('settingsOverlay').classList.remove('open');unregisterBackHandler('settings')}
-function renderMyPlList(){try{const box=document.getElementById('myPlList');if(!box)return;const custom=getCustomPl();if(!custom.length){box.innerHTML='<div style="padding:12px;color:#9a9ab5;font-size:13px;text-align:center;line-height:1.6">No custom playlist<br><span style="font-size:12px">Add New Playlist থেকে Add করো</span></div>';return;}box.innerHTML='';custom.forEach((p)=>{const div=document.createElement('div');div.className='pl-item';const b=document.createElement('b');b.textContent=p.name||p.url;const vb=document.createElement('button');vb.className='view';vb.textContent='View';vb.onclick=()=>{selectedPlaylistName=p.name;currentGroupFilter='__playlist__';closeSettings();switchTab('home');renderGrid(true);};const eb=document.createElement('button');eb.className='edit';eb.textContent='Edit';eb.onclick=()=>{const old=div.querySelector('.edit-box');if(old){old.remove();return;}const eb2=document.createElement('div');eb2.className='edit-box';const nI=document.createElement('input');nI.className='set-input';nI.value=p.name||'';const uI=document.createElement('input');uI.className='set-input';uI.value=p.url||'';const sB=document.createElement('button');sB.className='set-btn';sB.textContent='Save';sB.onclick=()=>{let cp=getCustomPl();cp=cp.filter(x=>x.url!==p.url);cp.push({name:nI.value.trim()||p.name,url:uI.value.trim()||p.url});saveCustomPl(cp);showToast('Saved');renderMyPlList();window._rsliveLoadAllPromise=null;loadAll();};eb2.append(nI,uI,sB);div.appendChild(eb2);};const db=document.createElement('button');db.className='del';db.textContent='Del';db.onclick=()=>{let cp=getCustomPl().filter(x=>x.url!==p.url);saveCustomPl(cp);showToast('Deleted');renderMyPlList();};div.append(b,vb,eb,db);box.appendChild(div);});}catch(e){}}
+function renderMyPlList(){try{const box=document.getElementById('myPlList');if(!box)return;const custom=getCustomPl();if(!custom.length){box.innerHTML='<div style="padding:12px;color:#9a9ab5;font-size:13px;text-align:center;line-height:1.6">No custom playlist<br><span style="font-size:12px">Add New Playlist থেকে Add করো</span></div>';return;}box.innerHTML='';custom.forEach((p)=>{const div=document.createElement('div');div.className='pl-item';const b=document.createElement('b');b.textContent=p.name||p.url;const vb=document.createElement('button');vb.className='view';vb.textContent='View';vb.onclick=()=>{selectedPlaylistName=p.name;currentGroupFilter='__playlist__';closeSettings();switchTab('home');renderGrid(true);};const eb=document.createElement('button');eb.className='edit';eb.textContent='Edit';eb.onclick=()=>{const old=div.querySelector('.edit-box');if(old){old.remove();return;}const eb2=document.createElement('div');eb2.className='edit-box';const nI=document.createElement('input');nI.className='set-input';nI.value=p.name||'';const uI=document.createElement('input');uI.className='set-input';uI.value=p.url||'';const sB=document.createElement('button');sB.className='set-btn';sB.textContent='Save';sB.onclick=()=>{let cp=getCustomPl();cp=cp.filter(x=>x.url!==p.url);cp.push({name:nI.value.trim()||p.name,url:uI.value.trim()||p.url});saveCustomPl(cp);showToast('Saved');renderMyPlList();loadAll(true);};eb2.append(nI,uI,sB);div.appendChild(eb2);};const db=document.createElement('button');db.className='del';db.textContent='Del';db.onclick=()=>{let cp=getCustomPl().filter(x=>x.url!==p.url);saveCustomPl(cp);showToast('Deleted');renderMyPlList();};div.append(b,vb,eb,db);box.appendChild(div);});}catch(e){}}
 function isAppInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;}
 function updateInstallBtnVisibility(){const b=document.getElementById('settingsInstallBtn');if(!b)return;if(isAppInstalled()){b.style.display='none';return;}b.style.display='flex';}
 function renderNotis(){
@@ -1602,8 +1426,8 @@ function initApp(){
     const myPlRow=document.getElementById('myPlRow');if(myPlRow)myPlRow.onclick=()=>{document.getElementById('myPlBox').classList.toggle('open');renderMyPlList();};
     const netRow=document.getElementById('networkStreamRow');if(netRow)netRow.onclick=()=>document.getElementById('networkStreamBox').classList.toggle('open');
     const playDirect=document.getElementById('playDirectBtn');if(playDirect)playDirect.onclick=()=>{const u=document.getElementById('directUrl').value.trim();if(!u)return showToast('Paste link first');location.href='player.html?url='+encodeURIComponent(u)+'&name='+encodeURIComponent('Network Stream')+'&fs=1';};
-    const addPlBtn=document.getElementById('addPlBtn');if(addPlBtn)addPlBtn.onclick=()=>{const n=document.getElementById('newPlName').value.trim();const u=document.getElementById('newPlUrl').value.trim();if(!u)return showToast('Paste M3U URL');let cp=getCustomPl();cp.push({name:n||'My Playlist',url:u});saveCustomPl(cp);document.getElementById('newPlName').value='';document.getElementById('newPlUrl').value='';showToast('Playlist Added');renderMyPlList();window._rsliveLoadAllPromise=null;loadAll();};
-    const checkUpdate=document.getElementById('checkUpdateRow');if(checkUpdate)checkUpdate.onclick=()=>{showToast('Syncing latest config...');_cloudLoaded=false;window._rsliveLoadAllPromise=null;loadAll().then(()=>showToast('Updated ✅'));};
+    const addPlBtn=document.getElementById('addPlBtn');if(addPlBtn)addPlBtn.onclick=()=>{const n=document.getElementById('newPlName').value.trim();const u=document.getElementById('newPlUrl').value.trim();if(!u)return showToast('Paste M3U URL');let cp=getCustomPl();cp.push({name:n||'My Playlist',url:u});saveCustomPl(cp);document.getElementById('newPlName').value='';document.getElementById('newPlUrl').value='';showToast('Playlist Added');renderMyPlList();loadAll(true);};
+    const checkUpdate=document.getElementById('checkUpdateRow');if(checkUpdate)checkUpdate.onclick=()=>{showToast('Syncing latest config...');_cloudLoaded=false;loadAll(true).then(()=>showToast('Updated ✅'));};
     const teleRow=document.getElementById('teleRow');if(teleRow)teleRow.onclick=()=>window.open(CFG.telegram||'https://t.me/RsLiveGo','_blank');
     const closeAboutOverlay=()=>{
       document.getElementById('aboutOverlay').classList.remove('open');
@@ -1635,8 +1459,7 @@ function initApp(){
       if(overlay) overlay.classList.remove('open');
       if(frame) frame.src='about:blank';
       _cloudLoaded=false;
-      window._rsliveLoadAllPromise=null;
-      loadAll();
+      loadAll(true);
     };
     const adminRow=document.getElementById('adminPanelRow');
     if(adminRow) adminRow.onclick=()=>{
@@ -1685,6 +1508,7 @@ function initApp(){
 }
 
 try{
+  hideExternalSplash();
   applyView();applyCloudUI();initApp();
   if(currentTab !== 'events'){
     switchTab(currentTab);
@@ -1692,8 +1516,9 @@ try{
     const gridEl=document.getElementById('grid');
     if(gridEl) gridEl.style.display='none';
     syncSubPageBar();
+    renderMatches(true);
   }
-  window.addEventListener('load',()=>{applyCloudUI()});
+  window.addEventListener('load',()=>{hideExternalSplash();applyCloudUI()});
   window.addEventListener('storage',(e)=>{
     if(e.key==='rslive_config' && e.newValue){
       try{
@@ -1707,7 +1532,7 @@ try{
       }catch(err){}
     }
   });
-  loadAll();
+  loadAll(false);
   renderNotis();
 
   try{ history.replaceState({ rsliveBase: true }, ''); }catch(e){}
@@ -1721,7 +1546,7 @@ try{
         if(overlay) overlay.classList.remove('open');
         if(frame) frame.src='about:blank';
         unregisterBackHandler('admin');
-        _cloudLoaded=false;window._rsliveLoadAllPromise=null;loadAll();
+        _cloudLoaded=false;loadAll(true);
         openSettings();
         return;
       }
@@ -1782,4 +1607,4 @@ try{
   });
   setInterval(()=>loadMatches(true),60000);
   setInterval(()=>renderMatches(false),1000);
-}catch(e){}
+}catch(e){hideExternalSplash();}
