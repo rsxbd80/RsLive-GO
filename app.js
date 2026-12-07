@@ -48,19 +48,21 @@ document.getElementById('app').innerHTML=`
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none}
 *:not(.live-dot-pulse){animation:none!important;transition:none!important}
 @keyframes rsliveDotPulse{
-  0%{transform:scale(.82);box-shadow:0 0 0 0 rgba(248,113,113,.75)}
-  70%{transform:scale(1.18);box-shadow:0 0 0 6px rgba(248,113,113,0)}
-  100%{transform:scale(.82);box-shadow:0 0 0 0 rgba(248,113,113,0)}
+  0%,100%{opacity:1;transform:scale(.9)}
+  50%{opacity:.35;transform:scale(1.25)}
 }
 .live-dot-pulse{
   display:inline-block;
-  width:6px;
-  height:6px;
-  border-radius:999px;
-  background:#F87171;
-  margin-right:5px;
+  width:7px;
+  height:7px;
+  min-width:7px;
+  min-height:7px;
+  border-radius:50%;
+  background:#FF4D4F;
+  margin-right:6px;
   flex-shrink:0;
-  animation:rsliveDotPulse 1.5s infinite ease-in-out!important;
+  vertical-align:middle;
+  animation:rsliveDotPulse 1.3s infinite ease-in-out!important;
 }
 .card,.match-card,.cat-box{box-shadow:none!important}
 #grid img{content-visibility:auto}
@@ -1507,8 +1509,8 @@ function initApp(){
       unregisterBackHandler('notif');
     };
     const bell=document.getElementById('headerBellBtn');if(bell)bell.onclick=()=>{
-      document.getElementById('notifOverlay').classList.add('open');
       renderNotis();
+      document.getElementById('notifOverlay').classList.add('open');
       registerBackHandler('notif',closeNotifOverlay);
     };
     const closeAdminOverlay=()=>{
