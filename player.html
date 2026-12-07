@@ -14,425 +14,137 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.11.2/shaka-player.compiled.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{
-  position:fixed;inset:0;width:100vw;height:100vh;
-  background:#000000!important;color:#FFFFFF;
-  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
-  overflow:hidden;overscroll-behavior:none;
-}
-#playerStage{
-  position:fixed;inset:0;width:100vw;height:100vh;background:#000000;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-}
-#playerStage.css-landscape{
-  width:100vh;height:100vw;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%) rotate(90deg);
-  transform-origin:center center;
-}
-
-/* Full Screen Fill Video */
-video#video{
-  width:100%;height:100%;background:#000000;object-fit:fill;display:block;
-}
+html,body{position:fixed;inset:0;width:100vw;height:100vh;background:#000!important;color:#FFF;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none}
+#playerStage{position:fixed;inset:0;width:100vw;height:100vh;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#playerStage.css-landscape{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+video#video{width:100%;height:100%;background:#000;object-fit:fill;display:block}
 video#video.fit-fill{object-fit:fill}
 video#video.fit-cover{object-fit:cover}
 video#video.fit-contain{object-fit:contain}
-
-/* Loader & Error */
-#loaderBox{
-  position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.35);
-  pointer-events:none;
-}
+#loaderBox{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.35);pointer-events:none}
 #loaderBox.hidden{display:none}
-.spinner{
-  width:36px;height:36px;border-radius:50%;
-  border:3px solid rgba(255,255,255,.16);
-  border-top-color:#FFFFFF;
-  animation:spin .7s linear infinite;
-}
+.spinner{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#FFF;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-#loaderText{font-size:12px;font-weight:700;color:#FFFFFF;letter-spacing:.2px}
-
-#errorBox{
-  position:absolute;inset:0;z-index:25;display:none;flex-direction:column;
-  align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;
-  background:rgba(0,0,0,.92);
-}
+#loaderText{font-size:12px;font-weight:700;color:#FFF;letter-spacing:.2px}
+#errorBox{position:absolute;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:rgba(0,0,0,.92)}
 #errorBox.show{display:flex}
 #errorBox b{font-size:16px;color:#fff}
 #errorBox span{font-size:12.5px;color:#94A3B8;max-width:340px;line-height:1.5}
 .err-actions{display:flex;gap:10px;margin-top:4px}
-.err-btn{
-  padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
-  background:#141820;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;
-}
+.err-btn{padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:#141820;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer}
 .err-btn.primary{background:#EF4444;color:#fff;border-color:#EF4444}
-
-/* Controls Overlay */
-#controlsOverlay{
-  position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;
-  justify-content:space-between;
-  background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 68%,rgba(0,0,0,.80) 100%);
-  opacity:1;transition:opacity .2s ease;
-  padding:12px 18px 8px;
-}
+#controlsOverlay{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 68%,rgba(0,0,0,.80) 100%);opacity:1;transition:opacity .2s ease;padding:12px 18px 8px}
 #controlsOverlay.hidden{opacity:0;pointer-events:none}
-#controlsOverlay.locked .top-group,
-#controlsOverlay.locked .bottom-group{visibility:hidden;pointer-events:none}
-
-/* Unlock button when locked */
-#unlockBtn{
-  position:absolute;top:14px;right:18px;z-index:30;display:none;
-  width:36px;height:36px;border-radius:50%;
-  background:rgba(0,0,0,.65);border:1.5px solid rgba(255,255,255,.45);
-  color:#fff;align-items:center;justify-content:center;cursor:pointer;
-}
+#controlsOverlay.locked .top-group,#controlsOverlay.locked .bottom-group{visibility:hidden;pointer-events:none}
+#unlockBtn{position:absolute;top:14px;right:18px;z-index:30;display:none;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.65);border:1.5px solid rgba(255,255,255,.45);color:#fff;align-items:center;justify-content:center;cursor:pointer}
 #controlsOverlay.locked #unlockBtn{display:flex}
-
-.icon-btn{
-  width:36px;height:36px;min-width:36px;border:0;background:transparent;
-  color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;
-  cursor:pointer;border-radius:50%;transition:transform .12s ease,background .15s ease;
-  filter:drop-shadow(0 1px 3px rgba(0,0,0,.9));
-}
+.icon-btn{width:36px;height:36px;min-width:36px;border:0;background:transparent;color:#FFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;transition:transform .12s ease,background .15s ease;filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
 .icon-btn:active{transform:scale(.88);background:rgba(255,255,255,.14)}
 .icon-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-
-/* Top Group */
 .top-group{display:flex;flex-direction:column;gap:10px}
-.top-header-row{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
+.top-header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top-left{display:flex;align-items:center;gap:14px;min-width:0}
-.top-left h1{
-  font-size:17px;font-weight:700;color:#FFFFFF;letter-spacing:.15px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  text-shadow:0 1px 4px rgba(0,0,0,.95);
-}
+.top-left h1{font-size:17px;font-weight:700;color:#FFF;letter-spacing:.15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.95)}
 .top-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
-
-.server-row{
-  display:none;align-items:center;gap:9px;width:100%;
-}
+.server-row{display:none;align-items:center;gap:9px;width:100%}
 .server-row.show{display:flex}
-.reload-circle{
-  width:34px;height:34px;min-width:34px;border-radius:50%;
-  border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);
-  color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;
-  cursor:pointer;flex-shrink:0;
-}
+.reload-circle{width:34px;height:34px;min-width:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#FFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .reload-circle:active{transform:rotate(-45deg)}
 .reload-circle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-
-.server-chips{
-  display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;
-}
+.server-chips{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
 .server-chips::-webkit-scrollbar{display:none}
-.srv-chip{
-  height:32px;padding:0 14px;border-radius:6px;
-  border:1.5px solid rgba(255,255,255,.26);
-  background:rgba(15,20,30,.72);
-  color:#FFFFFF;font-size:12px;font-weight:800;letter-spacing:.3px;
-  white-space:nowrap;cursor:pointer;flex-shrink:0;
-  display:inline-flex;align-items:center;gap:6px;
-}
-.srv-chip.active{
-  background:rgba(15,20,30,.88);
-  border:1.8px solid #3B82F6;
-  color:#FFFFFF;
-}
-
-/* Bottom Group */
+.srv-chip{height:32px;padding:0 14px;border-radius:6px;border:1.5px solid rgba(255,255,255,.26);background:rgba(15,20,30,.72);color:#FFF;font-size:12px;font-weight:800;letter-spacing:.3px;white-space:nowrap;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+.srv-chip.active{background:rgba(15,20,30,.88);border:1.8px solid #3B82F6;color:#FFF}
 .bottom-group{display:flex;flex-direction:column;gap:6px;width:100%}
-.transport-row{
-  display:flex;align-items:center;justify-content:center;gap:24px;width:100%;padding:2px 0;
-}
-.t-btn{
-  width:40px;height:40px;min-width:40px;border:0;background:transparent;color:#FFFFFF;
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-  filter:drop-shadow(0 1px 4px rgba(0,0,0,.95));padding:4px;
-}
+.transport-row{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;padding:2px 0}
+.t-btn{width:40px;height:40px;min-width:40px;border:0;background:transparent;color:#FFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;filter:drop-shadow(0 1px 4px rgba(0,0,0,.95));padding:4px}
 .t-btn:active{transform:scale(.88)}
 .t-btn svg{width:24px;height:24px;fill:currentColor;stroke:none;overflow:visible}
 .t-btn.outline svg{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .t-btn.play-main{width:46px;height:46px}
 .t-btn.play-main svg{width:30px;height:30px}
-
-/* Bottom Timeline Row */
-.progress-row{
-  display:flex;align-items:center;gap:10px;width:100%;
-}
-.time-lbl{
-  font-size:12px;font-weight:700;color:#FFFFFF;min-width:36px;
-  font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.95);
-}
+/* FIXED FULLSCREEN ICON - FULL BRACKETS, NOT BROKEN */
+.t-btn.fullscreen-active{background:rgba(59,130,246,.25);border-radius:10px}
+.t-btn.fullscreen-active svg{stroke:#93C5FD}
+.progress-row{display:flex;align-items:center;gap:10px;width:100%}
+.time-lbl{font-size:12px;font-weight:700;color:#FFF;min-width:36px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.95)}
 .time-lbl.right{text-align:right}
-.slider-wrap{
-  flex:1;position:relative;height:16px;display:flex;align-items:center;cursor:pointer;
-}
-#seekBar{
-  width:100%;height:3px;-webkit-appearance:none;appearance:none;
-  background:linear-gradient(90deg, #EF4444 0%, rgba(255,255,255,0.28) 0%);
-  border-radius:999px;outline:none;cursor:pointer;
-}
-#seekBar::-webkit-slider-thumb{
-  -webkit-appearance:none;width:11px;height:11px;border-radius:50%;
-  background:#FFFFFF;border:0;box-shadow:0 1px 4px rgba(0,0,0,.8);cursor:pointer;
-}
-#seekBar::-moz-range-thumb{
-  width:11px;height:11px;border-radius:50%;
-  background:#FFFFFF;border:0;cursor:pointer;
-}
-
-/* Premium Floating Glass Quality Popup */
-#popupBackdrop{
-  position:absolute;inset:0;z-index:34;
-  background:rgba(0,0,0,.52);
-  backdrop-filter:blur(5px);
-  display:none;align-items:center;justify-content:center;padding:18px;
-}
+.slider-wrap{flex:1;position:relative;height:16px;display:flex;align-items:center;cursor:pointer}
+#seekBar{width:100%;height:3px;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,#EF4444 0%,rgba(255,255,255,0.28) 0%);border-radius:999px;outline:none;cursor:pointer}
+#seekBar::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#FFF;border:0;box-shadow:0 1px 4px rgba(0,0,0,.8);cursor:pointer}
+#seekBar::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#FFF;border:0;cursor:pointer}
+#popupBackdrop{position:absolute;inset:0;z-index:34;background:rgba(0,0,0,.52);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px}
 #popupBackdrop.open{display:flex}
-.premium-popup{
-  width:min(340px,88vw);max-height:76vh;
-  background:linear-gradient(165deg,rgba(26,31,43,.97) 0%,rgba(10,13,19,.99) 100%);
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:20px;
-  box-shadow:0 24px 60px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.12);
-  display:flex;flex-direction:column;overflow:hidden;
-  animation:popIn .18s cubic-bezier(.16,1,.3,1);
-}
-@keyframes popIn{
-  from{opacity:0;transform:scale(.93) translateY(6px)}
-  to{opacity:1;transform:scale(1) translateY(0)}
-}
-.popup-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:13px 16px;
-  border-bottom:1px solid rgba(255,255,255,.09);
-  background:rgba(255,255,255,.02);
-}
-.popup-title{
-  display:flex;align-items:center;gap:8px;
-  font-size:14px;font-weight:800;color:#FFFFFF;letter-spacing:.2px;
-}
-.popup-badge{
-  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;
-  background:rgba(59,130,246,.22);color:#93C5FD;border:1px solid rgba(59,130,246,.38);
-}
-.popup-close{
-  width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.06);color:#E2E8F0;font-size:13px;font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-}
+.premium-popup{width:min(340px,88vw);max-height:76vh;background:linear-gradient(165deg,rgba(26,31,43,.97) 0%,rgba(10,13,19,.99) 100%);border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;overflow:hidden;animation:popIn .18s cubic-bezier(.16,1,.3,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.93) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.popup-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02)}
+.popup-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#FFF;letter-spacing:.2px}
+.popup-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(59,130,246,.22);color:#93C5FD;border:1px solid rgba(59,130,246,.38)}
+.popup-close{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#E2E8F0;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .popup-close:active{transform:scale(.9)}
-.popup-body{
-  padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
-}
-.q-card{
-  padding:11px 14px;border-radius:13px;
-  border:1px solid rgba(255,255,255,.09);
-  background:rgba(255,255,255,.04);
-  color:#E2E8F0;font-size:12.5px;font-weight:700;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  cursor:pointer;transition:all .14s ease;
-}
+.popup-body{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.q-card{padding:11px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#E2E8F0;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:all .14s ease}
 .q-card:hover{background:rgba(255,255,255,.08)}
 .q-card:active{transform:scale(.98)}
-.q-card.active{
-  border-color:rgba(59,130,246,.85);
-  background:linear-gradient(90deg,rgba(59,130,246,.24) 0%,rgba(37,99,235,.10) 100%);
-  color:#FFFFFF;
-  box-shadow:0 4px 16px rgba(37,99,235,.22);
-}
+.q-card.active{border-color:rgba(59,130,246,.85);background:linear-gradient(90deg,rgba(59,130,246,.24) 0%,rgba(37,99,235,.10) 100%);color:#FFF;box-shadow:0 4px 16px rgba(37,99,235,.22)}
 .q-left{display:flex;flex-direction:column;gap:2px}
-.q-main{font-size:13px;font-weight:800;color:#FFFFFF}
+.q-main{font-size:13px;font-weight:800;color:#FFF}
 .q-sub{font-size:10.5px;font-weight:600;color:#94A3B8}
-.q-check{
-  width:20px;height:20px;border-radius:50%;
-  background:#3B82F6;color:#fff;font-size:11px;font-weight:900;
-  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-
-/* Rounded Pill Center HUD (Matching Screenshot 1000032218.jpg) */
-#centerHud{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);z-index:32;
-  min-width:176px;height:68px;padding:0 22px;border-radius:14px;
-  background:rgba(20,26,38,.92);
-  backdrop-filter:blur(8px);
-  border:1.5px solid rgba(255,255,255,.16);
-  box-shadow:0 14px 36px rgba(0,0,0,.72);
-  display:none;align-items:center;justify-content:center;gap:14px;
-  pointer-events:none;transition:opacity .12s ease,transform .12s ease;
-}
+.q-check{width:20px;height:20px;border-radius:50%;background:#3B82F6;color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+#centerHud{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);z-index:32;min-width:176px;height:68px;padding:0 22px;border-radius:14px;background:rgba(20,26,38,.92);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;gap:14px;pointer-events:none;transition:opacity .12s ease,transform .12s ease}
 #centerHud.show{display:flex;opacity:1;transform:translate(-50%,-50%) scale(1)}
-.hud-svg-icon{
-  width:26px;height:26px;fill:none;stroke:#FFFFFF;stroke-width:2.3;
-  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;overflow:visible;
-}
-.hud-pct-val{
-  font-size:21px;font-weight:700;color:#FFFFFF;line-height:1;
-  font-variant-numeric:tabular-nums;letter-spacing:.2px;
-}
-
-/* Toast */
-#toast{
-  position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:40;
-  background:rgba(15,18,24,.92);border:1px solid rgba(255,255,255,.18);color:#fff;
-  padding:6px 15px;border-radius:999px;font-size:11.5px;font-weight:700;
-  opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;
-}
+.hud-svg-icon{width:26px;height:26px;fill:none;stroke:#FFF;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;overflow:visible}
+.hud-pct-val{font-size:21px;font-weight:700;color:#FFF;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+#toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(15,18,24,.92);border:1px solid rgba(255,255,255,.18);color:#fff;padding:6px 15px;border-radius:999px;font-size:11.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 #toast.show{opacity:1}
+#tapToFullscreen{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#000;flex-direction:column;gap:14px}
+#tapToFullscreen.show{display:flex}
+#tapToFullscreen b{font-size:16px;color:#fff}
+#tapToFullscreen span{font-size:12px;color:#94A3B8}
+#tapToFullscreen button{padding:12px 28px;border-radius:999px;background:#EF4444;border:0;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="playerStage">
   <video id="video" class="fit-fill" playsinline webkit-playsinline autoplay></video>
-
-  <div id="loaderBox">
-    <div class="spinner"></div>
-    <div id="loaderText">Loading...</div>
-  </div>
-
-  <div id="errorBox">
-    <b>Stream Unavailable</b>
-    <span id="errorMsg">Unable to play this stream right now. Try reload or switch server.</span>
-    <div class="err-actions">
-      <button class="err-btn primary" id="retryBtn">Reload ↻</button>
-      <button class="err-btn" id="errBackBtn">← Back</button>
-    </div>
-  </div>
-
-  <!-- Rounded Pill Center HUD for Left Brightness & Right Volume -->
-  <div id="centerHud">
-    <svg class="hud-svg-icon" id="hudSvg" viewBox="0 0 24 24">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFFFFF" stroke="none"/>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-    </svg>
-    <span class="hud-pct-val" id="hudPctText">93%</span>
-  </div>
-
+  <div id="loaderBox"><div class="spinner"></div><div id="loaderText">Loading...</div></div>
+  <div id="errorBox"><b>Stream Unavailable</b><span id="errorMsg">Unable to play this stream right now. Try reload or switch server.</span><div class="err-actions"><button class="err-btn primary" id="retryBtn">Reload ↻</button><button class="err-btn" id="errBackBtn">← Back</button></div></div>
+  <div id="centerHud"><svg class="hud-svg-icon" id="hudSvg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFFFFF" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span class="hud-pct-val" id="hudPctText">93%</span></div>
   <div id="toast"></div>
-
+  <div id="tapToFullscreen"><b>Tap to Enter Full Screen</b><span>Status bar hide করতে একবার ট্যাপ করো</span><button id="tapFsBtn">▶ Full Screen</button></div>
   <div id="controlsOverlay">
-    <button id="unlockBtn" title="Unlock">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg>
-    </button>
-
-    <!-- TOP GROUP -->
+    <button id="unlockBtn" title="Unlock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg></button>
     <div class="top-group">
       <div class="top-header-row">
-        <div class="top-left">
-          <button class="icon-btn" id="backBtn" title="Back">
-            <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          </button>
-          <h1 id="chName">South Africa vs Bangladesh</h1>
-        </div>
-        <div class="top-right">
-          <button class="icon-btn" id="muteBtn" title="Audio / Mute">
-            <svg id="muteIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          </button>
-          <button class="icon-btn" id="lockBtn" title="Lock Screen">
-            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/></svg>
-          </button>
-        </div>
+        <div class="top-left"><button class="icon-btn" id="backBtn" title="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h1 id="chName">South Africa vs Bangladesh</h1></div>
+        <div class="top-right"><button class="icon-btn" id="muteBtn" title="Audio / Mute"><svg id="muteIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><button class="icon-btn" id="lockBtn" title="Lock Screen"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/></svg></button></div>
       </div>
-
-      <!-- RELOAD + SERVER CHIPS ROW -->
-      <div class="server-row" id="serverRow">
-        <button class="reload-circle" id="reloadStreamBtn" title="Reload Stream">
-          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-        </button>
-        <div class="server-chips" id="serverChips"></div>
-      </div>
+      <div class="server-row" id="serverRow"><button class="reload-circle" id="reloadStreamBtn" title="Reload Stream"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button><div class="server-chips" id="serverChips"></div></div>
     </div>
-
-    <!-- BOTTOM GROUP -->
     <div class="bottom-group">
       <div class="transport-row">
-        <!-- Crisp Complete Fullscreen Brackets Icon -->
+        <!-- ✅ FIXED: Full Screen / Fit Icon - Complete Corners, Not Broken -->
         <button class="t-btn outline" id="aspectBtn" title="Full Screen / Fit Mode">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 9V4h5"/>
-            <path d="M20 9V4h-5"/>
-            <path d="M4 15v5h5"/>
-            <path d="M20 15v5h-5"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
           </svg>
         </button>
-        <button class="t-btn outline" id="pipBtn" title="Picture in Picture">
-          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
-        </button>
-        <button class="t-btn" id="rewBtn" title="Back 10s">
-          <svg viewBox="0 0 24 24"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg>
-        </button>
-        <button class="t-btn play-main" id="playPauseBtn" title="Play / Pause">
-          <svg id="playIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-        </button>
-        <button class="t-btn" id="fwdBtn" title="Forward 10s">
-          <svg viewBox="0 0 24 24"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg>
-        </button>
-        <button class="t-btn outline" id="qualityBtn" title="Quality Settings">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-        <button class="t-btn outline" id="subBtn" title="Audio & Fit">
-          <svg viewBox="0 0 24 24"><path d="M4 17v-2a2 2 0 0 1 2-2h4"/><path d="M14 17v-2a2 2 0 0 1 2-2h4"/><line x1="6" y1="9" x2="10" y2="9"/><line x1="14" y1="9" x2="18" y2="9"/></svg>
-        </button>
+        <button class="t-btn outline" id="pipBtn" title="Picture in Picture"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></svg></button>
+        <button class="t-btn" id="rewBtn" title="Back 10s"><svg viewBox="0 0 24 24"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg></button>
+        <button class="t-btn play-main" id="playPauseBtn" title="Play / Pause"><svg id="playIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+        <button class="t-btn" id="fwdBtn" title="Forward 10s"><svg viewBox="0 0 24 24"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg></button>
+        <button class="t-btn outline" id="qualityBtn" title="Quality Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        <button class="t-btn outline" id="subBtn" title="Audio & Fit"><svg viewBox="0 0 24 24"><path d="M4 17v-2a2 2 0 0 1 2-2h4"/><path d="M14 17v-2a2 2 0 0 1 2-2h4"/><line x1="6" y1="9" x2="10" y2="9"/><line x1="14" y1="9" x2="18" y2="9"/></svg></button>
       </div>
-
-      <div class="progress-row">
-        <span class="time-lbl" id="curTime">00:00</span>
-        <div class="slider-wrap">
-          <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
-        </div>
-        <span class="time-lbl right" id="durTime">LIVE</span>
-      </div>
+      <div class="progress-row"><span class="time-lbl" id="curTime">00:00</span><div class="slider-wrap"><input type="range" id="seekBar" min="0" max="100" value="0" step="0.1"></div><span class="time-lbl right" id="durTime">LIVE</span></div>
     </div>
   </div>
-
-  <!-- Premium Quality & Options Popup -->
-  <div id="popupBackdrop" onclick="if(event.target===this)closePopup()">
-    <div class="premium-popup" onclick="event.stopPropagation()">
-      <div class="popup-head">
-        <div class="popup-title">
-          <span id="popupTitle">Video Quality</span>
-          <span class="popup-badge" id="popupBadge">ABR</span>
-        </div>
-        <button class="popup-close" onclick="closePopup()">✕</button>
-      </div>
-      <div class="popup-body" id="popupList"></div>
-    </div>
-  </div>
+  <div id="popupBackdrop" onclick="if(event.target===this)closePopup()"><div class="premium-popup" onclick="event.stopPropagation()"><div class="popup-head"><div class="popup-title"><span id="popupTitle">Video Quality</span><span class="popup-badge" id="popupBadge">ABR</span></div><button class="popup-close" onclick="closePopup()">✕</button></div><div class="popup-body" id="popupList"></div></div></div>
 </div>
-
 <script>
 (function(){
   const params = new URLSearchParams(location.search);
-
-  const state = {
-    url: params.get('url') || '',
-    name: params.get('name') || 'RS LIVE GO',
-    src: params.get('src') || 'Live TV',
-    group: params.get('group') || 'General',
-    drm: params.get('drm') || '',
-    license: params.get('license') || '',
-    keyId: params.get('keyId') || params.get('kid') || '',
-    key: params.get('key') || params.get('k') || '',
-    token: params.get('token') || '',
-    headers: params.get('headers') || '',
-    autoplay: params.get('autoplay') !== '0',
-    fitModes: ['fill', 'cover', 'contain'],
-    fitLabels: ['Fill', 'Cover', 'Contain'],
-    fitIdx: 0,
-    hls: null,
-    shaka: null,
-    hideTimer: null,
-    cssLandscape: false,
-    servers: [],
-    currentQualityLabel: 'Auto (Fast)'
-  };
-
+  const state = { url: params.get('url') || '', name: params.get('name') || 'RS LIVE GO', src: params.get('src') || 'Live TV', group: params.get('group') || 'General', drm: params.get('drm') || '', license: params.get('license') || '', keyId: params.get('keyId') || params.get('kid') || '', key: params.get('key') || params.get('k') || '', token: params.get('token') || '', headers: params.get('headers') || '', autoplay: params.get('autoplay') !== '0', fitModes: ['fill','cover','contain'], fitLabels: ['Fill','Cover','Contain'], fitIdx: 0, hls: null, shaka: null, hideTimer: null, cssLandscape: false, servers: [], currentQualityLabel: 'Auto (Fast)' };
   const stage = document.getElementById('playerStage');
   const video = document.getElementById('video');
   const overlay = document.getElementById('controlsOverlay');
@@ -440,651 +152,175 @@ video#video.fit-contain{object-fit:contain}
   const loaderText = document.getElementById('loaderText');
   const errorBox = document.getElementById('errorBox');
   const errorMsg = document.getElementById('errorMsg');
-
+  const tapBox = document.getElementById('tapToFullscreen');
   document.title = state.name + ' - RS LIVE GO';
   document.getElementById('chName').textContent = state.name;
-
   let toastTimer = null;
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
-  }
-
-  // Always rotate into full-screen landscape immediately on open
-  function syncLandscapeStage() {
-    stage.classList.add('css-landscape');
-    state.cssLandscape = true;
-    try { window.scrollTo(0, 1); } catch (e) {}
-  }
-
-  async function enterImmersiveFullscreen() {
+  function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1900); }
+  function syncLandscapeStage(){ stage.classList.add('css-landscape'); state.cssLandscape=true; try{window.scrollTo(0,1);}catch(e){} }
+  // ===== FULL SCREEN - FIRST TIME, NO STATUS / NAV =====
+  async function enterImmersiveFullscreen(){
     syncLandscapeStage();
-    try {
-      const el = document.documentElement;
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        if (el.requestFullscreen) {
-          await el.requestFullscreen({ navigationUI: 'hide' });
-        } else if (el.webkitRequestFullscreen) {
-          await el.webkitRequestFullscreen();
-        }
+    try{
+      const el=document.documentElement;
+      if(!document.fullscreenElement && !document.webkitFullscreenElement){
+        if(el.requestFullscreen) await el.requestFullscreen({navigationUI:'hide'});
+        else if(el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
       }
-    } catch (e) {}
-    try {
-      if (screen.orientation && screen.orientation.lock) {
-        await screen.orientation.lock('landscape');
-      }
-    } catch (e) {}
+    }catch(e){}
+    try{ if(screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); }catch(e){}
+    // Android WebView / Chrome: hide nav bar again after 300ms
+    setTimeout(()=>{ if(!document.fullscreenElement){ const el=document.documentElement; if(el.requestFullscreen) el.requestFullscreen({navigationUI:'hide'}).catch(()=>{}); } },300);
+    tapBox.classList.remove('show');
   }
-
+  // Try auto fullscreen on load
   syncLandscapeStage();
-  setTimeout(syncLandscapeStage, 50);
-  setTimeout(syncLandscapeStage, 250);
-
-  ['touchstart', 'pointerdown', 'click'].forEach(evt => {
-    document.addEventListener(evt, () => {
+  setTimeout(()=>{ enterImmersiveFullscreen(); },100);
+  setTimeout(syncLandscapeStage,250);
+  // If browser blocks autoplay fullscreen (needs gesture), show Tap button ONCE
+  setTimeout(()=>{ if(!document.fullscreenElement && !document.webkitFullscreenElement){ tapBox.classList.add('show'); } },1200);
+  document.getElementById('tapFsBtn').onclick = ()=>{ enterImmersiveFullscreen(); };
+  // Any tap -> try fullscreen + hide tap box
+  ['touchstart','pointerdown','click'].forEach(evt=>{
+    document.addEventListener(evt, ()=>{
       syncLandscapeStage();
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        const el = document.documentElement;
-        if (el.requestFullscreen) el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-        else if (el.webkitRequestFullscreen) { try { el.webkitRequestFullscreen(); } catch (e) {} }
+      if(!document.fullscreenElement && !document.webkitFullscreenElement){
+        const el=document.documentElement;
+        if(el.requestFullscreen) el.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+        else if(el.webkitRequestFullscreen){ try{el.webkitRequestFullscreen();}catch(e){} }
       }
-    }, { passive: true });
+      tapBox.classList.remove('show');
+    },{passive:true});
   });
-
-  document.addEventListener('fullscreenchange', syncLandscapeStage);
-  window.addEventListener('orientationchange', () => setTimeout(syncLandscapeStage, 120));
-
-  // Server chips ONLY for Live Sports events
-  const serverRow = document.getElementById('serverRow');
-  const serverChips = document.getElementById('serverChips');
-  const isSportsEvent = state.src.trim().toLowerCase() === 'live sports';
-
-  if (isSportsEvent) {
-    try {
-      const sp = JSON.parse(localStorage.getItem('rslive_sports_match') || 'null');
-      const matchesCurrentEvent = sp && sp.name && sp.name.trim().toLowerCase() === state.name.trim().toLowerCase();
-      if (matchesCurrentEvent && Array.isArray(sp.streams) && sp.streams.length > 0) {
-        state.servers = sp.streams.filter(s => s && (s.stream_url || s.url || s.src));
-        if (state.servers.length > 0) {
+  document.addEventListener('fullscreenchange', ()=>{ syncLandscapeStage(); if(document.fullscreenElement) tapBox.classList.remove('show'); });
+  window.addEventListener('orientationchange', ()=>setTimeout(syncLandscapeStage,120));
+  // Server chips ONLY for Live Sports
+  const serverRow=document.getElementById('serverRow');
+  const serverChips=document.getElementById('serverChips');
+  const isSportsEvent=state.src.trim().toLowerCase()==='live sports';
+  if(isSportsEvent){
+    try{
+      const sp=JSON.parse(localStorage.getItem('rslive_sports_match')||'null');
+      const matchesCurrentEvent=sp && sp.name && sp.name.trim().toLowerCase()===state.name.trim().toLowerCase();
+      if(matchesCurrentEvent && Array.isArray(sp.streams) && sp.streams.length>0){
+        state.servers=sp.streams.filter(s=>s && (s.stream_url||s.url||s.src));
+        if(state.servers.length>0){
           serverRow.classList.add('show');
-          state.servers.forEach((srv, idx) => {
-            const sUrl = (srv.stream_url || srv.url || srv.src || '').trim();
-            const isAct = sUrl === state.url || (idx === 0 && !state.url);
-            const chip = document.createElement('button');
-            chip.className = 'srv-chip' + (isAct ? ' active' : '');
-            chip.innerHTML = (isAct ? '<span>✓</span>' : '') + '<span>' + (srv.channel_name || srv.name || ('Server ' + (idx + 1))) + '</span>';
-            chip.onclick = (e) => {
-              e.stopPropagation();
-              document.querySelectorAll('.srv-chip').forEach((c, i) => {
-                c.classList.remove('active');
-                const label = state.servers[i]?.channel_name || state.servers[i]?.name || ('Server ' + (i + 1));
-                c.innerHTML = '<span>' + label + '</span>';
-              });
-              chip.classList.add('active');
-              const label = srv.channel_name || srv.name || ('Server ' + (idx + 1));
-              chip.innerHTML = '<span>✓</span><span>' + label + '</span>';
-              state.url = sUrl;
-              state.drm = srv.drm || '';
-              state.license = srv.license || '';
-              state.keyId = srv.keyId || srv.kid || '';
-              state.key = srv.key || srv.k || '';
-              state.token = srv.token || '';
-              state.headers = srv.headers || '';
-              loadStream();
-            };
+          state.servers.forEach((srv,idx)=>{
+            const sUrl=(srv.stream_url||srv.url||srv.src||'').trim();
+            const isAct=sUrl===state.url || (idx===0 && !state.url);
+            const chip=document.createElement('button');
+            chip.className='srv-chip'+(isAct?' active':'');
+            chip.innerHTML=(isAct?'<span>✓</span>':'')+'<span>'+(srv.channel_name||srv.name||('Server '+(idx+1)))+'</span>';
+            chip.onclick=(e)=>{ e.stopPropagation(); document.querySelectorAll('.srv-chip').forEach((c,i)=>{ c.classList.remove('active'); const label=state.servers[i]?.channel_name||state.servers[i]?.name||('Server '+(i+1)); c.innerHTML='<span>'+label+'</span>'; }); chip.classList.add('active'); const label=srv.channel_name||srv.name||('Server '+(idx+1)); chip.innerHTML='<span>✓</span><span>'+label+'</span>'; state.url=sUrl; state.drm=srv.drm||''; state.license=srv.license||''; state.keyId=srv.keyId||srv.kid||''; state.key=srv.key||srv.k||''; state.token=srv.token||''; state.headers=srv.headers||''; loadStream(); };
             serverChips.appendChild(chip);
           });
         }
       }
-    } catch (e) {}
-  } else {
-    try { localStorage.removeItem('rslive_sports_match'); } catch (e) {}
-    serverRow.classList.remove('show');
-    serverChips.innerHTML = '';
-  }
-
-  // Reload button
-  document.getElementById('reloadStreamBtn').onclick = (e) => {
-    e.stopPropagation();
-    showToast('Reloading...');
-    loadStream();
-  };
-
-  // Auto-hide controls
-  function resetHideTimer() {
-    overlay.classList.remove('hidden');
-    clearTimeout(state.hideTimer);
-    state.hideTimer = setTimeout(() => {
-      if (!video.paused && !overlay.classList.contains('locked')) {
-        overlay.classList.add('hidden');
-      }
-    }, 3400);
-  }
+    }catch(e){}
+  } else { try{localStorage.removeItem('rslive_sports_match');}catch(e){} serverRow.classList.remove('show'); serverChips.innerHTML=''; }
+  document.getElementById('reloadStreamBtn').onclick=(e)=>{ e.stopPropagation(); showToast('Reloading...'); loadStream(); };
+  function resetHideTimer(){ overlay.classList.remove('hidden'); clearTimeout(state.hideTimer); state.hideTimer=setTimeout(()=>{ if(!video.paused && !overlay.classList.contains('locked')) overlay.classList.add('hidden'); },3400); }
   resetHideTimer();
-
-  let isSwiping = false;
-  stage.addEventListener('click', (e) => {
-    if (isSwiping) return;
-    if (e.target.closest('#popupBackdrop')) return;
-    syncLandscapeStage();
-    if (overlay.classList.contains('hidden')) resetHideTimer();
-    else if (!overlay.classList.contains('locked')) overlay.classList.add('hidden');
-  });
-
-  // Rounded Pill Center HUD (Left Brightness & Right Volume)
-  const centerHud = document.getElementById('centerHud');
-  const hudSvg = document.getElementById('hudSvg');
-  const hudPctText = document.getElementById('hudPctText');
-
-  function showPillHud(mode, pct) {
-    const clamped = Math.min(100, Math.max(0, Math.round(pct)));
-    hudPctText.textContent = clamped + '%';
-    if (mode === 'volume') {
-      hudSvg.innerHTML = clamped === 0
-        ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFFFFF" stroke="none"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>'
-        : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFFFFF" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
-    } else {
-      hudSvg.innerHTML = '<circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>';
-    }
-    centerHud.classList.add('show');
+  let isSwiping=false;
+  stage.addEventListener('click',(e)=>{ if(isSwiping) return; if(e.target.closest('#popupBackdrop')) return; syncLandscapeStage(); if(overlay.classList.contains('hidden')) resetHideTimer(); else if(!overlay.classList.contains('locked')) overlay.classList.add('hidden'); });
+  const centerHud=document.getElementById('centerHud');
+  const hudSvg=document.getElementById('hudSvg');
+  const hudPctText=document.getElementById('hudPctText');
+  function showPillHud(mode,pct){ const clamped=Math.min(100,Math.max(0,Math.round(pct))); hudPctText.textContent=clamped+'%'; if(mode==='volume'){ hudSvg.innerHTML=clamped===0?'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFFFFF" stroke="none"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>':'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFFFFF" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'; } else { hudSvg.innerHTML='<circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>'; } centerHud.classList.add('show'); }
+  let touchStartX=0,touchStartY=0,swipeMode='',startVal=1,brightnessVal=1;
+  let hudHideTimeout=null;
+  stage.addEventListener('touchstart',(e)=>{ if(overlay.classList.contains('locked')||e.target.closest('#popupBackdrop')||e.touches.length!==1) return; isSwiping=false; swipeMode=''; touchStartX=e.touches[0].clientX; touchStartY=e.touches[0].clientY; const rect=stage.getBoundingClientRect(); const isRotated90=stage.classList.contains('css-landscape'); if(isRotated90){ const relX=(touchStartY-rect.top)/Math.max(1,rect.height); swipeMode=relX<0.5?'brightness':'volume'; } else { const relX=(touchStartX-rect.left)/Math.max(1,rect.width); swipeMode=relX<0.5?'brightness':'volume'; } if(swipeMode==='brightness') startVal=brightnessVal; else startVal=video.muted?0:video.volume; },{passive:true});
+  stage.addEventListener('touchmove',(e)=>{ if(!swipeMode||overlay.classList.contains('locked')||e.touches.length!==1) return; const isRotated90=stage.classList.contains('css-landscape'); const rawDy=isRotated90?(e.touches[0].clientX-touchStartX):(touchStartY-e.touches[0].clientY); if(!isSwiping && Math.abs(rawDy)>12){ isSwiping=true; clearTimeout(hudHideTimeout); } if(!isSwiping) return; const delta=rawDy/170; if(swipeMode==='volume'){ const nextVol=Math.min(1,Math.max(0,startVal+delta)); video.volume=nextVol; video.muted=nextVol===0; showPillHud('volume',Math.round(nextVol*100)); } else { brightnessVal=Math.min(1.45,Math.max(0.35,startVal+delta)); video.style.filter='brightness('+brightnessVal.toFixed(2)+')'; const pct=Math.round(((brightnessVal-0.35)/(1.45-0.35))*100); showPillHud('brightness',pct); } },{passive:true});
+  stage.addEventListener('touchend',()=>{ if(isSwiping){ hudHideTimeout=setTimeout(()=>{ centerHud.classList.remove('show'); },650); } setTimeout(()=>{ isSwiping=false; },90); swipeMode=''; },{passive:true});
+  document.getElementById('lockBtn').onclick=(e)=>{ e.stopPropagation(); overlay.classList.add('locked'); showToast('Locked'); };
+  document.getElementById('unlockBtn').onclick=(e)=>{ e.stopPropagation(); overlay.classList.remove('locked'); resetHideTimer(); showToast('Unlocked'); };
+  document.getElementById('muteBtn').onclick=(e)=>{ e.stopPropagation(); video.muted=!video.muted; if(!video.muted && video.volume===0) video.volume=1; document.getElementById('muteIcon').innerHTML=video.muted?'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2.2"/><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2.2"/>':'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'; showToast(video.muted?'Muted':'Audio On'); resetHideTimer(); };
+  // ===== FIXED FULLSCREEN BUTTON - SETTINGS ER PASE ER ICON =====
+  const aspectBtn=document.getElementById('aspectBtn');
+  function updateAspectBtnUI(){
+    aspectBtn.classList.toggle('fullscreen-active', state.fitIdx!==0);
+    aspectBtn.title='Fit: '+state.fitLabels[state.fitIdx]+' - Tap to change';
   }
-
-  // Note: When stage is rotated 90deg clockwise in CSS:
-  // Top of screen in portrait = Left of stage in landscape, Bottom of screen = Right of stage.
-  // Using clientX vs window.innerWidth: on portrait screen, left half (clientX < innerWidth*0.5) is top-half in landscape;
-  // To make LEFT side of the rotated landscape screen = Brightness and RIGHT side of the rotated landscape screen = Volume:
-  // In 90deg CW rotation, visual Left is upper screen (clientY < innerHeight*0.5) or we map using stage bounding box!
-  let touchStartX = 0, touchStartY = 0, swipeMode = '', startVal = 1, brightnessVal = 1;
-  let hudHideTimeout = null;
-
-  stage.addEventListener('touchstart', (e) => {
-    if (overlay.classList.contains('locked') || e.target.closest('#popupBackdrop') || e.touches.length !== 1) return;
-    isSwiping = false;
-    swipeMode = '';
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-
-    const rect = stage.getBoundingClientRect();
-    const isRotated90 = stage.classList.contains('css-landscape');
-    if (isRotated90) {
-      // After 90deg CW rotation, visual left-to-right runs from rect.top to rect.bottom (clientY)
-      const relX = (touchStartY - rect.top) / Math.max(1, rect.height);
-      swipeMode = relX < 0.5 ? 'brightness' : 'volume';
-    } else {
-      const relX = (touchStartX - rect.left) / Math.max(1, rect.width);
-      swipeMode = relX < 0.5 ? 'brightness' : 'volume';
-    }
-
-    if (swipeMode === 'brightness') {
-      startVal = brightnessVal;
-    } else {
-      startVal = video.muted ? 0 : video.volume;
-    }
-  }, { passive: true });
-
-  stage.addEventListener('touchmove', (e) => {
-    if (!swipeMode || overlay.classList.contains('locked') || e.touches.length !== 1) return;
-    const isRotated90 = stage.classList.contains('css-landscape');
-    // Visual up/down delta in landscape: dragging visually UP decreases clientX (or increases depending on touch)
-    const rawDy = isRotated90 ? (e.touches[0].clientX - touchStartX) : (touchStartY - e.touches[0].clientY);
-    if (!isSwiping && Math.abs(rawDy) > 12) {
-      isSwiping = true;
-      clearTimeout(hudHideTimeout);
-    }
-    if (!isSwiping) return;
-
-    const delta = rawDy / 170;
-    if (swipeMode === 'volume') {
-      const nextVol = Math.min(1, Math.max(0, startVal + delta));
-      video.volume = nextVol;
-      video.muted = nextVol === 0;
-      showPillHud('volume', Math.round(nextVol * 100));
-    } else {
-      brightnessVal = Math.min(1.45, Math.max(0.35, startVal + delta));
-      video.style.filter = 'brightness(' + brightnessVal.toFixed(2) + ')';
-      const pct = Math.round(((brightnessVal - 0.35) / (1.45 - 0.35)) * 100);
-      showPillHud('brightness', pct);
-    }
-  }, { passive: true });
-
-  stage.addEventListener('touchend', () => {
-    if (isSwiping) {
-      hudHideTimeout = setTimeout(() => {
-        centerHud.classList.remove('show');
-      }, 650);
-    }
-    setTimeout(() => { isSwiping = false; }, 90);
-    swipeMode = '';
-  }, { passive: true });
-
-  // Lock / Unlock
-  document.getElementById('lockBtn').onclick = (e) => {
-    e.stopPropagation();
-    overlay.classList.add('locked');
-    showToast('Locked');
-  };
-  document.getElementById('unlockBtn').onclick = (e) => {
-    e.stopPropagation();
-    overlay.classList.remove('locked');
-    resetHideTimer();
-    showToast('Unlocked');
-  };
-
-  // Mute / Audio
-  document.getElementById('muteBtn').onclick = (e) => {
-    e.stopPropagation();
-    video.muted = !video.muted;
-    if (!video.muted && video.volume === 0) video.volume = 1;
-    document.getElementById('muteIcon').innerHTML = video.muted
-      ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2.2"/><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2.2"/>'
-      : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
-    showToast(video.muted ? 'Muted' : 'Audio On');
-    resetHideTimer();
-  };
-
-  // Fullscreen & Screen Fit toggle
-  document.getElementById('aspectBtn').onclick = async (e) => {
+  aspectBtn.onclick=async(e)=>{
     e.stopPropagation();
     await enterImmersiveFullscreen();
-    state.fitIdx = (state.fitIdx + 1) % state.fitModes.length;
-    const mode = state.fitModes[state.fitIdx];
-    video.classList.remove('fit-fill', 'fit-cover', 'fit-contain');
-    video.classList.add('fit-' + mode);
-    showToast('Full Screen Fit: ' + state.fitLabels[state.fitIdx]);
+    state.fitIdx=(state.fitIdx+1)%state.fitModes.length;
+    const mode=state.fitModes[state.fitIdx];
+    video.classList.remove('fit-fill','fit-cover','fit-contain');
+    video.classList.add('fit-'+mode);
+    updateAspectBtnUI();
+    showToast('Full Screen Fit: '+state.fitLabels[state.fitIdx]);
     resetHideTimer();
   };
-
-  document.getElementById('pipBtn').onclick = async (e) => {
-    e.stopPropagation();
-    try {
-      if (document.pictureInPictureElement) await document.exitPictureInPicture();
-      else if (video.requestPictureInPicture) await video.requestPictureInPicture();
-      else showToast('PiP not supported');
-    } catch (err) { showToast('PiP unavailable'); }
-  };
-
-  document.getElementById('rewBtn').onclick = (e) => {
-    e.stopPropagation();
-    if (Number.isFinite(video.currentTime)) video.currentTime = Math.max(0, video.currentTime - 10);
-    showToast('-10s');
-    resetHideTimer();
-  };
-
-  document.getElementById('fwdBtn').onclick = (e) => {
-    e.stopPropagation();
-    if (Number.isFinite(video.currentTime)) {
-      video.currentTime = Number.isFinite(video.duration) && video.duration !== Infinity
-        ? Math.min(video.duration, video.currentTime + 10)
-        : video.currentTime + 10;
-    }
-    showToast('+10s');
-    resetHideTimer();
-  };
-
-  const playIcon = document.getElementById('playIcon');
-  function syncPlayIcon() {
-    playIcon.innerHTML = video.paused
-      ? '<polygon points="6 4 20 12 6 20 6 4"/>'
-      : '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
-  }
-  video.addEventListener('play', syncPlayIcon);
-  video.addEventListener('pause', syncPlayIcon);
-
-  document.getElementById('playPauseBtn').onclick = (e) => {
-    e.stopPropagation();
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
-    resetHideTimer();
-  };
-
-  // Premium Quality Popup
-  const popupBackdrop = document.getElementById('popupBackdrop');
-  const popupList = document.getElementById('popupList');
-  const popupTitle = document.getElementById('popupTitle');
-  const popupBadge = document.getElementById('popupBadge');
-
-  window.closePopup = function() {
-    popupBackdrop.classList.remove('open');
-    syncLandscapeStage();
-  };
-
-  let currentQualitySetter = null;
-  let currentQualityLevels = [];
-  let activeQualityIdx = -1;
-
-  function openQualityPopup() {
-    syncLandscapeStage();
-    popupTitle.textContent = 'Select Quality';
-    popupBadge.textContent = state.currentQualityLabel;
-    popupList.innerHTML = '';
-
-    const makeCard = (title, sub, idx, isAct) => {
-      const card = document.createElement('div');
-      card.className = 'q-card' + (isAct ? ' active' : '');
-      card.innerHTML =
-        '<div class="q-left"><span class="q-main">' + title + '</span><span class="q-sub">' + sub + '</span></div>' +
-        (isAct ? '<span class="q-check">✓</span>' : '');
-      card.onclick = () => {
-        activeQualityIdx = idx;
-        state.currentQualityLabel = title;
-        if (typeof currentQualitySetter === 'function') currentQualitySetter(idx);
-        closePopup();
-        showToast('Quality: ' + title);
-      };
-      popupList.appendChild(card);
-    };
-
-    makeCard('Auto (Fast ABR)', 'Adapts automatically for smooth playback', -1, activeQualityIdx === -1);
-    currentQualityLevels.forEach(lv => {
-      makeCard(lv.label, lv.sub || 'High Definition Stream', lv.id, activeQualityIdx === lv.id);
-    });
-
-    popupBackdrop.classList.add('open');
-  }
-
-  document.getElementById('qualityBtn').onclick = (e) => {
-    e.stopPropagation();
-    openQualityPopup();
-  };
-
-  document.getElementById('subBtn').onclick = (e) => {
-    e.stopPropagation();
-    syncLandscapeStage();
-    popupTitle.textContent = 'Screen Fit & Display';
-    popupBadge.textContent = state.fitLabels[state.fitIdx];
-    popupList.innerHTML = '';
-
-    state.fitModes.forEach((m, idx) => {
-      const desc = idx === 0 ? 'Stretch to fill full screen edge-to-edge'
-        : idx === 1 ? 'Crop slightly to fill without distortion'
-        : 'Original aspect ratio with clean framing';
-      const card = document.createElement('div');
-      card.className = 'q-card' + (state.fitIdx === idx ? ' active' : '');
-      card.innerHTML =
-        '<div class="q-left"><span class="q-main">' + state.fitLabels[idx] + ' Mode</span><span class="q-sub">' + desc + '</span></div>' +
-        (state.fitIdx === idx ? '<span class="q-check">✓</span>' : '');
-      card.onclick = () => {
-        state.fitIdx = idx;
-        video.classList.remove('fit-fill', 'fit-cover', 'fit-contain');
-        video.classList.add('fit-' + m);
-        closePopup();
-        showToast('Fit: ' + state.fitLabels[idx]);
-      };
-      popupList.appendChild(card);
-    });
-
-    popupBackdrop.classList.add('open');
-  };
-
-  // Timeline bar
-  const seekBar = document.getElementById('seekBar');
-  const curTime = document.getElementById('curTime');
-  const durTime = document.getElementById('durTime');
-
-  function fmtSec(s) {
-    if (!Number.isFinite(s) || s < 0) return '00:00';
-    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
-    return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
-  }
-  function paintSlider(pct) {
-    const p = Math.min(100, Math.max(0, pct));
-    seekBar.value = p;
-    seekBar.style.background = `linear-gradient(90deg, #EF4444 ${p}%, rgba(255,255,255,0.28) ${p}%)`;
-  }
-
-  video.addEventListener('timeupdate', () => {
-    if (Number.isFinite(video.duration) && video.duration > 0 && video.duration !== Infinity) {
-      curTime.textContent = fmtSec(video.currentTime);
-      durTime.textContent = fmtSec(video.duration);
-      paintSlider((video.currentTime / video.duration) * 100);
-    } else {
-      curTime.textContent = fmtSec(video.currentTime);
-      durTime.textContent = 'LIVE';
-      paintSlider(100);
-    }
-  });
-
-  seekBar.addEventListener('input', (e) => {
-    e.stopPropagation();
-    if (Number.isFinite(video.duration) && video.duration > 0 && video.duration !== Infinity) {
-      const pct = Number(seekBar.value);
-      video.currentTime = (pct / 100) * video.duration;
-      paintSlider(pct);
-    }
-  });
-
-  // Clean exit back to channel list
-  async function destroyEngines() {
-    if (state.hls) { try { state.hls.destroy(); } catch (e) {} state.hls = null; }
-    if (state.shaka) { try { await state.shaka.destroy(); } catch (e) {} state.shaka = null; }
-    try { video.pause(); } catch (e) {}
-    video.removeAttribute('src');
-    video.load();
-  }
-
-  async function goBack() {
-    await destroyEngines();
-    try {
-      if (document.fullscreenElement && document.exitFullscreen) {
-        await document.exitFullscreen();
-      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
-        await document.webkitExitFullscreen();
-      }
-    } catch (e) {}
-    try {
-      if (screen.orientation && screen.orientation.unlock) {
-        screen.orientation.unlock();
-      }
-    } catch (e) {}
-    stage.classList.remove('css-landscape');
-    try {
-      if (document.referrer && new URL(document.referrer).origin === location.origin) {
-        location.replace(document.referrer);
-        return;
-      }
-    } catch (e) {}
-    location.replace('index.html');
-  }
-
-  document.getElementById('backBtn').onclick = (e) => { e.stopPropagation(); goBack(); };
-  document.getElementById('errBackBtn').onclick = (e) => { e.stopPropagation(); goBack(); };
-  document.getElementById('retryBtn').onclick = (e) => { e.stopPropagation(); loadStream(); };
-
-  function setQualityCatalog(levels, currentIdx, onSelect) {
-    currentQualityLevels = levels || [];
-    activeQualityIdx = currentIdx;
-    currentQualitySetter = onSelect;
-  }
-
-  function extractClearKeys() {
-    const map = {};
-    if (state.keyId && state.key) {
-      map[state.keyId.trim().toLowerCase()] = state.key.trim().toLowerCase();
-      return map;
-    }
-    const raw = (state.drm || '') + ' ' + (state.license || '');
-    const pairMatch = raw.match(/([0-9a-fA-F]{16,32})\s*:\s*([0-9a-fA-F]{16,32})/);
-    if (pairMatch) {
-      map[pairMatch[1].toLowerCase()] = pairMatch[2].toLowerCase();
-    }
-    return map;
-  }
-
-  async function loadStream() {
-    errorBox.classList.remove('show');
-    loaderBox.classList.remove('hidden');
-    loaderText.textContent = 'Connecting...';
-    state.currentQualityLabel = 'Auto (Fast)';
-    paintSlider(0);
-    await destroyEngines();
-
-    let streamUrl = state.url.trim();
-    if (!streamUrl) {
-      loaderBox.classList.add('hidden');
-      errorMsg.textContent = 'No stream URL found.';
-      errorBox.classList.add('show');
-      return;
-    }
-
-    let hashClearKeys = {};
-    const hashIdx = streamUrl.indexOf('#');
-    if (hashIdx !== -1) {
-      const hashStr = streamUrl.slice(hashIdx + 1);
-      streamUrl = streamUrl.slice(0, hashIdx);
-      const hp = new URLSearchParams(hashStr.replace(/;/g, '&'));
-      const hKid = hp.get('keyId') || hp.get('kid');
-      const hKey = hp.get('key') || hp.get('k');
-      if (hKid && hKey) hashClearKeys[hKid.trim().toLowerCase()] = hKey.trim().toLowerCase();
-      const ck = hp.get('clearkey') || hp.get('clearKey');
-      if (ck && ck.includes(':')) {
-        const [a, b] = ck.split(':');
-        if (a && b) hashClearKeys[a.trim().toLowerCase()] = b.trim().toLowerCase();
-      }
-    }
-
-    if (state.token && !streamUrl.includes(state.token)) {
-      streamUrl += (streamUrl.includes('?') ? '&' : '?') + state.token.replace(/^[?&]/, '');
-    }
-
-    const clearKeys = { ...extractClearKeys(), ...hashClearKeys };
-    const hasClearKey = Object.keys(clearKeys).length > 0;
-    const isDash = /\.mpd(\?|$)/i.test(streamUrl) || hasClearKey || Boolean(state.license && /^https?:/i.test(state.license));
-
-    if (isDash && window.shaka) {
-      try {
+  updateAspectBtnUI();
+  document.getElementById('pipBtn').onclick=async(e)=>{ e.stopPropagation(); try{ if(document.pictureInPictureElement) await document.exitPictureInPicture(); else if(video.requestPictureInPicture) await video.requestPictureInPicture(); else showToast('PiP not supported'); }catch(err){ showToast('PiP unavailable'); } };
+  document.getElementById('rewBtn').onclick=(e)=>{ e.stopPropagation(); if(Number.isFinite(video.currentTime)) video.currentTime=Math.max(0,video.currentTime-10); showToast('-10s'); resetHideTimer(); };
+  document.getElementById('fwdBtn').onclick=(e)=>{ e.stopPropagation(); if(Number.isFinite(video.currentTime)){ video.currentTime=Number.isFinite(video.duration)&&video.duration!==Infinity?Math.min(video.duration,video.currentTime+10):video.currentTime+10; } showToast('+10s'); resetHideTimer(); };
+  const playIcon=document.getElementById('playIcon');
+  function syncPlayIcon(){ playIcon.innerHTML=video.paused?'<polygon points="6 4 20 12 6 20 6 4"/>':'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'; }
+  video.addEventListener('play',syncPlayIcon); video.addEventListener('pause',syncPlayIcon);
+  document.getElementById('playPauseBtn').onclick=(e)=>{ e.stopPropagation(); if(video.paused) video.play().catch(()=>{}); else video.pause(); resetHideTimer(); };
+  const popupBackdrop=document.getElementById('popupBackdrop');
+  const popupList=document.getElementById('popupList');
+  const popupTitle=document.getElementById('popupTitle');
+  const popupBadge=document.getElementById('popupBadge');
+  window.closePopup=function(){ popupBackdrop.classList.remove('open'); syncLandscapeStage(); };
+  let currentQualitySetter=null,currentQualityLevels=[],activeQualityIdx=-1;
+  function openQualityPopup(){ syncLandscapeStage(); popupTitle.textContent='Select Quality'; popupBadge.textContent=state.currentQualityLabel; popupList.innerHTML=''; const makeCard=(title,sub,idx,isAct)=>{ const card=document.createElement('div'); card.className='q-card'+(isAct?' active':''); card.innerHTML='<div class="q-left"><span class="q-main">'+title+'</span><span class="q-sub">'+sub+'</span></div>'+(isAct?'<span class="q-check">✓</span>':''); card.onclick=()=>{ activeQualityIdx=idx; state.currentQualityLabel=title; if(typeof currentQualitySetter==='function') currentQualitySetter(idx); closePopup(); showToast('Quality: '+title); }; popupList.appendChild(card); }; makeCard('Auto (Fast ABR)','Adapts automatically for smooth playback',-1,activeQualityIdx===-1); currentQualityLevels.forEach(lv=>{ makeCard(lv.label,lv.sub||'High Definition Stream',lv.id,activeQualityIdx===lv.id); }); popupBackdrop.classList.add('open'); }
+  document.getElementById('qualityBtn').onclick=(e)=>{ e.stopPropagation(); openQualityPopup(); };
+  document.getElementById('subBtn').onclick=(e)=>{ e.stopPropagation(); syncLandscapeStage(); popupTitle.textContent='Screen Fit & Display'; popupBadge.textContent=state.fitLabels[state.fitIdx]; popupList.innerHTML=''; state.fitModes.forEach((m,idx)=>{ const desc=idx===0?'Stretch to fill full screen edge-to-edge':idx===1?'Crop slightly to fill without distortion':'Original aspect ratio with clean framing'; const card=document.createElement('div'); card.className='q-card'+(state.fitIdx===idx?' active':''); card.innerHTML='<div class="q-left"><span class="q-main">'+state.fitLabels[idx]+' Mode</span><span class="q-sub">'+desc+'</span></div>'+(state.fitIdx===idx?'<span class="q-check">✓</span>':''); card.onclick=()=>{ state.fitIdx=idx; video.classList.remove('fit-fill','fit-cover','fit-contain'); video.classList.add('fit-'+m); updateAspectBtnUI(); closePopup(); showToast('Fit: '+state.fitLabels[idx]); }; popupList.appendChild(card); }); popupBackdrop.classList.add('open'); };
+  const seekBar=document.getElementById('seekBar');
+  const curTime=document.getElementById('curTime');
+  const durTime=document.getElementById('durTime');
+  function fmtSec(s){ if(!Number.isFinite(s)||s<0) return '00:00'; const m=Math.floor(s/60),sec=Math.floor(s%60); return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'); }
+  function paintSlider(pct){ const p=Math.min(100,Math.max(0,pct)); seekBar.value=p; seekBar.style.background=`linear-gradient(90deg,#EF4444 ${p}%,rgba(255,255,255,0.28) ${p}%)`; }
+  video.addEventListener('timeupdate',()=>{ if(Number.isFinite(video.duration)&&video.duration>0&&video.duration!==Infinity){ curTime.textContent=fmtSec(video.currentTime); durTime.textContent=fmtSec(video.duration); paintSlider((video.currentTime/video.duration)*100); } else { curTime.textContent=fmtSec(video.currentTime); durTime.textContent='LIVE'; paintSlider(100); } });
+  seekBar.addEventListener('input',(e)=>{ e.stopPropagation(); if(Number.isFinite(video.duration)&&video.duration>0&&video.duration!==Infinity){ const pct=Number(seekBar.value); video.currentTime=(pct/100)*video.duration; paintSlider(pct); } });
+  async function destroyEngines(){ if(state.hls){ try{state.hls.destroy();}catch(e){} state.hls=null; } if(state.shaka){ try{await state.shaka.destroy();}catch(e){} state.shaka=null; } try{video.pause();}catch(e){} video.removeAttribute('src'); video.load(); }
+  async function goBack(){ await destroyEngines(); try{ if(document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen(); else if(document.webkitFullscreenElement && document.webkitExitFullscreen) await document.webkitExitFullscreen(); }catch(e){} try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){} stage.classList.remove('css-landscape'); try{ if(document.referrer && new URL(document.referrer).origin===location.origin){ location.replace(document.referrer); return; } }catch(e){} location.replace('index.html'); }
+  document.getElementById('backBtn').onclick=(e)=>{ e.stopPropagation(); goBack(); };
+  document.getElementById('errBackBtn').onclick=(e)=>{ e.stopPropagation(); goBack(); };
+  document.getElementById('retryBtn').onclick=(e)=>{ e.stopPropagation(); loadStream(); };
+  function setQualityCatalog(levels,currentIdx,onSelect){ currentQualityLevels=levels||[]; activeQualityIdx=currentIdx; currentQualitySetter=onSelect; }
+  function extractClearKeys(){ const map={}; if(state.keyId && state.key){ map[state.keyId.trim().toLowerCase()]=state.key.trim().toLowerCase(); return map; } const raw=(state.drm||'')+' '+(state.license||''); const pairMatch=raw.match(/([0-9a-fA-F]{16,32})\s*:\s*([0-9a-fA-F]{16,32})/); if(pairMatch) map[pairMatch[1].toLowerCase()]=pairMatch[2].toLowerCase(); return map; }
+  async function loadStream(){
+    errorBox.classList.remove('show'); loaderBox.classList.remove('hidden'); loaderText.textContent='Connecting...'; state.currentQualityLabel='Auto (Fast)'; paintSlider(0); await destroyEngines();
+    let streamUrl=state.url.trim(); if(!streamUrl){ loaderBox.classList.add('hidden'); errorMsg.textContent='No stream URL found.'; errorBox.classList.add('show'); return; }
+    let hashClearKeys={}; const hashIdx=streamUrl.indexOf('#'); if(hashIdx!==-1){ const hashStr=streamUrl.slice(hashIdx+1); streamUrl=streamUrl.slice(0,hashIdx); const hp=new URLSearchParams(hashStr.replace(/;/g,'&')); const hKid=hp.get('keyId')||hp.get('kid'); const hKey=hp.get('key')||hp.get('k'); if(hKid && hKey) hashClearKeys[hKid.trim().toLowerCase()]=hKey.trim().toLowerCase(); const ck=hp.get('clearkey')||hp.get('clearKey'); if(ck && ck.includes(':')){ const [a,b]=ck.split(':'); if(a && b) hashClearKeys[a.trim().toLowerCase()]=b.trim().toLowerCase(); } }
+    if(state.token && !streamUrl.includes(state.token)) streamUrl+=(streamUrl.includes('?')?'&':'?')+state.token.replace(/^[?&]/,'');
+    const clearKeys={...extractClearKeys(),...hashClearKeys}; const hasClearKey=Object.keys(clearKeys).length>0; const isDash=/\.mpd(\?|$)/i.test(streamUrl)||hasClearKey||Boolean(state.license && /^https?:/i.test(state.license));
+    if(isDash && window.shaka){
+      try{
         shaka.polyfill.installAll();
-        if (shaka.Player.isBrowserSupported()) {
-          const player = new shaka.Player();
-          await player.attach(video);
-          state.shaka = player;
-
-          player.configure({
-            streaming: {
-              lowLatencyMode: true,
-              bufferingGoal: 3,
-              rebufferingGoal: 1,
-              bufferBehind: 12,
-              retryParameters: { timeout: 7000, maxAttempts: 3, baseDelay: 250, backoffFactor: 1.25 }
-            },
-            abr: { enabled: true, switchInterval: 1.5, bandwidthUpgradeTarget: 0.85, bandwidthDowngradeTarget: 0.95 }
-          });
-
-          const drmCfg = {};
-          if (hasClearKey) drmCfg.clearKeys = clearKeys;
-          if (state.license && /^https?:/i.test(state.license.trim())) {
-            drmCfg.servers = { 'com.widevine.alpha': state.license.trim() };
-          }
-          if (Object.keys(drmCfg).length) player.configure({ drm: drmCfg });
-
-          if (state.headers) {
-            try {
-              const hdrs = JSON.parse(state.headers);
-              player.getNetworkingEngine().registerRequestFilter((type, req) => {
-                Object.assign(req.headers, hdrs);
-              });
-            } catch (e) {}
-          }
-
-          player.addEventListener('error', (ev) => {
-            loaderBox.classList.add('hidden');
-            errorMsg.textContent = 'MPD / DRM Error (' + (ev?.detail?.code || 'Stream Offline') + ')';
-            errorBox.classList.add('show');
-          });
-
-          await player.load(streamUrl);
-          loaderBox.classList.add('hidden');
-
-          const tracks = player.getVariantTracks()
-            .filter((t, i, arr) => t.height && arr.findIndex(x => x.height === t.height) === i)
-            .sort((a, b) => (b.height || 0) - (a.height || 0))
-            .map(t => ({
-              id: t.id,
-              label: t.height + 'p',
-              sub: t.bandwidth ? (Math.round(t.bandwidth / 1000) + ' kbps') : 'DASH Stream'
-            }));
-
-          setQualityCatalog(tracks, -1, (id) => {
-            if (id === -1) player.configure({ abr: { enabled: true } });
-            else {
-              player.configure({ abr: { enabled: false } });
-              const tr = player.getVariantTracks().find(x => x.id === id);
-              if (tr) player.selectVariantTrack(tr, true);
-            }
-          });
-
-          if (state.autoplay) video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+        if(shaka.Player.isBrowserSupported()){
+          const player=new shaka.Player(); await player.attach(video); state.shaka=player;
+          player.configure({streaming:{lowLatencyMode:true,bufferingGoal:3,rebufferingGoal:1,bufferBehind:12,retryParameters:{timeout:7000,maxAttempts:3,baseDelay:250,backoffFactor:1.25}},abr:{enabled:true,switchInterval:1.5,bandwidthUpgradeTarget:0.85,bandwidthDowngradeTarget:0.95}});
+          const drmCfg={}; if(hasClearKey) drmCfg.clearKeys=clearKeys; if(state.license && /^https?:/i.test(state.license.trim())) drmCfg.servers={'com.widevine.alpha':state.license.trim()}; if(Object.keys(drmCfg).length) player.configure({drm:drmCfg});
+          if(state.headers){ try{ const hdrs=JSON.parse(state.headers); player.getNetworkingEngine().registerRequestFilter((type,req)=>{ Object.assign(req.headers,hdrs); }); }catch(e){} }
+          player.addEventListener('error',(ev)=>{ loaderBox.classList.add('hidden'); errorMsg.textContent='MPD / DRM Error ('+(ev?.detail?.code||'Stream Offline')+')'; errorBox.classList.add('show'); });
+          await player.load(streamUrl); loaderBox.classList.add('hidden');
+          const tracks=player.getVariantTracks().filter((t,i,arr)=>t.height && arr.findIndex(x=>x.height===t.height)===i).sort((a,b)=>(b.height||0)-(a.height||0)).map(t=>({id:t.id,label:t.height+'p',sub:t.bandwidth?(Math.round(t.bandwidth/1000)+' kbps'):'DASH Stream'}));
+          setQualityCatalog(tracks,-1,(id)=>{ if(id===-1) player.configure({abr:{enabled:true}}); else { player.configure({abr:{enabled:false}}); const tr=player.getVariantTracks().find(x=>x.id===id); if(tr) player.selectVariantTrack(tr,true); } });
+          if(state.autoplay) video.play().catch(()=>{ video.muted=true; video.play().catch(()=>{}); });
           return;
         }
-      } catch (e) {
-        loaderBox.classList.add('hidden');
-        errorMsg.textContent = 'Unable to load MPD stream.';
-        errorBox.classList.add('show');
-        return;
-      }
+      }catch(e){ loaderBox.classList.add('hidden'); errorMsg.textContent='Unable to load MPD stream.'; errorBox.classList.add('show'); return; }
     }
-
-    if (window.Hls && Hls.isSupported() && !/\.mp4(\?|$)/i.test(streamUrl)) {
-      const hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: true,
-        backBufferLength: 15,
-        maxBufferLength: 10,
-        maxMaxBufferLength: 20,
-        manifestLoadingTimeOut: 7000,
-        manifestLoadingMaxRetry: 3,
-        levelLoadingTimeOut: 7000,
-        fragLoadingTimeOut: 9000
-      });
-      state.hls = hls;
-      hls.loadSource(streamUrl);
-      hls.attachMedia(video);
-
-      hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
-        loaderBox.classList.add('hidden');
-        const levels = (data.levels || [])
-          .map((lv, idx) => ({
-            id: idx,
-            label: lv.height ? (lv.height + 'p') : (Math.round((lv.bitrate || 0) / 1000) + 'k'),
-            sub: lv.bitrate ? (Math.round(lv.bitrate / 1000) + ' kbps') : 'HLS Stream'
-          }));
-        setQualityCatalog(levels, -1, (idx) => { hls.currentLevel = idx; });
-        if (state.autoplay) video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
-      });
-
-      hls.on(Hls.Events.ERROR, (_, data) => {
-        if (data.fatal) {
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
-          else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
-          else {
-            loaderBox.classList.add('hidden');
-            errorMsg.textContent = 'Channel stream is offline or blocked.';
-            errorBox.classList.add('show');
-          }
-        }
-      });
+    if(window.Hls && Hls.isSupported() && !/\.mp4(\?|$)/i.test(streamUrl)){
+      const hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:15,maxBufferLength:10,maxMaxBufferLength:20,manifestLoadingTimeOut:7000,manifestLoadingMaxRetry:3,levelLoadingTimeOut:7000,fragLoadingTimeOut:9000});
+      state.hls=hls; hls.loadSource(streamUrl); hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED,(_,data)=>{ loaderBox.classList.add('hidden'); const levels=(data.levels||[]).map((lv,idx)=>({id:idx,label:lv.height?(lv.height+'p'):(Math.round((lv.bitrate||0)/1000)+'k'),sub:lv.bitrate?(Math.round(lv.bitrate/1000)+' kbps'):'HLS Stream'})); setQualityCatalog(levels,-1,(idx)=>{ hls.currentLevel=idx; }); if(state.autoplay) video.play().catch(()=>{ video.muted=true; video.play().catch(()=>{}); }); });
+      hls.on(Hls.Events.ERROR,(_,data)=>{ if(data.fatal){ if(data.type===Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad(); else if(data.type===Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError(); else { loaderBox.classList.add('hidden'); errorMsg.textContent='Channel stream is offline or blocked.'; errorBox.classList.add('show'); } } });
       return;
     }
-
-    video.src = streamUrl;
-    video.addEventListener('loadedmetadata', () => {
-      loaderBox.classList.add('hidden');
-      setQualityCatalog([], -1, () => {});
-      if (state.autoplay) video.play().catch(() => {});
-    }, { once: true });
-    video.addEventListener('error', () => {
-      loaderBox.classList.add('hidden');
-      errorMsg.textContent = 'Unable to play this stream.';
-      errorBox.classList.add('show');
-    }, { once: true });
+    video.src=streamUrl;
+    video.addEventListener('loadedmetadata',()=>{ loaderBox.classList.add('hidden'); setQualityCatalog([],-1,()=>{}); if(state.autoplay) video.play().catch(()=>{}); },{once:true});
+    video.addEventListener('error',()=>{ loaderBox.classList.add('hidden'); errorMsg.textContent='Unable to play this stream.'; errorBox.classList.add('show'); },{once:true});
   }
-
-  video.addEventListener('waiting', () => { loaderText.textContent = 'Buffering...'; loaderBox.classList.remove('hidden'); });
-  video.addEventListener('canplay', () => { loaderBox.classList.add('hidden'); });
-  video.addEventListener('playing', () => { loaderBox.classList.add('hidden'); resetHideTimer(); });
-
+  video.addEventListener('waiting',()=>{ loaderText.textContent='Buffering...'; loaderBox.classList.remove('hidden'); });
+  video.addEventListener('canplay',()=>{ loaderBox.classList.add('hidden'); });
+  video.addEventListener('playing',()=>{ loaderBox.classList.add('hidden'); resetHideTimer(); });
   loadStream();
 })();
 </script>
