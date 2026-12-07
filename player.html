@@ -11,20 +11,17 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{position:fixed;inset:0;width:100%;height:100%;background:#000;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden}
-#stage{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center}
+/* FAKE LANDSCAPE - Browser Fullscreen না হলেও ভিডিও Landscape দেখাবে */
+#stage{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+#stage.rotated{width:100dvh;height:100dvw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
 video{width:100%;height:100%;background:#000;object-fit:fill;display:block}
 video.fit-cover{object-fit:cover}
 video.fit-contain{object-fit:contain}
 video.fit-fill{object-fit:fill}
-
-/* Loader */
 #loader{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.4);pointer-events:none}
 #loader.hide{display:none}
 .spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-#loader span{font-size:12px;font-weight:700}
-
-/* Error */
 #error{position:absolute;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;background:#000}
 #error.show{display:flex}
 #error b{font-size:17px}
@@ -32,8 +29,6 @@ video.fit-fill{object-fit:fill}
 .err-row{display:flex;gap:10px}
 .err-row button{padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#141820;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
 .err-row button.primary{background:#EF4444;border-color:#EF4444}
-
-/* Controls */
 #controls{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px 10px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent 30%,transparent 65%,rgba(0,0,0,.85));transition:opacity .25s}
 #controls.hide{opacity:0;pointer-events:none}
 #controls.locked .top,#controls.locked .bottom{visibility:hidden}
@@ -46,8 +41,6 @@ video.fit-fill{object-fit:fill}
 .icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #unlock{position:absolute;top:14px;right:16px;z-index:30;display:none}
 #controls.locked #unlock{display:flex}
-
-/* Servers */
 #servers{display:none;align-items:center;gap:8px;margin-top:12px}
 #servers.show{display:flex}
 .reload{width:34px;height:34px;min-width:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -56,8 +49,6 @@ video.fit-fill{object-fit:fill}
 .chips::-webkit-scrollbar{display:none}
 .chip{height:32px;padding:0 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.3);background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;flex-shrink:0}
 .chip.active{border-color:#3B82F6;background:rgba(59,130,246,.25)}
-
-/* Bottom */
 .bottom{display:flex;flex-direction:column;gap:8px}
 .transport{display:flex;align-items:center;justify-content:center;gap:22px}
 .tbtn{width:42px;height:42px;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -73,23 +64,18 @@ video.fit-fill{object-fit:fill}
 .progress span:last-child{text-align:right}
 input[type=range]{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:rgba(255,255,255,.3);border-radius:999px;outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #000}
-
-/* Center HUD */
 #hud{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:32;min-width:170px;height:64px;padding:0 20px;border-radius:16px;background:rgba(15,20,30,.92);border:1.5px solid rgba(255,255,255,.2);display:none;align-items:center;justify-content:center;gap:12px;pointer-events:none}
 #hud.show{display:flex}
 #hud svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #hud b{font-size:20px}
-
-/* Toast */
 #toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(15,18,24,.95);border:1px solid rgba(255,255,255,.2);padding:7px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}
 #toast.show{opacity:1}
-
-/* Tap fullscreen */
-#tapFS{position:absolute;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;text-align:center;padding:20px}
-#tapFS.show{display:flex}
-#tapFS button{padding:13px 30px;border-radius:999px;background:#EF4444;border:0;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-
-/* Popup */
+/* TAP SCREEN - FULL SCREEN BUTTON */
+#tapFS{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000;text-align:center;padding:20px;cursor:pointer}
+#tapFS.hide{display:none}
+#tapFS b{font-size:20px;letter-spacing:.3px}
+#tapFS span{color:#94A3B8;font-size:13px}
+#tapFS button{padding:14px 34px;border-radius:999px;background:#EF4444;border:0;color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 30px rgba(239,68,68,.45)}
 #popup{position:absolute;inset:0;z-index:35;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
 #popup.open{display:flex}
 .pop{width:min(340px,90vw);background:#11141C;border:1px solid rgba(255,255,255,.15);border-radius:20px;overflow:hidden}
@@ -105,47 +91,25 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 </head>
 <body>
 <div id="stage">
-  <video id="video" class="fit-fill" playsinline webkit-playsinline autoplay></video>
-
+  <video id="video" class="fit-fill" playsinline webkit-playsinline autoplay muted></video>
   <div id="loader"><div class="spin"></div><span id="loaderText">Loading...</span></div>
-
   <div id="error"><b>Stream Unavailable</b><p id="errorMsg">Try reload or switch server.</p><div class="err-row"><button class="primary" id="retryBtn">Reload ↻</button><button id="errBackBtn">← Back</button></div></div>
-
   <div id="hud"><svg id="hudSvg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#fff" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><b id="hudPct">93%</b></div>
-
   <div id="toast"></div>
 
-  <div id="tapFS"><b>Tap to Enter Full Screen</b><span style="color:#94A3B8;font-size:12px">Status Bar / Navigation লুকাতে একবার ট্যাপ করো</span><button id="tapFSBtn">▶ Full Screen</button></div>
+  <!-- FULL TAP AREA -->
+  <div id="tapFS"><b>Tap to Enter Full Screen</b><span>Status Bar লুকাতে যেকোনো জায়গায় ট্যাপ করো</span><button>▶ Full Screen</button></div>
 
   <div id="controls">
-    <button id="unlock" class="icon" title="Unlock"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg></button>
+    <button id="unlock" class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg></button>
     <div class="top">
-      <div class="top-left">
-        <button class="icon" id="backBtn"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
-        <h1 id="chName">RS LIVE GO</h1>
-      </div>
-      <div class="top-right">
-        <button class="icon" id="muteBtn"><svg id="muteIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
-        <button class="icon" id="lockBtn"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/></svg></button>
-      </div>
+      <div class="top-left"><button class="icon" id="backBtn"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button><h1 id="chName">RS LIVE GO</h1></div>
+      <div class="top-right"><button class="icon" id="muteBtn"><svg id="muteIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><button class="icon" id="lockBtn"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/></svg></button></div>
     </div>
-
-    <div id="servers">
-      <button class="reload" id="reloadBtn"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
-      <div class="chips" id="chips"></div>
-    </div>
-
+    <div id="servers"><button class="reload" id="reloadBtn"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button><div class="chips" id="chips"></div></div>
     <div class="bottom">
       <div class="transport">
-        <!-- ✅ CLEAN FULLSCREEN ICON - 4 Corner, Kono Kata Nai -->
-        <button class="tbtn outline" id="fitBtn" title="Full Screen Fit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
-            <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
-            <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
-            <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
-          </svg>
-        </button>
+        <button class="tbtn outline" id="fitBtn" title="Full Screen Fit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
         <button class="tbtn outline" id="pipBtn"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></svg></button>
         <button class="tbtn" id="rewBtn"><svg viewBox="0 0 24 24"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg></button>
         <button class="tbtn main" id="playBtn"><svg id="playIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
@@ -156,87 +120,62 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
       <div class="progress"><span id="curTime">00:00</span><input type="range" id="seekBar" min="0" max="100" value="0" step="0.1"><span id="durTime">LIVE</span></div>
     </div>
   </div>
-
   <div id="popup"><div class="pop"><div class="pop-head"><b id="popTitle">Video Quality</b><button onclick="closePopup()">✕</button></div><div class="pop-body" id="popList"></div></div></div>
 </div>
-
 <script>
 (function(){
   const p=new URLSearchParams(location.search);
-  const S={url:p.get('url')||'',name:p.get('name')||'RS LIVE GO',src:p.get('src')||'Live TV',drm:p.get('drm')||'',license:p.get('license')||'',keyId:p.get('keyId')||p.get('kid')||'',key:p.get('key')||p.get('k')||'',token:p.get('token')||'',headers:p.get('headers')||'',fitModes:['fill','cover','contain'],fitLabels:['Fill','Cover','Contain'],fitIdx:0,hls:null,shaka:null,hideT:null,servers:[],qLabel:'Auto'};
-  const video=document.getElementById('video'), controls=document.getElementById('controls'), loader=document.getElementById('loader'), loaderText=document.getElementById('loaderText'), errorBox=document.getElementById('error'), errorMsg=document.getElementById('errorMsg'), tapBox=document.getElementById('tapFS');
-  document.title=S.name+' - RS LIVE GO';
-  document.getElementById('chName').textContent=S.name;
-  let toastT=null;
-  function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
+  const S={url:p.get('url')||'',name:p.get('name')||'RS LIVE GO',src:p.get('src')||'Live TV',drm:p.get('drm')||'',license:p.get('license')||'',keyId:p.get('keyId')||p.get('kid')||'',key:p.get('key')||p.get('k')||'',token:p.get('token')||'',headers:p.get('headers')||'',fitModes:['fill','cover','contain'],fitLabels:['Fill','Cover','Contain'],fitIdx:0,hls:null,shaka:null,hideT:null,servers:[]};
+  const stage=document.getElementById('stage'), video=document.getElementById('video'), controls=document.getElementById('controls'), loader=document.getElementById('loader'), loaderText=document.getElementById('loaderText'), errorBox=document.getElementById('error'), errorMsg=document.getElementById('errorMsg'), tapBox=document.getElementById('tapFS');
+  document.title=S.name+' - RS LIVE GO'; document.getElementById('chName').textContent=S.name;
+  let toastT=null; function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
 
-  // ===== REAL FULLSCREEN + LANDSCAPE - NO CSS ROTATE =====
+  // Fake landscape from start - video will look landscape even before fullscreen
+  function applyRotate(){ if(window.innerHeight>window.innerWidth) stage.classList.add('rotated'); else stage.classList.remove('rotated'); }
+  applyRotate(); window.addEventListener('resize',applyRotate);
+
+  // ===== REAL FULLSCREEN - MUST BE CALLED FROM TAP =====
   async function goFullscreen(){
-    try{
-      const el=document.documentElement;
-      if(!document.fullscreenElement && !document.webkitFullscreenElement){
-        if(el.requestFullscreen) await el.requestFullscreen({navigationUI:'hide'});
-        else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-      }
-    }catch(e){}
+    // 1. Try video fullscreen first - this works best on mobile
+    try{ if(video.requestFullscreen) await video.requestFullscreen({navigationUI:'hide'}); }
+    catch(e){
+      try{ if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen({navigationUI:'hide'}); }
+      catch(e2){ try{ if(video.webkitEnterFullscreen) video.webkitEnterFullscreen(); }catch(e3){} }
+    }
+    // 2. Lock landscape
     try{ if(screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); }catch(e){}
-    tapBox.classList.remove('show');
+    tapBox.classList.add('hide');
+    toast('Full Screen');
   }
-  // Open -> try fullscreen immediately
-  setTimeout(goFullscreen,80);
-  setTimeout(goFullscreen,400);
-  // If browser blocks, show tap button
-  setTimeout(()=>{ if(!document.fullscreenElement) tapBox.classList.add('show'); },1200);
-  document.getElementById('tapFSBtn').onclick=goFullscreen;
-  document.addEventListener('click',()=>{ if(!document.fullscreenElement) goFullscreen(); },{passive:true});
-  document.addEventListener('fullscreenchange',()=>{ if(document.fullscreenElement) tapBox.classList.remove('show'); });
+  // Whole tap screen is button
+  tapBox.addEventListener('click',goFullscreen);
+  tapBox.addEventListener('touchend',goFullscreen);
+  // Any tap on video also tries fullscreen if not yet
+  video.addEventListener('click',()=>{ if(!document.fullscreenElement) goFullscreen(); });
+  document.addEventListener('fullscreenchange',()=>{ if(document.fullscreenElement){ tapBox.classList.add('hide'); applyRotate(); } });
 
   // Servers
   const serversEl=document.getElementById('servers'), chipsEl=document.getElementById('chips');
   if(S.src.trim().toLowerCase()==='live sports'){
-    try{
-      const sp=JSON.parse(localStorage.getItem('rslive_sports_match')||'null');
-      if(sp && sp.name && sp.name.trim().toLowerCase()===S.name.trim().toLowerCase() && Array.isArray(sp.streams)){
-        S.servers=sp.streams.filter(s=>s&&(s.stream_url||s.url||s.src));
-        if(S.servers.length>0){
-          serversEl.classList.add('show');
-          S.servers.forEach((srv,i)=>{
-            const u=(srv.stream_url||srv.url||srv.src||'').trim();
-            const chip=document.createElement('button'); chip.className='chip'+((u===S.url||(i===0&&!S.url))?' active':''); chip.textContent=srv.channel_name||srv.name||('Server '+(i+1));
-            chip.onclick=(e)=>{e.stopPropagation(); document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); chip.classList.add('active'); S.url=u; S.drm=srv.drm||''; S.license=srv.license||''; S.keyId=srv.keyId||srv.kid||''; S.key=srv.key||srv.k||''; S.token=srv.token||''; S.headers=srv.headers||''; load();};
-            chipsEl.appendChild(chip);
-          });
-        }
-      }
-    }catch(e){}
+    try{ const sp=JSON.parse(localStorage.getItem('rslive_sports_match')||'null'); if(sp && sp.name && sp.name.trim().toLowerCase()===S.name.trim().toLowerCase() && Array.isArray(sp.streams)){ S.servers=sp.streams.filter(s=>s&&(s.stream_url||s.url||s.src)); if(S.servers.length>0){ serversEl.classList.add('show'); S.servers.forEach((srv,i)=>{ const u=(srv.stream_url||srv.url||srv.src||'').trim(); const chip=document.createElement('button'); chip.className='chip'+((u===S.url||(i===0&&!S.url))?' active':''); chip.textContent=srv.channel_name||srv.name||('Server '+(i+1)); chip.onclick=(e)=>{e.stopPropagation(); document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); chip.classList.add('active'); S.url=u; S.drm=srv.drm||''; S.license=srv.license||''; S.keyId=srv.keyId||srv.kid||''; S.key=srv.key||srv.k||''; S.token=srv.token||''; S.headers=srv.headers||''; load();}; chipsEl.appendChild(chip); }); } } }catch(e){}
   }
   document.getElementById('reloadBtn').onclick=(e)=>{e.stopPropagation(); toast('Reloading...'); load();};
-
-  // Hide controls
   function resetHide(){ controls.classList.remove('hide'); clearTimeout(S.hideT); S.hideT=setTimeout(()=>{ if(!video.paused && !controls.classList.contains('locked')) controls.classList.add('hide'); },3400); }
   resetHide();
-  document.getElementById('stage').addEventListener('click',(e)=>{ if(e.target.closest('#popup')) return; if(controls.classList.contains('hide')) resetHide(); else if(!controls.classList.contains('locked')) controls.classList.add('hide'); });
-
-  // Swipe Brightness / Volume
+  stage.addEventListener('click',(e)=>{ if(e.target.closest('#popup')||e.target.closest('#tapFS')) return; if(controls.classList.contains('hide')) resetHide(); else if(!controls.classList.contains('locked')) controls.classList.add('hide'); });
   const hud=document.getElementById('hud'), hudSvg=document.getElementById('hudSvg'), hudPct=document.getElementById('hudPct');
   function showHud(mode,pct){ hudPct.textContent=Math.round(pct)+'%'; if(mode==='volume'){ hudSvg.innerHTML=pct===0?'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#fff" stroke="none"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>':'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#fff" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'; } else { hudSvg.innerHTML='<circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>'; } hud.classList.add('show'); }
   let sx=0,sy=0,mode='',startV=1,bright=1,swiping=false,hudT=null;
-  const stage=document.getElementById('stage');
   stage.addEventListener('touchstart',(e)=>{ if(controls.classList.contains('locked')||e.touches.length!==1) return; swiping=false; mode=''; sx=e.touches[0].clientX; sy=e.touches[0].clientY; const r=stage.getBoundingClientRect(); mode=((sx-r.left)/r.width<0.5)?'brightness':'volume'; startV=(mode==='brightness')?bright:(video.muted?0:video.volume); },{passive:true});
   stage.addEventListener('touchmove',(e)=>{ if(!mode||controls.classList.contains('locked')) return; const dy=sy-e.touches[0].clientY; if(!swiping && Math.abs(dy)>12){swiping=true; clearTimeout(hudT);} if(!swiping) return; const d=dy/170; if(mode==='volume'){ const v=Math.min(1,Math.max(0,startV+d)); video.volume=v; video.muted=v===0; showHud('volume',v*100); } else { bright=Math.min(1.4,Math.max(0.35,startV+d)); video.style.filter='brightness('+bright.toFixed(2)+')'; showHud('brightness',((bright-0.35)/1.05)*100); } },{passive:true});
   stage.addEventListener('touchend',()=>{ if(swiping) hudT=setTimeout(()=>hud.classList.remove('show'),600); setTimeout(()=>swiping=false,80); mode=''; },{passive:true});
-
-  // Lock / Mute
   document.getElementById('lockBtn').onclick=(e)=>{e.stopPropagation(); controls.classList.add('locked'); toast('Locked');};
   document.getElementById('unlock').onclick=(e)=>{e.stopPropagation(); controls.classList.remove('locked'); resetHide(); toast('Unlocked');};
   document.getElementById('muteBtn').onclick=(e)=>{e.stopPropagation(); video.muted=!video.muted; if(!video.muted&&video.volume===0) video.volume=1; document.getElementById('muteIcon').innerHTML=video.muted?'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2.2"/><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2.2"/>':'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'; toast(video.muted?'Muted':'Audio On'); resetHide();};
-
-  // ===== FIT / FULLSCREEN BUTTON - CLEAN ICON =====
   const fitBtn=document.getElementById('fitBtn');
   function applyFit(){ video.classList.remove('fit-fill','fit-cover','fit-contain'); video.classList.add('fit-'+S.fitModes[S.fitIdx]); fitBtn.classList.toggle('active-fit',S.fitIdx!==0); }
   fitBtn.onclick=async(e)=>{ e.stopPropagation(); await goFullscreen(); S.fitIdx=(S.fitIdx+1)%3; applyFit(); toast('Full Screen Fit: '+S.fitLabels[S.fitIdx]); resetHide(); };
   applyFit();
-
   document.getElementById('pipBtn').onclick=async(e)=>{e.stopPropagation(); try{ if(document.pictureInPictureElement) await document.exitPictureInPicture(); else if(video.requestPictureInPicture) await video.requestPictureInPicture(); else toast('PiP not supported'); }catch(err){toast('PiP unavailable');}};
   document.getElementById('rewBtn').onclick=(e)=>{e.stopPropagation(); video.currentTime=Math.max(0,video.currentTime-10); toast('-10s'); resetHide();};
   document.getElementById('fwdBtn').onclick=(e)=>{e.stopPropagation(); video.currentTime=Number.isFinite(video.duration)&&video.duration!==Infinity?Math.min(video.duration,video.currentTime+10):video.currentTime+10; toast('+10s'); resetHide();};
@@ -244,30 +183,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   function syncPlay(){ playIcon.innerHTML=video.paused?'<polygon points="6 4 20 12 6 20 6 4"/>':'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'; }
   video.addEventListener('play',syncPlay); video.addEventListener('pause',syncPlay);
   document.getElementById('playBtn').onclick=(e)=>{e.stopPropagation(); if(video.paused) video.play().catch(()=>{}); else video.pause(); resetHide();};
-
-  // Popup Quality / Fit
   const popup=document.getElementById('popup'), popList=document.getElementById('popList'), popTitle=document.getElementById('popTitle');
   window.closePopup=function(){ popup.classList.remove('open'); };
-  let qSetter=null, qLevels=[], qIdx=-1;
-  function openQuality(){ popTitle.textContent='Select Quality'; popList.innerHTML=''; const mk=(t,s,idx,act)=>{ const d=document.createElement('div'); d.className='qcard'+(act?' active':''); d.innerHTML='<div><b>'+t+'</b><small>'+s+'</small></div>'+(act?'<span>✓</span>':''); d.onclick=()=>{ qIdx=idx; S.qLabel=t; if(qSetter) qSetter(idx); closePopup(); toast('Quality: '+t); }; popList.appendChild(d); }; mk('Auto (Fast ABR)','Smooth playback',-1,qIdx===-1); qLevels.forEach(l=>mk(l.label,l.sub||'HD Stream',l.id,qIdx===l.id)); popup.classList.add('open'); }
+  let qSetter=null,qLevels=[],qIdx=-1;
+  function openQuality(){ popTitle.textContent='Select Quality'; popList.innerHTML=''; const mk=(t,s,idx,act)=>{ const d=document.createElement('div'); d.className='qcard'+(act?' active':''); d.innerHTML='<div><b>'+t+'</b><small>'+s+'</small></div>'+(act?'<span>✓</span>':''); d.onclick=()=>{ qIdx=idx; if(qSetter) qSetter(idx); closePopup(); toast('Quality: '+t); }; popList.appendChild(d); }; mk('Auto (Fast ABR)','Smooth playback',-1,qIdx===-1); qLevels.forEach(l=>mk(l.label,l.sub||'HD Stream',l.id,qIdx===l.id)); popup.classList.add('open'); }
   document.getElementById('qualityBtn').onclick=(e)=>{e.stopPropagation(); openQuality();};
   document.getElementById('fitPopupBtn').onclick=(e)=>{e.stopPropagation(); popTitle.textContent='Screen Fit'; popList.innerHTML=''; S.fitModes.forEach((m,i)=>{ const d=document.createElement('div'); d.className='qcard'+(S.fitIdx===i?' active':''); const desc=i===0?'Fill full screen edge to edge':i===1?'Crop to fill, no black bar':'Original ratio'; d.innerHTML='<div><b>'+S.fitLabels[i]+' Mode</b><small>'+desc+'</small></div>'+(S.fitIdx===i?'<span>✓</span>':''); d.onclick=()=>{ S.fitIdx=i; applyFit(); closePopup(); toast('Fit: '+S.fitLabels[i]); }; popList.appendChild(d); }); popup.classList.add('open');};
   popup.addEventListener('click',(e)=>{ if(e.target===popup) closePopup(); });
-
-  // Progress
   const seek=document.getElementById('seekBar'), cur=document.getElementById('curTime'), dur=document.getElementById('durTime');
   function fmt(s){ if(!Number.isFinite(s)||s<0) return '00:00'; return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'); }
   video.addEventListener('timeupdate',()=>{ if(Number.isFinite(video.duration)&&video.duration>0&&video.duration!==Infinity){ cur.textContent=fmt(video.currentTime); dur.textContent=fmt(video.duration); seek.value=(video.currentTime/video.duration)*100; } else { cur.textContent=fmt(video.currentTime); dur.textContent='LIVE'; seek.value=100; } });
   seek.addEventListener('input',()=>{ if(Number.isFinite(video.duration)&&video.duration>0) video.currentTime=(Number(seek.value)/100)*video.duration; });
-
   async function destroy(){ if(S.hls){ try{S.hls.destroy();}catch(e){} S.hls=null; } if(S.shaka){ try{await S.shaka.destroy();}catch(e){} S.shaka=null; } try{video.pause();}catch(e){} video.removeAttribute('src'); video.load(); }
   async function goBack(){ await destroy(); try{ if(document.fullscreenElement) await document.exitFullscreen(); }catch(e){} try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(e){} try{ if(document.referrer && new URL(document.referrer).origin===location.origin){ location.replace(document.referrer); return; } }catch(e){} location.replace('index.html'); }
   document.getElementById('backBtn').onclick=(e)=>{e.stopPropagation(); goBack();};
   document.getElementById('errBackBtn').onclick=(e)=>{e.stopPropagation(); goBack();};
   document.getElementById('retryBtn').onclick=(e)=>{e.stopPropagation(); load();};
-
   function clearKeys(){ const m={}; if(S.keyId&&S.key){ m[S.keyId.trim().toLowerCase()]=S.key.trim().toLowerCase(); return m; } const raw=(S.drm||'')+' '+(S.license||''); const mm=raw.match(/([0-9a-fA-F]{16,32})\s*:\s*([0-9a-fA-F]{16,32})/); if(mm) m[mm[1].toLowerCase()]=mm[2].toLowerCase(); return m; }
-
   async function load(){
     errorBox.classList.remove('show'); loader.classList.remove('hide'); loaderText.textContent='Connecting...'; await destroy();
     let url=S.url.trim(); if(!url){ loader.classList.add('hide'); errorMsg.textContent='No stream URL found.'; errorBox.classList.add('show'); return; }
