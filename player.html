@@ -14,17 +14,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.11.2/shaka-player.compiled.min.js"></script>
 <style>
 :root{
-  --bg-main:#090C10;
-  --bg-elev:#11161D;
-  --bg-card:#141A22;
-  --glass:rgba(13,17,24,0.74);
-  --glass-strong:rgba(13,17,24,0.92);
-  --border-subtle:rgba(255,255,255,0.12);
-  --border-strong:rgba(255,255,255,0.22);
-  --text-primary:#F8FAFC;
-  --text-secondary:#94A3B8;
-  --accent:#FF7A00;
-  --live:#EF4444;
+  --accent:#EF4444;
+  --brand:#FF7A00;
+  --text-primary:#FFFFFF;
+  --text-muted:rgba(255,255,255,0.75);
 }
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 html,body{
@@ -51,183 +44,190 @@ video#video.fit-fill{object-fit:fill}
 
 /* Watermark */
 #watermark{
-  position:absolute;top:16px;right:18px;z-index:12;
-  font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:900;letter-spacing:1.3px;
-  color:rgba(255,255,255,.30);text-shadow:0 1px 4px rgba(0,0,0,.8);
+  position:absolute;top:16px;right:20px;z-index:10;
+  font-family:'Outfit',sans-serif;font-size:12px;font-weight:900;letter-spacing:1.2px;
+  color:rgba(255,255,255,.26);text-shadow:0 1px 4px rgba(0,0,0,.85);
   pointer-events:none;display:none;
 }
 
 /* Loader & Error */
 #loaderBox{
   position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.55);
+  align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.45);
   pointer-events:none;
 }
 #loaderBox.hidden{display:none}
 .spinner{
-  width:44px;height:44px;border-radius:50%;
-  border:3.5px solid rgba(255,255,255,.16);
-  border-top-color:var(--accent);
+  width:42px;height:42px;border-radius:50%;
+  border:3.5px solid rgba(255,255,255,.18);
+  border-top-color:#FFFFFF;
   animation:spin .8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-#loaderText{font-size:12.5px;font-weight:700;color:#E2E8F0;letter-spacing:.3px}
+#loaderText{font-size:12px;font-weight:700;color:#F8FAFC;letter-spacing:.3px}
 
 #errorBox{
   position:absolute;inset:0;z-index:25;display:none;flex-direction:column;
   align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;
-  background:rgba(6,8,12,.94);
+  background:rgba(0,0,0,.92);
 }
 #errorBox.show{display:flex}
 #errorBox b{font-size:16px;color:#fff}
-#errorBox span{font-size:12.5px;color:var(--text-secondary);max-width:340px;line-height:1.5}
+#errorBox span{font-size:12.5px;color:#94A3B8;max-width:340px;line-height:1.5}
 .err-actions{display:flex;gap:10px;margin-top:4px}
 .err-btn{
-  padding:10px 18px;border-radius:999px;border:1px solid var(--border-strong);
-  background:var(--bg-elev);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;
+  padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:#141820;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;
 }
-.err-btn.primary{background:var(--accent);color:#090C10;border-color:var(--accent)}
+.err-btn.primary{background:#EF4444;color:#fff;border-color:#EF4444}
 
-/* Controls Overlay - Edge-to-Edge Immersive */
+/* Clean Minimalist Controls Overlay (Matching Screenshot Design) */
 #controlsOverlay{
   position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;
   justify-content:space-between;
-  background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 72%,rgba(0,0,0,.88) 100%);
+  background:linear-gradient(180deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 68%,rgba(0,0,0,.82) 100%);
   opacity:1;transition:opacity .22s ease;
-  padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  padding:max(14px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));
 }
 #controlsOverlay.hidden{opacity:0;pointer-events:none}
 #controlsOverlay.locked .top-bar,
-#controlsOverlay.locked .center-bar,
-#controlsOverlay.locked .bottom-bar,
+#controlsOverlay.locked .bottom-area,
 #controlsOverlay.locked .server-strip{visibility:hidden;pointer-events:none}
+
+/* Unlock button when locked */
 #unlockBtn{
-  position:absolute;top:14px;left:14px;z-index:30;display:none;
-  width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,122,0,.55);
-  background:var(--glass-strong);backdrop-filter:blur(10px);
-  color:var(--accent);align-items:center;justify-content:center;cursor:pointer;
+  position:absolute;bottom:48px;right:24px;z-index:30;display:none;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(0,0,0,.65);border:1.5px solid rgba(255,255,255,.45);
+  color:#fff;align-items:center;justify-content:center;cursor:pointer;
 }
 #controlsOverlay.locked #unlockBtn{display:flex}
 
-/* Professional Icon Buttons */
-.top-bar{display:flex;align-items:center;gap:10px}
-.c-btn{
-  width:38px;height:38px;min-width:38px;border-radius:11px;
-  border:1px solid var(--border-subtle);background:var(--glass);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  color:#F8FAFC;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:transform .12s ease,background .15s ease,border-color .15s ease;
+/* Frameless Clean Icon Buttons (No Box Borders like Reference Image) */
+.icon-act{
+  width:36px;height:36px;min-width:36px;border:0;background:transparent;
+  color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;border-radius:50%;transition:transform .12s ease,background .15s ease;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.75));
 }
-.c-btn:active{transform:scale(.93);background:rgba(255,122,0,.22);border-color:rgba(255,122,0,.5)}
-.c-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-act:active{transform:scale(.88);background:rgba(255,255,255,.14)}
+.icon-act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.icon-act.filled svg{fill:currentColor}
 
-.ch-meta{flex:1;min-width:0}
-.ch-title-row{display:flex;align-items:center;gap:8px}
-.ch-title-row h1{font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px}
-.live-pill{
-  display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
-  background:rgba(239,68,68,.24);border:1px solid rgba(248,113,113,.5);
-  color:#FFE4E6;font-size:9px;font-weight:900;letter-spacing:.7px;flex-shrink:0;
+/* Top Bar: Left Back Arrow | Center Channel Name | Right Cast & Close X */
+.top-bar{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
 }
-.live-pill i{width:5.5px;height:5.5px;border-radius:50%;background:#FF5A5F;display:inline-block;animation:pulse 1.4s infinite}
-@keyframes pulse{0%{transform:scale(.9);opacity:1}70%{transform:scale(1.35);opacity:.4}100%{transform:scale(.9);opacity:1}}
-.ch-sub{font-size:11px;color:var(--text-secondary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top-right{display:flex;align-items:center;gap:7px}
+.top-left{display:flex;align-items:center;justify-content:flex-start}
+.top-center{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;max-width:60vw;
+}
+.top-center h1{
+  font-size:17px;font-weight:800;color:#FFFFFF;letter-spacing:.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 1px 4px rgba(0,0,0,.85);
+}
+.top-right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 
-/* Multi-Server Strip (Strictly for Live Sports Matches Only) */
-.server-strip{display:none;gap:7px;overflow-x:auto;padding:7px 0 2px;scrollbar-width:none}
+/* Multi-Server Strip (Strictly for Live Sports Events Only) */
+.server-strip{
+  display:none;justify-content:center;gap:8px;overflow-x:auto;
+  padding:8px 0 0;scrollbar-width:none;
+}
 .server-strip::-webkit-scrollbar{display:none}
 .server-strip.show{display:flex}
 .srv-chip{
-  padding:5px 13px;border-radius:999px;border:1px solid var(--border-subtle);
-  background:var(--glass);backdrop-filter:blur(10px);
-  color:#E2E8F0;font-size:11.5px;font-weight:700;
-  white-space:nowrap;cursor:pointer;flex-shrink:0;
+  padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(0,0,0,.62);backdrop-filter:blur(8px);
+  color:#F8FAFC;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;flex-shrink:0;
 }
-.srv-chip.active{background:var(--accent);color:#090C10;border-color:var(--accent);font-weight:800}
+.srv-chip.active{background:#EF4444;border-color:#EF4444;color:#FFFFFF;font-weight:800}
 
-/* Center Controls - Clean & Balanced */
-.center-bar{display:flex;align-items:center;justify-content:center;gap:30px}
-.play-main{
-  width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,122,0,.75);
-  background:rgba(13,17,24,.84);backdrop-filter:blur(10px);
-  color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 6px 24px rgba(0,0,0,.55);
+/* Bottom Area: Action Icons Row Above + Full-Width Red Progress Bar Below */
+.bottom-area{display:flex;flex-direction:column;gap:10px;width:100%}
+.bottom-icons-row{
+  display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 2px;
 }
-.play-main:active{transform:scale(.93)}
-.play-main svg{width:24px;height:24px;fill:#fff;stroke:none}
-.skip-btn{
-  width:42px;height:42px;border-radius:50%;border:1px solid var(--border-subtle);
-  background:var(--glass);backdrop-filter:blur(10px);
-  color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
-}
-.skip-btn:active{transform:scale(.93)}
-.skip-btn svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b-left,.b-right{display:flex;align-items:center;gap:14px}
 
-/* Bottom Controls - Compact Icon + Label Pills */
-.bottom-bar{display:flex;flex-direction:column;gap:8px}
-.seek-wrap{display:none;align-items:center;gap:10px}
-.seek-wrap.show{display:flex}
-.time-txt{font-size:11px;font-weight:700;color:#CBD5E1;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+/* Progress / Timeline Bar (Exact Style: 00:00 | Red Thumb & Track | 00:24 or LIVE) */
+.progress-row{
+  display:flex;align-items:center;gap:12px;width:100%;
+}
+.time-lbl{
+  font-size:12px;font-weight:700;color:#FFFFFF;min-width:38px;
+  font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.85);
+}
+.time-lbl.right{text-align:right}
+.slider-wrap{
+  flex:1;position:relative;height:18px;display:flex;align-items:center;cursor:pointer;
+}
 #seekBar{
-  flex:1;height:4px;-webkit-appearance:none;appearance:none;background:rgba(255,255,255,.26);
-  border-radius:999px;outline:none;cursor:pointer;
+  width:100%;height:4px;-webkit-appearance:none;appearance:none;
+  background:rgba(255,255,255,.28);border-radius:999px;outline:none;cursor:pointer;
 }
 #seekBar::-webkit-slider-thumb{
   -webkit-appearance:none;width:13px;height:13px;border-radius:50%;
-  background:var(--accent);border:2px solid #fff;cursor:pointer;
+  background:#EF4444;border:0;box-shadow:0 0 0 3px rgba(239,68,68,.3);cursor:pointer;
 }
-.ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.ctrl-row::-webkit-scrollbar{display:none}
-.ctrl-left,.ctrl-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.pill-btn{
-  height:36px;padding:0 11px;border-radius:11px;border:1px solid var(--border-subtle);
-  background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  color:#F8FAFC;font-size:11.5px;font-weight:700;
-  display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;
+#seekBar::-moz-range-thumb{
+  width:13px;height:13px;border-radius:50%;
+  background:#EF4444;border:0;cursor:pointer;
 }
-.pill-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.pill-btn:active{transform:scale(.95);background:rgba(255,122,0,.22)}
-.pill-btn.accent{border-color:rgba(255,122,0,.55);color:#FFB36B}
 
-/* Drawers (Quality, Channels List) */
+/* Drawers / Popups (Quality, Channels, Stream Info) */
 .drawer{
-  position:absolute;top:0;right:0;bottom:0;width:min(310px,82vw);z-index:35;
-  background:rgba(11,15,21,.96);backdrop-filter:blur(14px);
-  border-left:1px solid var(--border-strong);
+  position:absolute;top:0;right:0;bottom:0;width:min(300px,82vw);z-index:35;
+  background:rgba(10,12,16,.96);backdrop-filter:blur(14px);
+  border-left:1px solid rgba(255,255,255,.14);
   display:none;flex-direction:column;
 }
 .drawer.open{display:flex}
 .drawer-head{
-  display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
-  border-bottom:1px solid var(--border-subtle);
+  display:flex;align-items:center;justify-content:space-between;padding:13px 15px;
+  border-bottom:1px solid rgba(255,255,255,.12);
 }
-.drawer-head b{font-size:14px;color:#fff}
+.drawer-head b{font-size:14.5px;color:#fff}
 .drawer-body{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px}
 .opt-item{
-  padding:10px 13px;border-radius:11px;border:1px solid var(--border-subtle);
-  background:var(--bg-card);color:#E2E8F0;font-size:12.5px;font-weight:700;
+  padding:10px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);color:#E2E8F0;font-size:12.5px;font-weight:700;
   display:flex;align-items:center;justify-content:space-between;cursor:pointer;
 }
-.opt-item.active{border-color:var(--accent);background:rgba(255,122,0,.16);color:#fff}
+.opt-item.active{border-color:#EF4444;background:rgba(239,68,68,.18);color:#fff}
 .ch-row{
-  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;
-  border:1px solid var(--border-subtle);background:var(--bg-card);cursor:pointer;
+  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);cursor:pointer;
 }
-.ch-row.active{border-color:var(--accent);background:rgba(255,122,0,.16)}
-.ch-row img{width:34px;height:34px;border-radius:8px;object-fit:contain;background:#1C222D;padding:3px;flex-shrink:0}
-.ch-row span{font-size:12.5px;font-weight:700;color:#F3F6FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-row.active{border-color:#EF4444;background:rgba(239,68,68,.18)}
+.ch-row img{width:34px;height:34px;border-radius:8px;object-fit:contain;background:#181C24;padding:3px;flex-shrink:0}
+.ch-row span{font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Info Modal */
+#infoModal{
+  position:absolute;inset:0;z-index:38;background:rgba(0,0,0,.76);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+#infoModal.open{display:flex}
+.info-card{
+  background:#11151D;border:1px solid rgba(255,255,255,.16);border-radius:16px;
+  padding:16px 18px;width:100%;max-width:340px;color:#fff;
+}
+.info-card h3{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.info-line{font-size:12px;color:#CBD5E1;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:10px}
+.info-line:last-child{border-bottom:0}
+.info-line span:last-child{color:#fff;font-weight:700;text-align:right}
 
 /* Gesture HUD & Toast */
 #gestureHud{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:28;
-  background:var(--glass-strong);border:1px solid var(--border-strong);color:#fff;
-  padding:10px 18px;border-radius:14px;font-size:13.5px;font-weight:800;display:none;pointer-events:none;
+  background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.18);color:#fff;
+  padding:9px 18px;border-radius:12px;font-size:13.5px;font-weight:800;display:none;pointer-events:none;
 }
 #toast{
-  position:absolute;bottom:68px;left:50%;transform:translateX(-50%);z-index:40;
-  background:var(--glass-strong);border:1px solid var(--border-strong);color:#fff;
-  padding:7px 16px;border-radius:999px;font-size:11.5px;font-weight:700;
+  position:absolute;bottom:78px;left:50%;transform:translateX(-50%);z-index:40;
+  background:rgba(15,18,24,.92);border:1px solid rgba(255,255,255,.18);color:#fff;
+  padding:6px 15px;border-radius:999px;font-size:11.5px;font-weight:700;
   opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;
 }
 #toast.show{opacity:1}
@@ -245,7 +245,7 @@ video#video.fit-fill{object-fit:fill}
 
   <div id="errorBox">
     <b>Stream Unavailable</b>
-    <span id="errorMsg">Unable to load this channel right now. Try switching server or retry.</span>
+    <span id="errorMsg">Unable to load this channel right now. Try again or switch server.</span>
     <div class="err-actions">
       <button class="err-btn primary" id="retryBtn">Retry ↻</button>
       <button class="err-btn" id="errBackBtn">← Back</button>
@@ -256,103 +256,113 @@ video#video.fit-fill{object-fit:fill}
   <div id="toast"></div>
 
   <div id="controlsOverlay">
-    <button id="unlockBtn" title="Unlock Controls">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg>
+    <!-- Unlock button when screen is locked -->
+    <button id="unlockBtn" title="Unlock Screen">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg>
     </button>
 
+    <!-- TOP BAR (Matches Screenshot: Left Back Arrow | Center Channel Title | Right Cast + Close X) -->
     <div>
       <div class="top-bar">
-        <button class="c-btn" id="backBtn" title="Back">
-          <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        </button>
-        <div class="ch-meta">
-          <div class="ch-title-row">
-            <h1 id="chName">RS LIVE GO</h1>
-            <span class="live-pill" id="liveBadge"><i></i>LIVE</span>
-          </div>
-          <div class="ch-sub" id="chSub">Live TV • HD Stream</div>
+        <div class="top-left">
+          <button class="icon-act" id="backBtn" title="Back">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          </button>
+        </div>
+        <div class="top-center">
+          <h1 id="chName">RS LIVE GO</h1>
         </div>
         <div class="top-right">
-          <button class="c-btn" id="favBtn" title="Favorite">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <button class="icon-act" id="castOrListBtn" title="Channels / Cast">
+            <svg viewBox="0 0 24 24"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
           </button>
-          <button class="c-btn" id="chListBtn" title="Channels">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <button class="icon-act" id="closeBtn" title="Close Player">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
       </div>
+      <!-- Multi-server strip (Only appears for Live Sports matches) -->
       <div class="server-strip" id="serverStrip"></div>
     </div>
 
-    <div class="center-bar">
-      <button class="skip-btn" id="rewBtn" title="-10s">
-        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-      </button>
-      <button class="play-main" id="playPauseBtn" title="Play/Pause">
-        <svg id="playIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
-      </button>
-      <button class="skip-btn" id="fwdBtn" title="+10s">
-        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-      </button>
-    </div>
+    <!-- BOTTOM AREA (Matches Screenshot: Left Play/Pause, Mute, Volume | Right Lock, Heart, PiP, Aspect/Fullscreen, Info | Bottom Red Progress Bar) -->
+    <div class="bottom-area">
+      <div class="bottom-icons-row">
+        <div class="b-left">
+          <button class="icon-act filled" id="playPauseBtn" title="Play / Pause">
+            <svg id="playIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <button class="icon-act filled" id="muteBtn" title="Mute">
+            <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
+          </button>
+          <button class="icon-act" id="volBoostBtn" title="Full Volume">
+            <svg id="volHighIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+        </div>
 
-    <div class="bottom-bar">
-      <div class="seek-wrap" id="seekWrap">
-        <span class="time-txt" id="curTime">00:00</span>
-        <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
-        <span class="time-txt" id="durTime">00:00</span>
+        <div class="b-right">
+          <button class="icon-act" id="lockBtn" title="Lock Controls">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-act" id="favBtn" title="Favorite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="icon-act" id="pipBtn" title="Picture in Picture">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-act" id="aspectBtn" title="Screen Fit / Fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <button class="icon-act" id="infoBtn" title="Quality & Stream Info">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="ctrl-row">
-        <div class="ctrl-left">
-          <button class="c-btn" id="muteBtn" title="Mute/Unmute">
-            <svg id="volIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
-          </button>
-          <button class="pill-btn" id="lockBtn">
-            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-            <span>Lock</span>
-          </button>
-          <button class="pill-btn" id="aspectBtn">
-            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h10"/></svg>
-            <span id="aspectLabel">Contain</span>
-          </button>
+
+      <div class="progress-row">
+        <span class="time-lbl" id="curTime">00:00</span>
+        <div class="slider-wrap">
+          <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
         </div>
-        <div class="ctrl-right">
-          <button class="pill-btn accent" id="qualityBtn">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-            <span id="qualityLabel">Auto</span>
-          </button>
-          <button class="pill-btn" id="speedBtn">
-            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span id="speedLabel">1x</span>
-          </button>
-          <button class="pill-btn" id="pipBtn" title="Picture in Picture">
-            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg>
-            <span>PiP</span>
-          </button>
-          <button class="c-btn" id="rotateBtn" title="Fullscreen / Rotate">
-            <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
-          </button>
-        </div>
+        <span class="time-lbl right" id="durTime">LIVE</span>
       </div>
     </div>
   </div>
 
-  <!-- Quality Drawer -->
+  <!-- Quality & Settings Drawer -->
   <div class="drawer" id="qualityDrawer">
     <div class="drawer-head">
-      <b>Video Quality</b>
-      <button class="c-btn" onclick="closeDrawers()">✕</button>
+      <b>Quality & Options</b>
+      <button class="icon-act" onclick="closeDrawers()">✕</button>
     </div>
     <div class="drawer-body" id="qualityList"></div>
   </div>
 
-  <!-- Channel Switcher Drawer -->
+  <!-- Channel List Drawer -->
   <div class="drawer" id="channelDrawer">
     <div class="drawer-head">
-      <b>Channels</b>
-      <button class="c-btn" onclick="closeDrawers()">✕</button>
+      <b>Recent & Favorites</b>
+      <button class="icon-act" onclick="closeDrawers()">✕</button>
     </div>
     <div class="drawer-body" id="drawerChannelList"></div>
+  </div>
+
+  <!-- Info & Stream Details Modal -->
+  <div id="infoModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="info-card">
+      <h3>
+        <span id="infoTitle">Stream Info</span>
+        <button class="icon-act" style="width:28px;height:28px" onclick="document.getElementById('infoModal').classList.remove('open')">✕</button>
+      </h3>
+      <div class="info-line"><span>Channel</span><span id="infCh">-</span></div>
+      <div class="info-line"><span>Category</span><span id="infGrp">-</span></div>
+      <div class="info-line"><span>Resolution</span><span id="infRes">Auto HD</span></div>
+      <div class="info-line"><span>Aspect Ratio</span><span id="infFit">Contain</span></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="err-btn primary" style="flex:1" onclick="document.getElementById('infoModal').classList.remove('open');document.getElementById('qualityDrawer').classList.add('open')">Change Quality</button>
+        <button class="err-btn" style="flex:1" onclick="document.getElementById('infoModal').classList.remove('open');document.getElementById('channelDrawer').classList.add('open');populateChannelDrawer()">Channels</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -379,8 +389,6 @@ video#video.fit-fill{object-fit:fill}
     fitModes: ['contain', 'cover', 'fill'],
     fitLabels: ['Contain', 'Cover', 'Stretch'],
     fitIdx: 0,
-    speeds: [0.75, 1, 1.25, 1.5, 2],
-    speedIdx: 1,
     hls: null,
     shaka: null,
     hideTimer: null,
@@ -396,13 +404,11 @@ video#video.fit-fill{object-fit:fill}
   const errorBox = document.getElementById('errorBox');
   const errorMsg = document.getElementById('errorMsg');
 
-  if (cfg.themeColor) {
-    document.documentElement.style.setProperty('--accent', cfg.themeColor);
-  }
-
   document.title = state.name + ' - RS LIVE GO';
   document.getElementById('chName').textContent = state.name;
-  document.getElementById('chSub').textContent = [state.src, state.group].filter(Boolean).join(' • ');
+  document.getElementById('infCh').textContent = state.name;
+  document.getElementById('infGrp').textContent = [state.src, state.group].filter(Boolean).join(' • ');
+
   const wm = document.getElementById('watermark');
   if (state.water && state.waterText) {
     wm.textContent = state.waterText;
@@ -418,7 +424,7 @@ video#video.fit-fill{object-fit:fill}
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  // Aggressive Fullscreen + Landscape Lock (Hides Android/iOS Status Bar & Navigation Bar)
+  // Edge-to-Edge Immersive Fullscreen + Auto Landscape Rotation (Hides Status Bar & Navigation Bar)
   async function enterImmersiveFullscreen(forceCssFallback = false) {
     try {
       const el = document.documentElement;
@@ -451,7 +457,6 @@ video#video.fit-fill{object-fit:fill}
     try { window.scrollTo(0, 1); } catch (e) {}
   }
 
-  // Immediate entry + retry on user gesture so status/nav bars vanish completely
   enterImmersiveFullscreen(true);
   ['touchstart', 'click', 'pointerdown'].forEach(evt => {
     document.addEventListener(evt, () => {
@@ -479,20 +484,7 @@ video#video.fit-fill{object-fit:fill}
     }, 180);
   });
 
-  document.getElementById('rotateBtn').onclick = async (e) => {
-    e.stopPropagation();
-    if (state.cssLandscape) {
-      state.cssLandscape = false;
-      stage.classList.remove('css-landscape');
-      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (err) {}
-      showToast('Portrait Mode');
-    } else {
-      await enterImmersiveFullscreen(true);
-      showToast('Fullscreen Landscape');
-    }
-  };
-
-  // FIX: Show Sports Match Server Strip ONLY when opened from "Live Sports" (never on local TV channels like BTV, MyTV, NTV)
+  // Show Match Server Strip ONLY when opened from "Live Sports" (Never on local TV channels like BTV, MyTV, NTV)
   const serverStrip = document.getElementById('serverStrip');
   const isSportsEvent = state.src.trim().toLowerCase() === 'live sports';
   if (isSportsEvent) {
@@ -527,19 +519,19 @@ video#video.fit-fill{object-fit:fill}
       }
     } catch (e) {}
   } else {
-    // Clear stale sports match cache when watching regular TV channels
     try { localStorage.removeItem('rslive_sports_match'); } catch (e) {}
     serverStrip.classList.remove('show');
     serverStrip.innerHTML = '';
   }
 
-  // Favorites integration
+  // Heart / Favorite Toggle
   function getFav() { try { return JSON.parse(localStorage.getItem('rslive_fav') || '[]'); } catch (e) { return []; } }
   function updateFavUI() {
     const fav = getFav().some(x => x.url === state.url);
-    const svg = document.querySelector('#favBtn svg');
-    svg.style.fill = fav ? 'var(--accent)' : 'none';
-    svg.style.stroke = fav ? 'var(--accent)' : 'currentColor';
+    const btn = document.getElementById('favBtn');
+    const svg = btn.querySelector('svg');
+    svg.style.fill = fav ? '#EF4444' : 'none';
+    svg.style.stroke = fav ? '#EF4444' : '#FFFFFF';
   }
   updateFavUI();
   document.getElementById('favBtn').onclick = (e) => {
@@ -550,14 +542,15 @@ video#video.fit-fill{object-fit:fill}
       showToast('Removed from Favorites');
     } else {
       f.unshift({ url: state.url, name: state.name, logo: '', source: state.src, group: state.group });
-      showToast('Added to Favorites ⭐');
+      showToast('Added to Favorites ❤️');
     }
     try { localStorage.setItem('rslive_fav', JSON.stringify(f)); } catch (err) {}
     updateFavUI();
+    resetHideTimer();
   };
 
-  // Channel Switcher Drawer
-  function populateChannelDrawer() {
+  // Channel Drawer
+  window.populateChannelDrawer = function() {
     const box = document.getElementById('drawerChannelList');
     box.innerHTML = '';
     const recent = (() => { try { return JSON.parse(localStorage.getItem('rslive_recent') || '[]'); } catch (e) { return []; } })();
@@ -566,7 +559,7 @@ video#video.fit-fill{object-fit:fill}
     [...favs, ...recent].forEach(c => { if (c && c.url && !map.has(c.url)) map.set(c.url, c); });
     const list = [...map.values()];
     if (!list.length) {
-      box.innerHTML = '<div style="padding:20px;text-align:center;color:#9AA6B8;font-size:12.5px">No recent or favorite channels</div>';
+      box.innerHTML = '<div style="padding:20px;text-align:center;color:#94A3B8;font-size:12.5px">No recent or favorite channels</div>';
       return;
     }
     list.forEach(c => {
@@ -584,7 +577,8 @@ video#video.fit-fill{object-fit:fill}
         state.src = c.source || 'Live TV';
         state.group = c.group || '';
         document.getElementById('chName').textContent = state.name;
-        document.getElementById('chSub').textContent = [state.src, state.group].filter(Boolean).join(' • ');
+        document.getElementById('infCh').textContent = state.name;
+        document.getElementById('infGrp').textContent = [state.src, state.group].filter(Boolean).join(' • ');
         serverStrip.classList.remove('show');
         serverStrip.innerHTML = '';
         updateFavUI();
@@ -593,25 +587,20 @@ video#video.fit-fill{object-fit:fill}
       };
       box.appendChild(row);
     });
-  }
+  };
 
   window.closeDrawers = function() {
     document.getElementById('qualityDrawer').classList.remove('open');
     document.getElementById('channelDrawer').classList.remove('open');
   };
 
-  document.getElementById('chListBtn').onclick = (e) => {
+  document.getElementById('castOrListBtn').onclick = (e) => {
     e.stopPropagation();
     populateChannelDrawer();
     document.getElementById('channelDrawer').classList.add('open');
   };
 
-  document.getElementById('qualityBtn').onclick = (e) => {
-    e.stopPropagation();
-    document.getElementById('qualityDrawer').classList.add('open');
-  };
-
-  // Controls Auto-hide
+  // Auto-hide controls
   function resetHideTimer() {
     overlay.classList.remove('hidden');
     clearTimeout(state.hideTimer);
@@ -624,7 +613,7 @@ video#video.fit-fill{object-fit:fill}
   resetHideTimer();
 
   stage.addEventListener('click', (e) => {
-    if (e.target.closest('.drawer')) return;
+    if (e.target.closest('.drawer') || e.target.closest('#infoModal')) return;
     if (overlay.classList.contains('hidden')) resetHideTimer();
     else if (!overlay.classList.contains('locked')) overlay.classList.add('hidden');
   });
@@ -642,12 +631,12 @@ video#video.fit-fill{object-fit:fill}
     showToast('Screen Unlocked');
   };
 
-  // Play / Pause / Skip / Mute / Fit / Speed / PiP
+  // Play / Pause
   const playIcon = document.getElementById('playIcon');
   function syncPlayIcon() {
     playIcon.innerHTML = video.paused
       ? '<polygon points="6 4 20 12 6 20 6 4"/>'
-      : '<rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/>';
+      : '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
   }
   video.addEventListener('play', syncPlayIcon);
   video.addEventListener('pause', syncPlayIcon);
@@ -658,46 +647,36 @@ video#video.fit-fill{object-fit:fill}
     else video.pause();
     resetHideTimer();
   };
-  document.getElementById('rewBtn').onclick = (e) => {
-    e.stopPropagation();
-    if (Number.isFinite(video.duration)) video.currentTime = Math.max(0, video.currentTime - 10);
-    resetHideTimer();
-  };
-  document.getElementById('fwdBtn').onclick = (e) => {
-    e.stopPropagation();
-    if (Number.isFinite(video.duration)) video.currentTime = Math.min(video.duration, video.currentTime + 10);
-    resetHideTimer();
-  };
 
+  // Mute & Full Volume buttons (Matching Screenshot's two speaker icons)
   document.getElementById('muteBtn').onclick = (e) => {
     e.stopPropagation();
     video.muted = !video.muted;
-    document.getElementById('volIcon').innerHTML = video.muted
-      ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
-      : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>';
+    showToast(video.muted ? 'Muted' : 'Unmuted');
+    resetHideTimer();
+  };
+  document.getElementById('volBoostBtn').onclick = (e) => {
+    e.stopPropagation();
+    video.muted = false;
+    video.volume = 1;
+    showToast('Volume 100%');
     resetHideTimer();
   };
 
-  document.getElementById('aspectBtn').onclick = (e) => {
+  // Screen Fit & Fullscreen Toggle
+  document.getElementById('aspectBtn').onclick = async (e) => {
     e.stopPropagation();
+    await enterImmersiveFullscreen(true);
     state.fitIdx = (state.fitIdx + 1) % state.fitModes.length;
     video.classList.remove('fit-cover', 'fit-fill');
     if (state.fitModes[state.fitIdx] === 'cover') video.classList.add('fit-cover');
     if (state.fitModes[state.fitIdx] === 'fill') video.classList.add('fit-fill');
-    document.getElementById('aspectLabel').textContent = state.fitLabels[state.fitIdx];
+    document.getElementById('infFit').textContent = state.fitLabels[state.fitIdx];
     showToast('Screen: ' + state.fitLabels[state.fitIdx]);
     resetHideTimer();
   };
 
-  document.getElementById('speedBtn').onclick = (e) => {
-    e.stopPropagation();
-    state.speedIdx = (state.speedIdx + 1) % state.speeds.length;
-    video.playbackRate = state.speeds[state.speedIdx];
-    document.getElementById('speedLabel').textContent = state.speeds[state.speedIdx] + 'x';
-    showToast('Speed: ' + state.speeds[state.speedIdx] + 'x');
-    resetHideTimer();
-  };
-
+  // PiP
   document.getElementById('pipBtn').onclick = async (e) => {
     e.stopPropagation();
     try {
@@ -707,39 +686,57 @@ video#video.fit-fill{object-fit:fill}
     } catch (err) { showToast('PiP unavailable'); }
   };
 
-  // VOD Seekbar handling
-  const seekWrap = document.getElementById('seekWrap');
+  // Info / Quality button
+  document.getElementById('infoBtn').onclick = (e) => {
+    e.stopPropagation();
+    if (video.videoWidth && video.videoHeight) {
+      document.getElementById('infRes').textContent = video.videoWidth + '×' + video.videoHeight;
+    }
+    document.getElementById('infoModal').classList.add('open');
+  };
+
+  // Timeline / Progress Bar (Red Thumb & Track)
   const seekBar = document.getElementById('seekBar');
-  const liveBadge = document.getElementById('liveBadge');
+  const curTime = document.getElementById('curTime');
+  const durTime = document.getElementById('durTime');
+
   function fmtSec(s) {
     if (!Number.isFinite(s) || s < 0) return '00:00';
     const m = Math.floor(s / 60), sec = Math.floor(s % 60);
     return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
   }
+  function paintSlider(pct) {
+    const p = Math.min(100, Math.max(0, pct));
+    seekBar.value = p;
+    seekBar.style.background = `linear-gradient(90deg, #EF4444 ${p}%, rgba(255,255,255,0.28) ${p}%)`;
+  }
+
   video.addEventListener('timeupdate', () => {
     if (Number.isFinite(video.duration) && video.duration > 0 && video.duration !== Infinity) {
-      seekWrap.classList.add('show');
-      liveBadge.style.display = 'none';
-      seekBar.value = (video.currentTime / video.duration) * 100;
-      document.getElementById('curTime').textContent = fmtSec(video.currentTime);
-      document.getElementById('durTime').textContent = fmtSec(video.duration);
+      curTime.textContent = fmtSec(video.currentTime);
+      durTime.textContent = fmtSec(video.duration);
+      paintSlider((video.currentTime / video.duration) * 100);
     } else {
-      seekWrap.classList.remove('show');
-      liveBadge.style.display = 'inline-flex';
-    }
-  });
-  seekBar.addEventListener('input', (e) => {
-    e.stopPropagation();
-    if (Number.isFinite(video.duration) && video.duration > 0) {
-      video.currentTime = (Number(seekBar.value) / 100) * video.duration;
+      curTime.textContent = fmtSec(video.currentTime);
+      durTime.textContent = 'LIVE';
+      paintSlider(100);
     }
   });
 
-  // Swipe gestures (Brightness / Volume)
+  seekBar.addEventListener('input', (e) => {
+    e.stopPropagation();
+    if (Number.isFinite(video.duration) && video.duration > 0 && video.duration !== Infinity) {
+      const pct = Number(seekBar.value);
+      video.currentTime = (pct / 100) * video.duration;
+      paintSlider(pct);
+    }
+  });
+
+  // Swipe gestures (Left = Brightness, Right = Volume)
   let touchStartY = 0, touchStartX = 0, gestureType = '', startVal = 1, brightness = 1;
   const hud = document.getElementById('gestureHud');
   stage.addEventListener('touchstart', (e) => {
-    if (overlay.classList.contains('locked') || e.target.closest('.drawer') || e.touches.length !== 1) return;
+    if (overlay.classList.contains('locked') || e.target.closest('.drawer') || e.target.closest('#infoModal') || e.touches.length !== 1) return;
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
     gestureType = touchStartX < window.innerWidth / 2 ? 'brightness' : 'volume';
@@ -768,7 +765,7 @@ video#video.fit-fill{object-fit:fill}
     setTimeout(() => { hud.style.display = 'none'; }, 600);
   }, { passive: true });
 
-  // Back & Retry
+  // Back & Close (Top-Left Arrow & Top-Right X)
   function goBack() {
     try {
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -778,13 +775,13 @@ video#video.fit-fill{object-fit:fill}
     else location.href = 'index.html';
   }
   document.getElementById('backBtn').onclick = (e) => { e.stopPropagation(); goBack(); };
+  document.getElementById('closeBtn').onclick = (e) => { e.stopPropagation(); goBack(); };
   document.getElementById('errBackBtn').onclick = goBack;
   document.getElementById('retryBtn').onclick = () => loadStream();
 
   // Quality selector
   function renderQualityOptions(levels, currentIdx, onSelect) {
     const list = document.getElementById('qualityList');
-    const qLbl = document.getElementById('qualityLabel');
     list.innerHTML = '';
     const addOpt = (label, idx, active) => {
       const item = document.createElement('div');
@@ -792,7 +789,7 @@ video#video.fit-fill{object-fit:fill}
       item.innerHTML = '<span>' + label + '</span>' + (active ? '<span>✓</span>' : '');
       item.onclick = () => {
         onSelect(idx);
-        qLbl.textContent = label.split(' ')[0];
+        document.getElementById('infRes').textContent = label;
         closeDrawers();
         showToast('Quality: ' + label);
       };
@@ -813,6 +810,7 @@ video#video.fit-fill{object-fit:fill}
     errorBox.classList.remove('show');
     loaderBox.classList.remove('hidden');
     loaderText.textContent = 'Connecting Stream...';
+    paintSlider(0);
     await destroyEngines();
 
     let streamUrl = state.url.trim();
