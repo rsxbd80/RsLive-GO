@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+player_html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -70,11 +70,11 @@ video#video.fit-contain{object-fit:contain}
 }
 .err-btn.primary{background:#EF4444;color:#fff;border-color:#EF4444}
 
-/* Screenshot 2 Style Controls Overlay */
+/* Controls Overlay */
 #controlsOverlay{
   position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;
   justify-content:space-between;
-  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 68%,rgba(0,0,0,.78) 100%);
+  background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 68%,rgba(0,0,0,.80) 100%);
   opacity:1;transition:opacity .2s ease;
   padding:12px 18px 8px;
 }
@@ -100,7 +100,7 @@ video#video.fit-contain{object-fit:contain}
 .icon-btn:active{transform:scale(.88);background:rgba(255,255,255,.14)}
 .icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
-/* Top Group (Screenshot 2: Left Back + Title, Right Speaker + Lock; Reload + Server Chips Row Below) */
+/* Top Group */
 .top-group{display:flex;flex-direction:column;gap:10px}
 .top-header-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -144,7 +144,7 @@ video#video.fit-contain{object-fit:contain}
   color:#FFFFFF;
 }
 
-/* Bottom Group (Screenshot 2: Centered Transport Controls Row + Red Timeline Bar) */
+/* Bottom Group */
 .bottom-group{display:flex;flex-direction:column;gap:6px;width:100%}
 .transport-row{
   display:flex;align-items:center;justify-content:center;gap:24px;width:100%;padding:2px 0;
@@ -160,7 +160,7 @@ video#video.fit-contain{object-fit:contain}
 .t-btn.play-main{width:46px;height:46px}
 .t-btn.play-main svg{width:30px;height:30px}
 
-/* Bottom Timeline Row: 04:32 | Red Line + White Thumb | 05:00 or LIVE */
+/* Bottom Timeline Row */
 .progress-row{
   display:flex;align-items:center;gap:10px;width:100%;
 }
@@ -186,26 +186,88 @@ video#video.fit-contain{object-fit:contain}
   background:#FFFFFF;border:0;cursor:pointer;
 }
 
-/* Quality Drawer */
-.drawer{
-  position:absolute;top:0;right:0;bottom:0;width:min(290px,82vw);z-index:35;
-  background:rgba(10,12,16,.96);backdrop-filter:blur(14px);
-  border-left:1px solid rgba(255,255,255,.14);
-  display:none;flex-direction:column;
+/* Premium Floating Glass Quality Popup */
+#popupBackdrop{
+  position:absolute;inset:0;z-index:34;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:18px;
 }
-.drawer.open{display:flex}
-.drawer-head{
-  display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
-  border-bottom:1px solid rgba(255,255,255,.12);
+#popupBackdrop.open{display:flex}
+.premium-popup{
+  width:min(340px,88vw);max-height:76vh;
+  background:linear-gradient(165deg,rgba(24,28,38,.96) 0%,rgba(11,14,20,.98) 100%);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:20px;
+  box-shadow:0 22px 55px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.12);
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:popIn .18s cubic-bezier(.16,1,.3,1);
 }
-.drawer-head b{font-size:14px;color:#fff}
-.drawer-body{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px}
-.opt-item{
-  padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);
-  background:rgba(255,255,255,.05);color:#E2E8F0;font-size:12px;font-weight:700;
-  display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+@keyframes popIn{
+  from{opacity:0;transform:scale(.93) translateY(6px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
 }
-.opt-item.active{border-color:#3B82F6;background:rgba(59,130,246,.2);color:#fff}
+.popup-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 16px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.02);
+}
+.popup-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:800;color:#FFFFFF;letter-spacing:.2px;
+}
+.popup-badge{
+  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;
+  background:rgba(59,130,246,.2);color:#93C5FD;border:1px solid rgba(59,130,246,.35);
+}
+.popup-close{
+  width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06);color:#E2E8F0;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.popup-close:active{transform:scale(.9)}
+.popup-body{
+  padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
+}
+.q-card{
+  padding:11px 14px;border-radius:13px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.04);
+  color:#E2E8F0;font-size:12.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  cursor:pointer;transition:all .14s ease;
+}
+.q-card:hover{background:rgba(255,255,255,.08)}
+.q-card:active{transform:scale(.98)}
+.q-card.active{
+  border-color:rgba(59,130,246,.85);
+  background:linear-gradient(90deg,rgba(59,130,246,.24) 0%,rgba(37,99,235,.10) 100%);
+  color:#FFFFFF;
+  box-shadow:0 4px 16px rgba(37,99,235,.22);
+}
+.q-left{display:flex;flex-direction:column;gap:2px}
+.q-main{font-size:13px;font-weight:800;color:#FFFFFF}
+.q-sub{font-size:10.5px;font-weight:600;color:#94A3B8}
+.q-check{
+  width:20px;height:20px;border-radius:50%;
+  background:#3B82F6;color:#fff;font-size:11px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+/* Swipe Gesture HUD */
+#gestureHud{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:28;
+  background:rgba(12,15,22,.88);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.18);color:#fff;
+  padding:11px 18px;border-radius:15px;
+  display:none;flex-direction:column;align-items:center;gap:6px;min-width:148px;
+  pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.6);
+}
+#gestureHud.show{display:flex}
+.hud-label{font-size:12px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:6px}
+.hud-bar-bg{width:118px;height:5px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.hud-bar-fill{height:100%;width:50%;border-radius:999px;background:#3B82F6;transition:width .06s linear}
 
 /* Toast */
 #toast{
@@ -233,6 +295,12 @@ video#video.fit-contain{object-fit:contain}
       <button class="err-btn primary" id="retryBtn">Reload ↻</button>
       <button class="err-btn" id="errBackBtn">← Back</button>
     </div>
+  </div>
+
+  <!-- Swipe HUD for Left Brightness & Right Volume -->
+  <div id="gestureHud">
+    <div class="hud-label" id="hudText">Volume 100%</div>
+    <div class="hud-bar-bg"><div class="hud-bar-fill" id="hudFill"></div></div>
   </div>
 
   <div id="toast"></div>
@@ -291,7 +359,7 @@ video#video.fit-contain{object-fit:contain}
         <button class="t-btn outline" id="qualityBtn" title="Quality Settings">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
-        <button class="t-btn outline" id="subBtn" title="Audio / Tracks">
+        <button class="t-btn outline" id="subBtn" title="Audio & Fit">
           <svg viewBox="0 0 24 24"><path d="M4 17v-2a2 2 0 0 1 2-2h4"/><path d="M14 17v-2a2 2 0 0 1 2-2h4"/><line x1="6" y1="9" x2="10" y2="9"/><line x1="14" y1="9" x2="18" y2="9"/></svg>
         </button>
       </div>
@@ -306,13 +374,18 @@ video#video.fit-contain{object-fit:contain}
     </div>
   </div>
 
-  <!-- Quality / Audio Drawer -->
-  <div class="drawer" id="qualityDrawer">
-    <div class="drawer-head">
-      <b id="drawerTitle">Quality</b>
-      <button class="icon-btn" onclick="document.getElementById('qualityDrawer').classList.remove('open')">✕</button>
+  <!-- Premium Quality & Options Popup -->
+  <div id="popupBackdrop" onclick="if(event.target===this)closePopup()">
+    <div class="premium-popup" onclick="event.stopPropagation()">
+      <div class="popup-head">
+        <div class="popup-title">
+          <span id="popupTitle">Video Quality</span>
+          <span class="popup-badge" id="popupBadge">ABR</span>
+        </div>
+        <button class="popup-close" onclick="closePopup()">✕</button>
+      </div>
+      <div class="popup-body" id="popupList"></div>
     </div>
-    <div class="drawer-body" id="qualityList"></div>
   </div>
 </div>
 
@@ -339,7 +412,8 @@ video#video.fit-contain{object-fit:contain}
     shaka: null,
     hideTimer: null,
     cssLandscape: false,
-    servers: []
+    servers: [],
+    currentQualityLabel: 'Auto (Fast)'
   };
 
   const stage = document.getElementById('playerStage');
@@ -362,8 +436,11 @@ video#video.fit-contain{object-fit:contain}
     toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
   }
 
-  // Hide Status Bar & Navigation Bar + Fullscreen Landscape
-  async function enterImmersiveFullscreen(forceCssFallback = false) {
+  // Immediate immersive fullscreen & landscape lock on open + first interaction
+  let isEnteringFs = false;
+  async function enterImmersiveFullscreen(forceCssFallback = true) {
+    if (isEnteringFs) return;
+    isEnteringFs = true;
     try {
       const el = document.documentElement;
       if (!document.fullscreenElement && !document.webkitFullscreenElement) {
@@ -393,13 +470,17 @@ video#video.fit-contain{object-fit:contain}
       stage.classList.remove('css-landscape');
     }
     try { window.scrollTo(0, 1); } catch (e) {}
+    setTimeout(() => { isEnteringFs = false; }, 220);
   }
 
+  // Run immediately on load
   enterImmersiveFullscreen(true);
-  ['touchstart', 'click', 'pointerdown'].forEach(evt => {
+  setTimeout(() => enterImmersiveFullscreen(true), 120);
+
+  ['touchstart', 'pointerdown', 'click'].forEach(evt => {
     document.addEventListener(evt, () => {
       if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        enterImmersiveFullscreen(false);
+        enterImmersiveFullscreen(true);
       }
     }, { passive: true });
   });
@@ -419,10 +500,10 @@ video#video.fit-contain{object-fit:contain}
         state.cssLandscape = false;
         stage.classList.remove('css-landscape');
       }
-    }, 180);
+    }, 160);
   });
 
-  // Server chips ONLY for Live Sports events (Never on regular channels)
+  // Server chips ONLY for Live Sports events
   const serverRow = document.getElementById('serverRow');
   const serverChips = document.getElementById('serverChips');
   const isSportsEvent = state.src.trim().toLowerCase() === 'live sports';
@@ -490,11 +571,72 @@ video#video.fit-contain{object-fit:contain}
   }
   resetHideTimer();
 
+  // Single tap toggles overlay without delaying fullscreen
+  let isSwiping = false;
   stage.addEventListener('click', (e) => {
-    if (e.target.closest('.drawer')) return;
+    if (isSwiping) return;
+    if (e.target.closest('#popupBackdrop')) return;
+    enterImmersiveFullscreen(true);
     if (overlay.classList.contains('hidden')) resetHideTimer();
     else if (!overlay.classList.contains('locked')) overlay.classList.add('hidden');
   });
+
+  // Left side swipe -> Brightness | Right side swipe -> Volume
+  const hud = document.getElementById('gestureHud');
+  const hudText = document.getElementById('hudText');
+  const hudFill = document.getElementById('hudFill');
+  let touchStartX = 0, touchStartY = 0, swipeMode = '', startVal = 1, brightnessVal = 1;
+
+  stage.addEventListener('touchstart', (e) => {
+    if (overlay.classList.contains('locked') || e.target.closest('#popupBackdrop') || e.touches.length !== 1) return;
+    isSwiping = false;
+    swipeMode = '';
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    // In rotated CSS landscape, horizontal screen axis maps to stage width
+    const stageWidth = stage.clientWidth || window.innerWidth;
+    if (touchStartX < stageWidth * 0.5) {
+      swipeMode = 'brightness';
+      startVal = brightnessVal;
+    } else {
+      swipeMode = 'volume';
+      startVal = video.muted ? 0 : video.volume;
+    }
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', (e) => {
+    if (!swipeMode || overlay.classList.contains('locked') || e.touches.length !== 1) return;
+    const dy = touchStartY - e.touches[0].clientY;
+    if (!isSwiping && Math.abs(dy) > 14) {
+      isSwiping = true;
+    }
+    if (!isSwiping) return;
+
+    const delta = dy / 190;
+    if (swipeMode === 'volume') {
+      const nextVol = Math.min(1, Math.max(0, startVal + delta));
+      video.volume = nextVol;
+      video.muted = nextVol === 0;
+      const pct = Math.round(nextVol * 100);
+      hudText.textContent = (pct === 0 ? '🔇 Muted' : '🔊 Volume: ' + pct + '%');
+      hudFill.style.width = pct + '%';
+    } else {
+      brightnessVal = Math.min(1.45, Math.max(0.35, startVal + delta));
+      video.style.filter = 'brightness(' + brightnessVal.toFixed(2) + ')';
+      const pct = Math.round(((brightnessVal - 0.35) / (1.45 - 0.35)) * 100);
+      hudText.textContent = '☀️ Brightness: ' + pct + '%';
+      hudFill.style.width = pct + '%';
+    }
+    hud.classList.add('show');
+  }, { passive: true });
+
+  stage.addEventListener('touchend', () => {
+    if (isSwiping) {
+      setTimeout(() => { hud.classList.remove('show'); }, 550);
+    }
+    setTimeout(() => { isSwiping = false; }, 80);
+    swipeMode = '';
+  }, { passive: true });
 
   // Lock / Unlock
   document.getElementById('lockBtn').onclick = (e) => {
@@ -521,7 +663,7 @@ video#video.fit-contain{object-fit:contain}
     resetHideTimer();
   };
 
-  // Transport controls: Fit, PiP, Rewind, Play/Pause, Forward, Quality, Audio Tracks
+  // Transport controls
   document.getElementById('aspectBtn').onclick = async (e) => {
     e.stopPropagation();
     await enterImmersiveFullscreen(true);
@@ -576,31 +718,80 @@ video#video.fit-contain{object-fit:contain}
     resetHideTimer();
   };
 
+  // Premium Quality Popup
+  const popupBackdrop = document.getElementById('popupBackdrop');
+  const popupList = document.getElementById('popupList');
+  const popupTitle = document.getElementById('popupTitle');
+  const popupBadge = document.getElementById('popupBadge');
+
+  window.closePopup = function() {
+    popupBackdrop.classList.remove('open');
+  };
+
+  let currentQualitySetter = null;
+  let currentQualityLevels = [];
+  let activeQualityIdx = -1;
+
+  function openQualityPopup() {
+    popupTitle.textContent = 'Select Quality';
+    popupBadge.textContent = state.currentQualityLabel;
+    popupList.innerHTML = '';
+
+    const makeCard = (title, sub, idx, isAct) => {
+      const card = document.createElement('div');
+      card.className = 'q-card' + (isAct ? ' active' : '');
+      card.innerHTML =
+        '<div class="q-left"><span class="q-main">' + title + '</span><span class="q-sub">' + sub + '</span></div>' +
+        (isAct ? '<span class="q-check">✓</span>' : '');
+      card.onclick = () => {
+        activeQualityIdx = idx;
+        state.currentQualityLabel = title;
+        if (typeof currentQualitySetter === 'function') currentQualitySetter(idx);
+        closePopup();
+        showToast('Quality: ' + title);
+      };
+      popupList.appendChild(card);
+    };
+
+    makeCard('Auto (Fast ABR)', 'Adapts automatically for smooth playback', -1, activeQualityIdx === -1);
+    currentQualityLevels.forEach(lv => {
+      makeCard(lv.label, lv.sub || 'High Definition Stream', lv.id, activeQualityIdx === lv.id);
+    });
+
+    popupBackdrop.classList.add('open');
+  }
+
   document.getElementById('qualityBtn').onclick = (e) => {
     e.stopPropagation();
-    document.getElementById('drawerTitle').textContent = 'Video Quality';
-    document.getElementById('qualityDrawer').classList.add('open');
+    openQualityPopup();
   };
 
   document.getElementById('subBtn').onclick = (e) => {
     e.stopPropagation();
-    document.getElementById('drawerTitle').textContent = 'Audio & Fit';
-    const list = document.getElementById('qualityList');
-    list.innerHTML = '';
+    popupTitle.textContent = 'Screen Fit & Display';
+    popupBadge.textContent = state.fitLabels[state.fitIdx];
+    popupList.innerHTML = '';
+
     state.fitModes.forEach((m, idx) => {
-      const item = document.createElement('div');
-      item.className = 'opt-item' + (state.fitIdx === idx ? ' active' : '');
-      item.innerHTML = '<span>Fit Mode: ' + state.fitLabels[idx] + '</span>' + (state.fitIdx === idx ? '<span>✓</span>' : '');
-      item.onclick = () => {
+      const desc = idx === 0 ? 'Stretch to fill full screen edge-to-edge'
+        : idx === 1 ? 'Crop slightly to fill without distortion'
+        : 'Original aspect ratio with clean framing';
+      const card = document.createElement('div');
+      card.className = 'q-card' + (state.fitIdx === idx ? ' active' : '');
+      card.innerHTML =
+        '<div class="q-left"><span class="q-main">' + state.fitLabels[idx] + ' Mode</span><span class="q-sub">' + desc + '</span></div>' +
+        (state.fitIdx === idx ? '<span class="q-check">✓</span>' : '');
+      card.onclick = () => {
         state.fitIdx = idx;
         video.classList.remove('fit-fill', 'fit-cover', 'fit-contain');
         video.classList.add('fit-' + m);
-        document.getElementById('qualityDrawer').classList.remove('open');
+        closePopup();
         showToast('Fit: ' + state.fitLabels[idx]);
       };
-      list.appendChild(item);
+      popupList.appendChild(card);
     });
-    document.getElementById('qualityDrawer').classList.add('open');
+
+    popupBackdrop.classList.add('open');
   };
 
   // Timeline bar
@@ -652,22 +843,10 @@ video#video.fit-contain{object-fit:contain}
   document.getElementById('errBackBtn').onclick = goBack;
   document.getElementById('retryBtn').onclick = () => loadStream();
 
-  function renderQualityOptions(levels, currentIdx, onSelect) {
-    const list = document.getElementById('qualityList');
-    list.innerHTML = '';
-    const addOpt = (label, idx, active) => {
-      const item = document.createElement('div');
-      item.className = 'opt-item' + (active ? ' active' : '');
-      item.innerHTML = '<span>' + label + '</span>' + (active ? '<span>✓</span>' : '');
-      item.onclick = () => {
-        onSelect(idx);
-        document.getElementById('qualityDrawer').classList.remove('open');
-        showToast('Quality: ' + label);
-      };
-      list.appendChild(item);
-    };
-    addOpt('Auto (Fast)', -1, currentIdx === -1);
-    levels.forEach(lv => addOpt(lv.label, lv.id, currentIdx === lv.id));
+  function setQualityCatalog(levels, currentIdx, onSelect) {
+    currentQualityLevels = levels || [];
+    activeQualityIdx = currentIdx;
+    currentQualitySetter = onSelect;
   }
 
   async function destroyEngines() {
@@ -695,6 +874,7 @@ video#video.fit-contain{object-fit:contain}
     errorBox.classList.remove('show');
     loaderBox.classList.remove('hidden');
     loaderText.textContent = 'Connecting...';
+    state.currentQualityLabel = 'Auto (Fast)';
     paintSlider(0);
     await destroyEngines();
 
@@ -777,9 +957,13 @@ video#video.fit-contain{object-fit:contain}
           const tracks = player.getVariantTracks()
             .filter((t, i, arr) => t.height && arr.findIndex(x => x.height === t.height) === i)
             .sort((a, b) => (b.height || 0) - (a.height || 0))
-            .map(t => ({ id: t.id, label: t.height + 'p' }));
+            .map(t => ({
+              id: t.id,
+              label: t.height + 'p',
+              sub: t.bandwidth ? (Math.round(t.bandwidth / 1000) + ' kbps') : 'DASH Stream'
+            }));
 
-          renderQualityOptions(tracks, -1, (id) => {
+          setQualityCatalog(tracks, -1, (id) => {
             if (id === -1) player.configure({ abr: { enabled: true } });
             else {
               player.configure({ abr: { enabled: false } });
@@ -818,8 +1002,12 @@ video#video.fit-contain{object-fit:contain}
       hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
         loaderBox.classList.add('hidden');
         const levels = (data.levels || [])
-          .map((lv, idx) => ({ id: idx, label: lv.height ? (lv.height + 'p') : (Math.round((lv.bitrate || 0) / 1000) + 'k') }));
-        renderQualityOptions(levels, -1, (idx) => { hls.currentLevel = idx; });
+          .map((lv, idx) => ({
+            id: idx,
+            label: lv.height ? (lv.height + 'p') : (Math.round((lv.bitrate || 0) / 1000) + 'k'),
+            sub: lv.bitrate ? (Math.round(lv.bitrate / 1000) + ' kbps') : 'HLS Stream'
+          }));
+        setQualityCatalog(levels, -1, (idx) => { hls.currentLevel = idx; });
         if (state.autoplay) video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
       });
 
@@ -840,7 +1028,7 @@ video#video.fit-contain{object-fit:contain}
     video.src = streamUrl;
     video.addEventListener('loadedmetadata', () => {
       loaderBox.classList.add('hidden');
-      renderQualityOptions([], -1, () => {});
+      setQualityCatalog([], -1, () => {});
       if (state.autoplay) video.play().catch(() => {});
     }, { once: true });
     video.addEventListener('error', () => {
