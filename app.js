@@ -33,20 +33,7 @@ document.getElementById('app').innerHTML=`
   --live:#EF4444;
 }
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none}
-*:not(.live-dot):not(.live-badge-dot):not(.notif-bell-highlight):not(.notif-pulse-ring){animation:none!important;transition:none!important}
-@keyframes liveDotPulse{
-  0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(248,113,113,.75)}
-  70%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(248,113,113,0)}
-  100%{transform:scale(.9);box-shadow:0 0 0 0 rgba(248,113,113,0)}
-}
-@keyframes notifRing{
-  0%,100%{transform:rotate(0deg) scale(1)}
-  15%{transform:rotate(12deg) scale(1.06)}
-  30%{transform:rotate(-10deg) scale(1.06)}
-  45%{transform:rotate(7deg) scale(1.03)}
-  60%{transform:rotate(-4deg) scale(1.01)}
-  75%{transform:rotate(2deg) scale(1)}
-}
+*{animation:none!important;transition:none!important}
 .card,.match-card,.cat-box{box-shadow:none!important}
 #grid img{content-visibility:auto}
 #grid{content-visibility:auto;contain-intrinsic-size:1000px}
@@ -67,122 +54,31 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
 .icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-elev);color:var(--text-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
 .icon-btn:active{transform:scale(.94);background:var(--bg-card-2)}
 .icon-btn svg{width:20px;height:20px;fill:none;stroke:var(--text-primary);stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#notifBadge{position:absolute;top:-4px;right:-4px;background:var(--live);color:#fff;font-size:9px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:none;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--bg-main)}
 
-/* Notification Bell Button & Badge - Clean White Style */
-#headerBellBtn.has-notis{
-  background:var(--bg-elev);
-  border-color:var(--border-subtle);
-  box-shadow:none;
-}
-#headerBellBtn.has-notis svg{
-  stroke:var(--text-primary);
-  animation:notifRing 2.6s ease-in-out infinite;
-  transform-origin:top center;
-}
-#notifBadge{
-  position:absolute;
-  top:-6px;
-  right:-6px;
-  background:#FF3B30;
-  color:#FFFFFF;
-  font-size:10px;
-  font-weight:900;
-  min-width:19px;
-  height:19px;
-  border-radius:999px;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:0 5px;
-  border:2px solid #F3F6FA;
-  box-shadow:0 3px 10px rgba(255,59,48,.55);
-  letter-spacing:.1px;
-  z-index:2;
-}
-
-/* LIVE & UPCOMING SUB-PAGES BAR UNDER HEADER - ENHANCED DARK MODE */
-#subPageBar{display:none;background:linear-gradient(180deg,#0A0E14 0%,#080B10 100%);border-bottom:1px solid #1C2430;padding:8px 12px;gap:10px;align-items:center}
+/* LIVE & UPCOMING SUB-PAGES BAR UNDER HEADER - REFINED MUTED DARK TONES */
+#subPageBar{display:none;background:#090C10;border-bottom:1px solid #1C232E;padding:8px 12px;gap:9px;align-items:center}
 #subPageBar.show{display:grid;grid-template-columns:1fr 1fr}
-.subpage-btn{
-  height:40px;
-  border-radius:13px;
-  border:1px solid #202836;
-  background:linear-gradient(160deg,#121720 0%,#0C1017 100%);
-  font-size:12.5px;
-  font-weight:800;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  cursor:pointer;
-  letter-spacing:.25px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.35);
-}
-.subpage-btn:active{transform:scale(.97)}
-.subpage-btn .sp-dot{width:7px;height:7px;border-radius:999px;flex-shrink:0}
-.subpage-btn .sp-cnt{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid transparent}
+.subpage-btn{height:38px;border-radius:12px;border:1px solid #1E2530;background:#0F131A;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;letter-spacing:.2px}
+.subpage-btn:active{transform:scale(.98)}
+.subpage-btn .sp-dot{width:6px;height:6px;border-radius:999px;flex-shrink:0}
+.subpage-btn .sp-cnt{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid transparent}
 
-/* Live Sub-Tab - Rich Dark Red / Coral Highlight */
-.subpage-btn[data-page="live"]{
-  background:linear-gradient(155deg,rgba(239,68,68,.13) 0%,#12151D 100%);
-  border-color:rgba(239,68,68,.26);
-  color:#F87171;
-}
-.subpage-btn[data-page="live"] .sp-dot{
-  background:#EF4444;
-  box-shadow:0 0 8px rgba(239,68,68,.7);
-}
-.subpage-btn[data-page="live"] .sp-cnt{
-  background:rgba(239,68,68,.16);
-  color:#FCA5A5;
-  border-color:rgba(239,68,68,.28);
-}
-.subpage-btn.active[data-page="live"]{
-  background:linear-gradient(155deg,rgba(239,68,68,.24) 0%,rgba(127,29,29,.18) 100%);
-  border-color:rgba(248,113,113,.65);
-  color:#FFE4E6;
-  box-shadow:0 0 0 1px rgba(248,113,113,.16),0 6px 16px rgba(239,68,68,.18);
-}
-.subpage-btn.active[data-page="live"] .sp-dot{
-  background:#FF5A5F;
-  animation:liveDotPulse 1.5s infinite;
-}
-.subpage-btn.active[data-page="live"] .sp-cnt{
-  background:rgba(239,68,68,.30);
-  color:#FFFFFF;
-  border-color:rgba(254,202,202,.35);
-}
+/* Live button - Muted Dark Surface + Soft Coral/Red Text */
+.subpage-btn[data-page="live"]{background:#0E1218;border-color:#231C20;color:#E57373}
+.subpage-btn[data-page="live"] .sp-dot{background:#EF4444}
+.subpage-btn[data-page="live"] .sp-cnt{background:#1F1518;color:#E5989B;border-color:#352025}
+.subpage-btn.active[data-page="live"]{background:linear-gradient(145deg,rgba(239,68,68,.12),#11161D);border-color:rgba(239,68,68,.38);color:#FCA5A5}
+.subpage-btn.active[data-page="live"] .sp-dot{background:#F87171}
+.subpage-btn.active[data-page="live"] .sp-cnt{background:rgba(239,68,68,.20);color:#FECACA;border-color:rgba(239,68,68,.32);box-shadow:none}
 
-/* Upcoming Sub-Tab - Rich Dark Emerald / Green Highlight */
-.subpage-btn[data-page="upcoming"]{
-  background:linear-gradient(155deg,rgba(16,185,129,.12) 0%,#10171A 100%);
-  border-color:rgba(16,185,129,.25);
-  color:#34D399;
-}
-.subpage-btn[data-page="upcoming"] .sp-dot{
-  background:#10B981;
-  box-shadow:0 0 8px rgba(16,185,129,.65);
-}
-.subpage-btn[data-page="upcoming"] .sp-cnt{
-  background:rgba(16,185,129,.15);
-  color:#6EE7B7;
-  border-color:rgba(16,185,129,.26);
-}
-.subpage-btn.active[data-page="upcoming"]{
-  background:linear-gradient(155deg,rgba(16,185,129,.24) 0%,rgba(6,78,59,.20) 100%);
-  border-color:rgba(52,211,153,.62);
-  color:#ECFDF5;
-  box-shadow:0 0 0 1px rgba(52,211,153,.15),0 6px 16px rgba(16,185,129,.16);
-}
-.subpage-btn.active[data-page="upcoming"] .sp-dot{
-  background:#34D399;
-  box-shadow:0 0 10px rgba(52,211,153,.85);
-}
-.subpage-btn.active[data-page="upcoming"] .sp-cnt{
-  background:rgba(16,185,129,.28);
-  color:#FFFFFF;
-  border-color:rgba(167,243,208,.35);
-}
+/* Upcoming button - Muted Dark Surface + Soft Emerald/Green Text */
+.subpage-btn[data-page="upcoming"]{background:#0E1218;border-color:#1A2622;color:#52B788}
+.subpage-btn[data-page="upcoming"] .sp-dot{background:#10B981}
+.subpage-btn[data-page="upcoming"] .sp-cnt{background:#12211B;color:#84D2AE;border-color:#20382E}
+.subpage-btn.active[data-page="upcoming"]{background:linear-gradient(145deg,rgba(16,185,129,.12),#11161D);border-color:rgba(16,185,129,.38);color:#6EE7B7}
+.subpage-btn.active[data-page="upcoming"] .sp-dot{background:#34D399}
+.subpage-btn.active[data-page="upcoming"] .sp-cnt{background:rgba(16,185,129,.20);color:#A7F3D0;border-color:rgba(16,185,129,.32);box-shadow:none}
 
 /* SEARCH BAR */
 #searchOverlay{display:none;position:fixed;top:0;left:0;right:0;z-index:6000;background:var(--bg-main);height:64px;padding:10px 12px;align-items:center;gap:8px;border-bottom:1px solid var(--border-subtle)}
@@ -219,65 +115,23 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 #adsBanner img{width:100%;display:block;max-height:120px;object-fit:cover}
 #adsBanner small{display:block;text-align:center;font-size:9px;letter-spacing:2px;color:var(--text-muted);padding:5px;background:#0D1116}
 
-/* EVENTS MATCH CARDS - ENHANCED DARK MODE + LIVE BADGE & PULSING DOT */
+/* EVENTS MATCH CARDS - DARK-HARMONIZED TONES */
 #matchesSection{display:none;padding:10px 10px 6px}
 .matches-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 2px}
-.matches-head strong{font-size:13px;letter-spacing:.75px;color:#E2E8F0;font-weight:800;display:inline-flex;align-items:center;gap:7px}
-.matches-head span{background:linear-gradient(145deg,#161D28,#11161E);color:#B8C4D6;border:1px solid #263140;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.matches-head strong{font-size:13px;letter-spacing:.7px;color:#CBD5E1;font-weight:800}
+.matches-head span{background:#141A22;color:#9AA6B8;border:1px solid #222A35;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
 #matchesGrid{display:grid;grid-template-columns:1fr;gap:10px}
-.match-card{
-  background:linear-gradient(165deg,#141A23 0%,#0F131A 100%);
-  border:1px solid #222B38;
-  border-radius:16px;
-  padding:12px 14px;
-  cursor:pointer;
-  overflow:hidden;
-  min-width:0;
-  box-shadow:0 8px 22px rgba(0,0,0,.35)!important;
-}
-.match-card.is-live{
-  border-color:rgba(239,68,68,.28);
-  background:linear-gradient(165deg,#171822 0%,#10141C 100%);
-}
+.match-card{background:#12171E;border:1px solid #202732;border-radius:16px;padding:12px 14px;cursor:pointer;overflow:hidden;min-width:0}
+.match-card.is-live{border-color:#26232B;background:#13171F}
 .match-card:active{transform:scale(.99)}
 .match-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;min-width:0}
-.sport-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;max-width:72%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;color:#A6B4C8}
-
-/* Refined Live Base Badge with Animated Pulsing Dot Before "LIVE" */
-.match-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border-radius:999px;
-  padding:4px 10px 4px 8px;
-  font-size:9.5px;
-  font-weight:900;
-  letter-spacing:.65px;
-  flex-shrink:0;
-  white-space:nowrap;
-  border:1px solid transparent;
-  line-height:1;
-}
-.match-badge .live-dot{
-  width:6.5px;
-  height:6.5px;
-  min-width:6.5px;
-  border-radius:999px;
-  background:#FF5A5F;
-  display:inline-block;
-  animation:liveDotPulse 1.5s infinite;
-}
-.match-badge.live{
-  background:linear-gradient(135deg,rgba(239,68,68,.22) 0%,rgba(153,27,27,.24) 100%);
-  color:#FFECEE;
-  border-color:rgba(248,113,113,.45);
-  box-shadow:0 0 14px rgba(239,68,68,.22),inset 0 1px 0 rgba(255,255,255,.10);
-}
+.sport-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;max-width:72%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;color:#9AA6B8}
+.match-badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:9px;font-weight:800;letter-spacing:.5px;flex-shrink:0;white-space:nowrap;border:1px solid transparent}
+.match-badge.live{background:rgba(239,68,68,.14);color:#F87171;border-color:rgba(239,68,68,.28);font-size:9.5px}
 .match-badge.upcoming{background:rgba(16,185,129,.12);color:#34D399;border-color:rgba(16,185,129,.25)}
 .match-badge.soon{background:rgba(244,63,94,.14);color:#FDA4AF;border-color:rgba(244,63,94,.26)}
 .match-badge.today{background:rgba(245,158,11,.13);color:#FCD34D;border-color:rgba(245,158,11,.25)}
 .match-badge.tomorrow{background:rgba(56,189,248,.12);color:#7DD3FC;border-color:rgba(56,189,248,.24)}
-
 .match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:2px 2px}
 .match-team{min-width:0;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center}
 .team-logo-wrap{width:46px;height:46px;min-width:46px;min-height:46px;border-radius:999px;background:#1A212B;border:1px solid #28313E;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;position:relative}
@@ -1211,15 +1065,7 @@ function renderMatches(forceRebuild = false){
     const bi=getBadgeInfo(m,state);
     const badge=document.createElement('span');
     badge.className='match-badge '+bi.cls;
-    if(state==='live'){
-      const dot=document.createElement('span');
-      dot.className='live-dot';
-      const txt=document.createElement('span');
-      txt.textContent=bi.txt;
-      badge.append(dot,txt);
-    }else{
-      badge.textContent=bi.txt;
-    }
+    badge.textContent=bi.txt;
     top.append(se,badge);
     const teams=document.createElement('div');
     teams.className='match-teams';
@@ -1467,7 +1313,7 @@ function renderMyPlList(){try{const box=document.getElementById('myPlList');if(!
 function isAppInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;}
 function updateInstallBtnVisibility(){const b=document.getElementById('settingsInstallBtn');if(!b)return;if(isAppInstalled()){b.style.display='none';return;}b.style.display='flex';}
 function renderNotis(){
-  const list=document.getElementById('notifList');const badge=document.getElementById('notifBadge');const bellBtn=document.getElementById('headerBellBtn');
+  const list=document.getElementById('notifList');const badge=document.getElementById('notifBadge');
   let notis=Array.isArray(window._cloudNotis)?window._cloudNotis:[];
   if(!notis.length){notis=[{title:'Welcome to Rs Live Go',body:'Live TV, Sports & Events - সব এক জায়গায়।',time:''}]}
   if(list){
@@ -1482,9 +1328,7 @@ function renderNotis(){
       list.appendChild(d);
     });
   }
-  const hasAny=notis.length>0;
-  if(badge){badge.textContent=notis.length;badge.style.display=hasAny?'flex':'none';}
-  if(bellBtn){bellBtn.classList.toggle('has-notis',hasAny);}
+  if(badge){badge.textContent=notis.length;badge.style.display=notis.length?'flex':'none';}
 }
 function initApp(){
   try{
