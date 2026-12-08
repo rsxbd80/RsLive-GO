@@ -891,6 +891,15 @@ function parseSportsTime(s){
   if(!s) return '';
   s=String(s).trim();
   try{
+    const isoLike=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[\sT]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?(?:\s*([A-Z]{2,5}|[+-]\d{2}:?\d{2}))?$/i);
+    if(isoLike){
+      let y=parseInt(isoLike[1]),mo=parseInt(isoLike[2])-1,d=parseInt(isoLike[3]);
+      let h=parseInt(isoLike[4]),mi=parseInt(isoLike[5]),sec=parseInt(isoLike[6]||'0');
+      const ap=(isoLike[7]||'').toUpperCase();
+      if(ap==='PM'&&h<12) h+=12;
+      if(ap==='AM'&&h===12) h=0;
+      return new Date(y,mo,d,h,mi,sec).toISOString();
+    }
     const mm=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
     if(mm){
       let d=parseInt(mm[1]),mo=parseInt(mm[2])-1,y=parseInt(mm[3]);
@@ -900,7 +909,6 @@ function parseSportsTime(s){
       if(ap==='AM'&&h===12) h=0;
       return new Date(y,mo,d,h,mi,sec).toISOString();
     }
-    if(s.includes(' ')&&!s.includes('T')) s=s.replace(' ','T');
     const dt=new Date(s);
     if(!isNaN(dt.getTime())) return dt.toISOString();
   }catch(e){}
@@ -955,7 +963,13 @@ function getMatchState(m){
   const now=Date.now();
   const s=Date.parse(m.startTime||'');
   const e=Date.parse(m.endTime||'');
-  if(m.status==='LIVE') return 'live';
+  const st=String(m.status||'').trim().toUpperCase();
+  if(st==='LIVE' || st==='ONGOING') return 'live';
+  if(st==='UPCOMING' || st==='SCHEDULED' || st==='SOON'){
+    if(Number.isFinite(e)&&e>0&&now>=e) return 'expired';
+    if(Number.isFinite(s)&&s>0&&now>=s) return 'live';
+    return 'upcoming';
+  }
   if(Number.isFinite(e)&&e>0&&now>=e) return 'expired';
   if(Number.isFinite(s)&&s>0&&now<s) return 'upcoming';
   return 'live';
