@@ -887,29 +887,78 @@ function switchTab(tab,keepSearch=false){
 function normName(s){return String(s||'').toLowerCase().trim().replace(/\s+/g,' ')}
 function cleanGroupName(g){return String(g||'General').trim()||'General'}
 function isGenericGroup(g){const n=normName(g);return !n||['general','all','undefined','live tv','tv'].includes(n)}
+function _parseClockParts(clockStr, ampmStr){
+  const m = String(clockStr || '').trim().match(/^(\d{1,2})(?::(\d{2}))?(?::(\d{2}))?$/);
+  if(!m) return null;
+  let h = parseInt(m[1], 10);
+  let mi = parseInt(m[2] || '0', 10);
+  let sec = parseInt(m[3] || '0', 10);
+  const ap = String(ampmStr || '').trim().toUpperCase().replace(/\./g, '');
+  if(ap === 'PM' && h < 12) h += 12;
+  if(ap === 'AM' && h === 12) h = 0;
+  if(h < 0 || h > 23 || mi < 0 || mi > 59 || sec < 0 || sec > 59) return null;
+  return { h, mi, sec };
+}
+
 function parseSportsTime(s){
   if(!s) return '';
-  s=String(s).trim();
+  let raw = String(s).trim();
+  if(!raw || /time\s*not\s*set|n\/?a|tbd|TBA|TBD/i.test(raw)) return '';
+  raw = raw.replace(/\b(BDT|IST|UTC|GMT|BST|EST|PST|CET|PKT|NPT)\b/gi, ' ').replace(/\s+/g, ' ').trim();
   try{
-    const isoLike=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[\sT]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?(?:\s*([A-Z]{2,5}|[+-]\d{2}:?\d{2}))?$/i);
+    const relMatch = raw.match(/^(today|tomorrow|tonight)\s*(?:at|,|-)?\s*(\d{1,2}(?::\d{2}(?::\d{2})?)?)\s*(AM|PM)?$/i);
+    if(relMatch){
+      const clk = _parseClockParts(relMatch[2], relMatch[3]);
+      if(clk){
+        const base = new Date();
+        if(relMatch[1].toLowerCase() === 'tomorrow') base.setDate(base.getDate() + 1);
+        return new Date(base.getFullYear(), base.getMonth(), base.getDate(), clk.h, clk.mi, clk.sec).toISOString();
+      }
+    }
+
+    const isoLike = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[\sT]+(\d{1,2}:\d{2}(?::\d{2})?)\s*(AM|PM)?(?:\s*([+-]\d{2}:?\d{2}|Z))?$/i);
     if(isoLike){
-      let y=parseInt(isoLike[1]),mo=parseInt(isoLike[2])-1,d=parseInt(isoLike[3]);
-      let h=parseInt(isoLike[4]),mi=parseInt(isoLike[5]),sec=parseInt(isoLike[6]||'0');
-      const ap=(isoLike[7]||'').toUpperCase();
-      if(ap==='PM'&&h<12) h+=12;
-      if(ap==='AM'&&h===12) h=0;
-      return new Date(y,mo,d,h,mi,sec).toISOString();
+      const clk = _parseClockParts(isoLike[4], isoLike[5]);
+      if(clk){
+        const y = parseInt(isoLike[1], 10), mo = parseInt(isoLike[2], 10) - 1, d = parseInt(isoLike[3], 10);
+        return new Date(y, mo, d, clk.h, clk.mi, clk.sec).toISOString();
+      }
     }
-    const mm=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+
+    const mm = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}:\d{2}(?::\d{2})?)\s*(AM|PM)?$/i);
     if(mm){
-      let d=parseInt(mm[1]),mo=parseInt(mm[2])-1,y=parseInt(mm[3]);
-      let h=parseInt(mm[4]),mi=parseInt(mm[5]),sec=parseInt(mm[6]||'0');
-      const ap=(mm[7]||'').toUpperCase();
-      if(ap==='PM'&&h<12) h+=12;
-      if(ap==='AM'&&h===12) h=0;
-      return new Date(y,mo,d,h,mi,sec).toISOString();
+      const clk = _parseClockParts(mm[4], mm[5]);
+      if(clk){
+        const d = parseInt(mm[1], 10), mo = parseInt(mm[2], 10) - 1, y = parseInt(mm[3], 10);
+        return new Date(y, mo, d, clk.h, clk.mi, clk.sec).toISOString();
+      }
     }
-    const dt=new Date(s);
+
+    const months = {
+      jan:0, january:0, feb:1, february:1, mar:2, march:2, apr:3, april:3,
+      may:4, jun:5, june:5, jul:6, july:6, aug:7, august:7,
+      sep:8, sept:8, september:8, oct:9, october:9, nov:10, november:10, dec:11, december:11
+    };
+    const mdy = raw.match(/^(?:[a-z]{3,9},?\s+)?([a-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?(?:\s*(?:at|,|-)?\s*(\d{1,2}(?::\d{2}(?::\d{2})?)?)\s*(AM|PM)?)?$/i);
+    if(mdy && months[mdy[1].toLowerCase()] !== undefined){
+      const mo = months[mdy[1].toLowerCase()];
+      const d = parseInt(mdy[2], 10);
+      const y = mdy[3] ? parseInt(mdy[3], 10) : new Date().getFullYear();
+      const clk = mdy[4] ? _parseClockParts(mdy[4], mdy[5]) : { h: 0, mi: 0, sec: 0 };
+      if(clk) return new Date(y, mo, d, clk.h, clk.mi, clk.sec).toISOString();
+    }
+
+    const dmy = raw.match(/^(?:[a-z]{3,9},?\s+)?(\d{1,2})(?:st|nd|rd|th)?[-\s]+([a-z]{3,9})[-,\s]+(\d{2,4})(?:\s*(?:at|,|-)?\s*(\d{1,2}(?::\d{2}(?::\d{2})?)?)\s*(AM|PM)?)?$/i);
+    if(dmy && months[dmy[2].toLowerCase()] !== undefined){
+      const d = parseInt(dmy[1], 10);
+      const mo = months[dmy[2].toLowerCase()];
+      let y = parseInt(dmy[3], 10);
+      if(y < 100) y += 2000;
+      const clk = dmy[4] ? _parseClockParts(dmy[4], dmy[5]) : { h: 0, mi: 0, sec: 0 };
+      if(clk) return new Date(y, mo, d, clk.h, clk.mi, clk.sec).toISOString();
+    }
+
+    const dt = new Date(raw);
     if(!isNaN(dt.getTime())) return dt.toISOString();
   }catch(e){}
   return '';
