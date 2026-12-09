@@ -449,6 +449,157 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
   .cat-box .cat-name{font-size:15px}
   body.view-compact #grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 }
+
+/* SIGNATURE POLISH: EVENTS, HOME, CATEGORIES & FUTURE-READY DEPTH */
+.subpage-btn{
+  position:relative;
+  overflow:hidden;
+}
+.subpage-btn.active[data-page="live"]{
+  background:linear-gradient(180deg,#1A1517 0%,#12151C 100%);
+  border-color:rgba(248,113,113,.38);
+  color:#FFFFFF;
+}
+.subpage-btn.active[data-page="upcoming"]{
+  background:linear-gradient(180deg,#121C19 0%,#11161D 100%);
+  border-color:rgba(52,211,153,.36);
+  color:#FFFFFF;
+}
+.match-card{
+  position:relative;
+  background:linear-gradient(170deg,#161D27 0%,#10151D 55%,#0C1016 100%);
+  border:1px solid #242E3C;
+  border-radius:16px;
+  padding:11px 12px;
+}
+.match-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:14px;right:14px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);
+  pointer-events:none;
+}
+.match-card.is-live{
+  border-color:rgba(248,113,113,.26);
+}
+.match-card:hover{
+  border-color:#324054;
+}
+.match-teams{
+  padding:4px 2px;
+}
+.team-logo-wrap{
+  width:42px;height:42px;min-width:42px;min-height:42px;
+  background:linear-gradient(145deg,#1C2430,#131922);
+  border:1px solid #2C3747;
+}
+.match-team b{
+  font-size:12px;
+  letter-spacing:.15px;
+  color:#F8FAFC;
+}
+.match-countdown{
+  background:linear-gradient(145deg,#171F2A,#121821);
+  border:1px solid #283342;
+  color:#E2E8F0;
+  border-radius:10px;
+  padding:5px 10px;
+}
+.match-countdown small{
+  color:#8B98AB;
+  font-weight:800;
+}
+.match-action{
+  border:1px solid #2F3B4C;
+  background:linear-gradient(180deg,#1C2430,#141A23);
+  color:#F8FAFC;
+  padding:6px 14px;
+  border-radius:999px;
+  font-weight:700;
+}
+.match-action:hover:not(:disabled){
+  border-color:#44546B;
+  background:#222C3B;
+}
+
+/* Category & Channel Signature Polish */
+.cat-box{
+  position:relative;
+  background:linear-gradient(165deg,#151C26 0%,#10151C 100%);
+  border:1px solid #222C3A;
+  border-radius:15px;
+  min-height:66px;height:66px;
+  padding:10px 14px;
+}
+.cat-box::before{
+  content:"";
+  position:absolute;
+  top:0;left:12px;right:12px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  pointer-events:none;
+}
+.cat-box:hover{
+  border-color:#303D50;
+}
+.cat-box .cat-name{
+  font-size:14px;
+  letter-spacing:.1px;
+}
+.cat-box .cat-count{
+  background:#18202B;
+  border:1px solid #283344;
+  color:#B4C0D2;
+  font-weight:700;
+}
+
+.card{
+  position:relative;
+  background:linear-gradient(165deg,#151C26 0%,#10151C 100%);
+  border:1px solid #222C3A;
+  border-radius:15px;
+  min-height:66px;height:66px;
+  padding:10px 12px;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;left:12px;right:12px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  pointer-events:none;
+}
+.card:hover{
+  border-color:#303D50;
+}
+.card img{
+  background:linear-gradient(145deg,#1A222E,#131820);
+  border:1px solid #283344;
+  border-radius:10px;
+}
+.card p{
+  font-size:13.5px;
+  letter-spacing:.1px;
+  color:#F1F5F9;
+}
+
+#featured{
+  background:linear-gradient(135deg,#1A1512 0%,#121720 100%);
+  border:1px solid rgba(255,122,0,.32);
+  border-radius:16px;
+}
+#heroBanner{
+  background:linear-gradient(135deg,#171F2B 0%,#0E131A 100%);
+  border:1px solid #263141;
+  border-radius:16px;
+}
+#bottomNav{
+  background:rgba(9,12,16,.97);
+  border-top:1px solid #1C2430;
+}
+.bnav.active{
+  background:linear-gradient(180deg,#18202C 0%,#121720 100%)!important;
+  border-color:#2A3546!important;
+}
+
 </style>
 <div id="searchOverlay"><button id="searchBack"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><div id="searchPill"><input id="search" placeholder="Search Channel..." autocomplete="off"><button id="searchClear"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div></div>
 <div id="searchCountBar"><span id="searchCount"></span></div>
@@ -460,7 +611,15 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
     <button class="subpage-btn" id="subPageUpcoming" data-page="upcoming" onclick="switchMatchSubPage('upcoming')"><span class="sp-dot"></span><span>Upcoming</span><span class="sp-cnt" id="upcomingPageCount">0</span></button>
   </div>
 </div>
-<div class="desktop-wrap"><div id="cats"></div><div id="mainCol"><div id="scrollArea"><div id="heroBanner"><b id="heroTitleEl"></b><span id="heroSubEl"></span></div><section id="matchesSection"><div class="matches-head"><strong id="matchesHeadingTitle">LIVE MATCHES</strong><span id="matchesCount"></span></div><div id="matchesGrid"></div></section><div id="homeEmpty"><b>No Live / Upcoming Match Right Now</b><span>Showing all channels below</span><br><button onclick="switchTab('home')">All TV</button></div><div id="featured"><div style="font-size:11px;color:#fff;font-weight:800">FEATURED LIVE</div><b id="featName"></b><br><span style="font-size:11px;color:#C8CBD6">Watch Now →</span></div><div id="grid"></div><div id="adsBanner" onclick="if(window._adLink) window.open(window._adLink,'_blank')"><img id="adsImg" src=""><small>ADVERTISEMENT</small></div><div id="loadMoreWrap"><button id="loadMoreBtn" onclick="loadMore()">Load More ↓</button></div><div id="siteFooter"></div></div></div></div>
+<div class="desktop-wrap"><div id="cats"></div><div id="mainCol"><div id="scrollArea"><div id="heroBanner"><b id="heroTitleEl"></b><span id="heroSubEl"></span></div><section id="matchesSection">
+  <div class="matches-head"><strong id="matchesHeadingTitle">LIVE MATCHES</strong><span id="matchesCount"></span></div>
+  <div id="sportFilterBar" style="display:flex;gap:6px;overflow-x:auto;padding:0 2px 9px;scrollbar-width:none">
+    <button type="button" class="sport-pill active" data-sport="all" onclick="setSportFilter('all')" style="border:1px solid #334155;background:#1A222E;color:#F8FAFC;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">All Sports</button>
+    <button type="button" class="sport-pill" data-sport="cricket" onclick="setSportFilter('cricket')" style="border:1px solid #222B38;background:#12171F;color:#9AA6B8;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">🏏 Cricket</button>
+    <button type="button" class="sport-pill" data-sport="football" onclick="setSportFilter('football')" style="border:1px solid #222B38;background:#12171F;color:#9AA6B8;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">⚽ Football</button>
+  </div>
+  <div id="matchesGrid"></div>
+</section><div id="homeEmpty"><b>No Live / Upcoming Match Right Now</b><span>Showing all channels below</span><br><button onclick="switchTab('home')">All TV</button></div><div id="featured"><div style="font-size:11px;color:#fff;font-weight:800">FEATURED LIVE</div><b id="featName"></b><br><span style="font-size:11px;color:#C8CBD6">Watch Now →</span></div><div id="grid"></div><div id="adsBanner" onclick="if(window._adLink) window.open(window._adLink,'_blank')"><img id="adsImg" src=""><small>ADVERTISEMENT</small></div><div id="loadMoreWrap"><button id="loadMoreBtn" onclick="loadMore()">Load More ↓</button></div><div id="siteFooter"></div></div></div></div>
 <div id="toast"></div>
 <div id="telePopup"><div class="tele-card"><button id="telePopupCloseX">✕</button><div class="t-ico"><svg viewBox="0 0 24 24"><path d="M9.04 15.31l-.38 5.32c.54 0 .78-.23 1.06-.5l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.9L24 3.6c.1-.9-.32-1.38-1.1-1.12L1.5 10.2c-.9.35-.88 1.45.14 1.72l5.48 1.71 12.66-8.04c.6-.36 1.14-.17.7.23L9.04 15.31z"/></svg></div><b id="telePopupTitle">Telegram এ জয়েন করো</b><p id="telePopupDesc">নতুন ম্যাচ আর আপডেট সবার আগে পেতে Telegram এ জয়েন করো</p><button class="t-join" id="telePopupJoin">Join Now →</button><button class="t-close" id="telePopupLater">পরে দেখবো</button></div></div>
 
@@ -1142,6 +1301,20 @@ async function loadMatches(force=false){
   return matchesLoadingPromise;
 }
 
+
+let currentSportFilter = 'all';
+function setSportFilter(sp){
+  currentSportFilter = sp || 'all';
+  document.querySelectorAll('#sportFilterBar .sport-pill').forEach(btn=>{
+    const active = btn.getAttribute('data-sport') === currentSportFilter;
+    btn.classList.toggle('active', active);
+    btn.style.background = active ? '#1D2634' : '#12171F';
+    btn.style.borderColor = active ? '#3B4B63' : '#222B38';
+    btn.style.color = active ? '#FFFFFF' : '#9AA6B8';
+  });
+  renderMatches(true);
+}
+
 let _lastMatchSig = '';
 function updateMatchCountdownsOnly(){
   document.querySelectorAll('.match-countdown[data-start]').forEach(el=>{
@@ -1170,7 +1343,10 @@ function renderMatches(forceRebuild = false){
   const upCntEl=document.getElementById('upcomingPageCount');
   if(liveCntEl)liveCntEl.textContent=String(liveList.length);
   if(upCntEl)upCntEl.textContent=String(upcomingList.length);
-  const vis=(matchSubPage==='upcoming')?upcomingList:liveList;
+  let vis=(matchSubPage==='upcoming')?upcomingList:liveList;
+  if(currentSportFilter && currentSportFilter !== 'all'){
+    vis = vis.filter(m => getSportInfo(m).label.toLowerCase() === currentSportFilter);
+  }
   const show=(currentTab==='events')&&eventsMode&&(CFG.showLiveSec!==false);
   sec.style.display=show?'block':'none';
   if(he)he.style.display='none';
@@ -1186,7 +1362,7 @@ function renderMatches(forceRebuild = false){
   if(cnt)cnt.textContent=vis.length?(vis.length+(vis.length===1?' Match':' Matches')):'0 Matches';
   if(!show)return;
 
-  const sig = matchSubPage + '|' + matchesLoading + '|' + vis.map(m => (m.name||'') + ':' + getMatchState(m) + ':' + (m.url||'') + ':' + (m.teamALogo||'') + ':' + (m.teamBLogo||'')).join('~');
+  const sig = matchSubPage + '|' + currentSportFilter + '|' + matchesLoading + '|' + vis.map(m => (m.name||'') + ':' + getMatchState(m) + ':' + (m.url||'') + ':' + (m.teamALogo||'') + ':' + (m.teamBLogo||'')).join('~');
   if(!forceRebuild && sig === _lastMatchSig && grid.children.length > 0){
     updateMatchCountdownsOnly();
     return;
