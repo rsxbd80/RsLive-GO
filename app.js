@@ -286,9 +286,7 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 .match-team b{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#F1F5F9;font-weight:700;max-width:100%}
 .match-vs{display:flex;align-items:center;justify-content:center;padding-top:2px}
 .match-vs .vs-txt{font-size:10px;font-weight:800;letter-spacing:.7px;background:#181F29;color:#8A96A8;border:1px solid #26303D;padding:3px 8px;border-radius:999px}
-.match-event-title{font-size:11px;font-weight:700;color:#CBD5E1;background:#161C24;border:1px solid #222B38;border-radius:999px;padding:3px 10px;margin:8px auto 0;display:block;width:fit-content;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .match-venue-line{font-size:10.5px;color:#8390A2;text-align:center;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.match-event-title{font-size:11px;font-weight:700;color:#CBD5E1;background:#161C24;border:1px solid #222B38;border-radius:999px;padding:3px 10px;margin:8px auto 0;display:block;width:fit-content;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .match-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #1E2530;min-width:0;flex-wrap:nowrap}
 .match-time{font-size:11px;color:#94A3B8;font-weight:600;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#161C24;border:1px solid #202834;padding:5px 9px;border-radius:9px}
 .match-action{border:1px solid rgba(255,122,0,.35);border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;color:#FFA24C;background:rgba(255,122,0,.14);cursor:pointer;flex-shrink:0;white-space:nowrap}
@@ -937,8 +935,6 @@ function normalizeMatch(r){
   m.teamALogo=pickLogoUrl(info,logoKeysA)||pickLogoUrl(r,logoKeysA)||pickLogoUrl(r.team1||r.home,{logo:['logo','flag','badge','img','image','url']});
   m.teamBLogo=pickLogoUrl(info,logoKeysB)||pickLogoUrl(r,logoKeysB)||pickLogoUrl(r.team2||r.away,{logo:['logo','flag','badge','img','image','url']});
   m.matchType=r.Category||r.category||r.matchType||info.category||'Cricket';
-  m.eventTitle=String(info.eventName||info.event_name||r.eventName||r.event_name||'').trim();
-  m.eventTitle=String(info.eventName||info.event_name||r.eventName||r.event_name||'').trim();
   m.category=m.matchType;
   m.venue=String(r.venue||info.venue||r.stadium||'').trim();
   let rawStart=info.startTime||r.startTime||r.start_time||r.start||r.date||r.time||'';
@@ -1181,7 +1177,7 @@ function renderMatches(forceRebuild = false){
   if(cnt)cnt.textContent=vis.length?(vis.length+(vis.length===1?' Match':' Matches')):'0 Matches';
   if(!show)return;
 
-  const sig = matchSubPage + '|' + matchesLoading + '|' + vis.map(m => (m.name||'') + ':' + (m.eventTitle||'') + ':' + getMatchState(m) + ':' + (m.url||'') + ':' + (m.teamALogo||'') + ':' + (m.teamBLogo||'')).join('~');
+  const sig = matchSubPage + '|' + matchesLoading + '|' + vis.map(m => (m.name||'') + ':' + getMatchState(m) + ':' + (m.url||'') + ':' + (m.teamALogo||'') + ':' + (m.teamBLogo||'')).join('~');
   if(!forceRebuild && sig === _lastMatchSig && grid.children.length > 0){
     updateMatchCountdownsOnly();
     return;
@@ -1229,20 +1225,6 @@ function renderMatches(forceRebuild = false){
     teams.className='match-teams';
     teams.append(teamNode(m.teamA||m.name,m.teamALogo),(()=>{const v=document.createElement('div');v.className='match-vs';v.innerHTML='<span class="vs-txt">VS</span>';return v})(),teamNode(m.teamB||'',m.teamBLogo));
     card.append(top,teams);
-    const evLabel=String(m.eventTitle||'').trim();
-    if(evLabel && normName(evLabel)!==normName(m.name||'')){
-      const evEl=document.createElement('div');
-      evEl.className='match-event-title';
-      evEl.textContent='🏆 '+evLabel;
-      card.appendChild(evEl);
-    }
-    const evLabel=String(m.eventTitle||'').trim();
-    if(evLabel && normName(evLabel)!==normName(m.name||'')){
-      const evEl=document.createElement('div');
-      evEl.className='match-event-title';
-      evEl.textContent='🏆 '+evLabel;
-      card.appendChild(evEl);
-    }
     if(m.venue){
       const vn=document.createElement('div');
       vn.className='match-venue-line';
