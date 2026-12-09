@@ -240,9 +240,9 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
   background:linear-gradient(165deg,#171822 0%,#10141C 100%);
 }
 .match-card:active{transform:scale(.99)}
-.match-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;min-width:0}
-.match-event-title{font-size:11.5px;font-weight:700;color:#CBD5E1;text-align:center;margin:2px 0 6px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sport-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;max-width:72%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;color:#A6B4C8}
+.match-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;min-width:0}
+.sport-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;max-width:34%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;color:#A6B4C8}
+.match-event-title{font-size:11px;font-weight:700;color:#38BDF8;text-align:center;margin:0 0 3px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Refined Live Base Badge with Animated Pulsing Dot Before "LIVE" */
 .match-badge{
@@ -300,18 +300,18 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 
 /* CHANNEL & CATEGORY GRID */
 #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px 10px}
-.card{background:#14141d;border:1px solid #232332;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 10px;position:relative}
-.card:active{transform:scale(.97);background:#1b1b27}
-.card img{width:38px;height:38px;min-width:38px;object-fit:contain;background:#1c1c28;border-radius:9px;padding:3px;pointer-events:none}
+.card{background:#121720;border:1px solid #263140;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:50px;padding:6px 10px;position:relative}
+.card:active{transform:scale(.97);background:#18202C}
+.card img{width:36px;height:36px;min-width:36px;object-fit:contain;background:#18202C;border:1px solid #222B38;border-radius:8px;padding:3px;pointer-events:none}
 .card .c-txt{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-.card p{font-size:12.5px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;font-weight:700;color:#eef0f8;pointer-events:none}
+.card p{font-size:12.5px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;font-weight:700;color:#E6EEF8;pointer-events:none}
 body.view-list #grid{grid-template-columns:1fr!important;gap:7px}
-body.view-list .card{min-height:52px;padding:6px 12px}
-body.view-list .card img{width:38px;height:38px;min-width:38px}
+body.view-list .card{min-height:50px;padding:6px 12px}
+body.view-list .card img{width:36px;height:36px;min-width:36px}
 body.view-list .card p{font-size:13.5px}
 body.view-compact #grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
-body.view-compact .card{min-height:66px;padding:7px 6px;flex-direction:column;gap:4px;text-align:center}
-body.view-compact .card img{width:34px;height:34px;min-width:34px}
+body.view-compact .card{min-height:64px;padding:6px;flex-direction:column;gap:4px;text-align:center}
+body.view-compact .card img{width:32px;height:32px;min-width:32px}
 body.view-compact .card .c-txt{justify-content:center}
 body.view-compact .card p{font-size:11.5px;text-align:center;-webkit-line-clamp:1}
 .fav-pop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;pointer-events:none;z-index:5;background:rgba(0,0,0,.45);border-radius:15px}
@@ -1224,17 +1224,23 @@ function renderMatches(forceRebuild = false){
       badge.textContent=bi.txt;
     }
     top.append(se,badge);
+    const subEventName=(m.eventTitle||'').trim();
     const teams=document.createElement('div');
     teams.className='match-teams';
-    teams.append(teamNode(m.teamA||m.name,m.teamALogo),(()=>{const v=document.createElement('div');v.className='match-vs';v.innerHTML='<span class="vs-txt">VS</span>';return v})(),teamNode(m.teamB||'',m.teamBLogo));
-    card.append(top,teams);
-    const subEventName=(m.eventTitle||'').trim();
+    const centerCol=document.createElement('div');
+    centerCol.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0';
     if(subEventName){
       const eventTitle=document.createElement('div');
       eventTitle.className='match-event-title';
       eventTitle.textContent=subEventName;
-      card.appendChild(eventTitle);
+      centerCol.appendChild(eventTitle);
     }
+    const v=document.createElement('div');
+    v.className='match-vs';
+    v.innerHTML='<span class="vs-txt">VS</span>';
+    centerCol.appendChild(v);
+    teams.append(teamNode(m.teamA||m.name,m.teamALogo),centerCol,teamNode(m.teamB||'',m.teamBLogo));
+    card.append(top,teams);
     if(m.venue){
       const vn=document.createElement('div');
       vn.className='match-venue-line';
