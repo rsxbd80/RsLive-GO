@@ -940,20 +940,30 @@ function normalizeMatch(r){
   else if(m.startTime) m.endTime=new Date(new Date(m.startTime).getTime()+4*3600000).toISOString();
   else m.endTime='';
   const streams=Array.isArray(r.streams)?r.streams:[];
-  const good=streams.find(s=>s&&(s.stream_url||s.url||s.src)&&String(s.stream_url||s.url||s.src).trim().startsWith('http'));
-  m.streams=streams.filter(s=>s&&(s.stream_url||s.url||s.src)&&String(s.stream_url||s.url||s.src).trim());
+  const validStreams=streams.filter(s=>s&&(s.stream_url||s.url||s.src)&&String(s.stream_url||s.url||s.src).trim());
+  const good=validStreams.find(s=>String(s.stream_url||s.url||s.src).trim().startsWith('http'))||validStreams[0];
+  m.streams=validStreams;
   m.url=String((good&&(good.stream_url||good.url||good.src))||r.url||r.stream_url||'').trim();
-  if(good){ m.streamReferer=good.referer||''; m.streamUA=good.user_agent||good.userAgent||''; m.streamName=good.channel_name||good.name||''; }
+  if(good){
+    m.streamReferer=good.referer||'';
+    m.streamUA=good.user_agent||good.userAgent||'';
+    m.streamName=good.channel_name||good.name||'';
+    if(good.kid||good.keyId) m.keyId=good.kid||good.keyId;
+    if(good.key||good.k) m.key=good.key||good.k;
+    if(m.keyId && m.key) m.drm='clearkey';
+  }
   m.status=String(r.status||'').toUpperCase();
   return m;
 }
 function getMatchState(m){
+  const st = String(m.status||'').toUpperCase().trim();
+  if(st === 'LIVE' || st === 'IN_PROGRESS' || st === 'STARTED') return 'live';
+  if(st === 'FINISHED' || st === 'ENDED' || st === 'COMPLETED' || st === 'EXPIRED') return 'expired';
   const now=Date.now();
   const s=Date.parse(m.startTime||'');
   const e=Date.parse(m.endTime||'');
-  if(Number.isFinite(e)&&e>0&&now>=e) return 'expired';
   if(Number.isFinite(s)&&s>0&&now<s) return 'upcoming';
-  if(m.status==='LIVE') return 'live';
+  if(Number.isFinite(e)&&e>0&&now>=e) return 'expired';
   return 'live';
 }
 function getBadgeInfo(m,state){if(state==='live')return{txt:'LIVE',cls:'live'};const t=Date.parse(m.startTime||'');if(!Number.isFinite(t))return{txt:'UPCOMING',cls:'upcoming'};const diff=t-Date.now();const now=new Date();const st=new Date(t);if(diff<=3600000&&diff>=0)return{txt:'STARTING SOON',cls:'soon'};if(now.toDateString()===st.toDateString())return{txt:'TODAY',cls:'today'};const tm=new Date(now);tm.setDate(now.getDate()+1);if(tm.toDateString()===st.toDateString())return{txt:'TOMORROW',cls:'tomorrow'};return{txt:'UPCOMING',cls:'upcoming'}}
@@ -1103,20 +1113,45 @@ function openCh(u,n,s,g,serial){
   location.href='player.html?'+params.toString();
 }
 let _autoMatchesCache=[];
+function extractMatchesArray(d){
+  if(!d) return [];
+  if(Array.isArray(d)) return d;
+  if(Array.isArray(d.matches)) return d.matches;
+  if(Array.isArray(d.events)) return d.events;
+  if(Array.isArray(d.data)) return d.data;
+  if(d.data && Array.isArray(d.data.matches)) return d.data.matches;
+  if(d.data && Array.isArray(d.data.events)) return d.data.events;
+  if(typeof d === 'object'){
+    const vals = Object.values(d).filter(v => v && typeof v === 'object' && (v.event_name || v.name || v.title || v.teamA || v.team1));
+    if(vals.length) return vals;
+  }
+  return [];
+}
 async function fetchAutoMatches(force=false){
-  try{
-    const sep=SPORTS_DATA_URL.includes('?')?'&':'?';
-    const url=SPORTS_DATA_URL+sep+'t='+Date.now()+(force?'&nocache=1':'');
-    const r=await fetchWithTimeout(url,9000);
-    const d=await r.json();
-    const rawList=Array.isArray(d)?d:(d.matches||d.events||d.data||[]);
-    if(Array.isArray(rawList)&&rawList.length){
-      _autoMatchesCache=rawList.map(normalizeMatch).filter(Boolean);
-      return _autoMatchesCache;
-    }
-  }catch(e){}
+  const endpoints = [
+    SPORTS_DATA_URL,
+    WORKER_BASE + 'api/sports',
+    WORKER_BASE + 'matches',
+    WORKER_BASE + 'events'
+  ];
+  for(const ep of endpoints){
+    try{
+      const sep = ep.includes('?') ? '&' : '?';
+      const url = ep + sep + 't=' + Date.now() + (force ? '&nocache=1' : '');
+      const r = await fetchWithTimeout(url, 8000);
+      const ct = (r.headers.get('content-type') || '').toLowerCase();
+      const rawText = await r.text();
+      let d = null;
+      try{ d = JSON.parse(rawText); }catch(pe){ d = null; }
+      const rawList = extractMatchesArray(d);
+      if(Array.isArray(rawList) && rawList.length){
+        _autoMatchesCache = rawList.map(normalizeMatch).filter(Boolean);
+        return _autoMatchesCache;
+      }
+    }catch(e){}
+  }
   if(Array.isArray(window._workerAutoMatches) && window._workerAutoMatches.length){
-    _autoMatchesCache=window._workerAutoMatches.map(normalizeMatch).filter(Boolean);
+    _autoMatchesCache = window._workerAutoMatches.map(normalizeMatch).filter(Boolean);
   }
   return _autoMatchesCache;
 }
@@ -1124,8 +1159,10 @@ function getMatchDedupeKey(m){
   const tA=normName(m.teamA);
   const tB=normName(m.teamB);
   const pair=(tA&&tB)?[tA,tB].sort().join('_vs_'):normName(m.name);
-  const day=m.startTime?String(m.startTime).slice(0,10):'';
-  return pair+'__'+day;
+  const st=String(m.status||'').toUpperCase();
+  const timePart=m.startTime?String(m.startTime).slice(0,16):'notime';
+  const firstStream=Array.isArray(m.streams)&&m.streams[0]?(m.streams[0].stream_url||m.streams[0].url||''):m.url;
+  return pair+'__'+st+'__'+timePart+'__'+String(firstStream).slice(0,40);
 }
 let matchesLoading=false,matchesLoadingPromise=null;
 async function loadMatches(force=false){
@@ -1146,7 +1183,11 @@ async function loadMatches(force=false){
         seenKeys.add(k);
         merged.push(item);
       });
-      allMatches=merged;
+      if(merged.length > 0){
+        allMatches=merged;
+      }else if(Array.isArray(window._workerAutoMatches) && window._workerAutoMatches.length){
+        allMatches=window._workerAutoMatches.map(normalizeMatch).filter(Boolean);
+      }
     }catch(e){}
     finally{ matchesLoading=false; renderMatches(true); matchesLoadingPromise=null; }
   })();
