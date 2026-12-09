@@ -236,8 +236,17 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
   box-shadow:0 8px 22px rgba(0,0,0,.35)!important;
 }
 .match-card.is-live{
-  border-color:rgba(239,68,68,.28);
-  background:linear-gradient(165deg,#171822 0%,#10141C 100%);
+  border-color:#222B38;
+  background:linear-gradient(165deg,#141A23 0%,#0F131A 100%);
+}
+.matches-head .head-live-dot{
+  width:7px;
+  height:7px;
+  min-width:7px;
+  border-radius:999px;
+  background:#EF4444;
+  display:inline-block;
+  animation:liveDotPulse 1.5s infinite;
 }
 .match-card:active{transform:scale(.99)}
 .match-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;min-width:0}
@@ -1176,7 +1185,13 @@ function renderMatches(forceRebuild = false){
   sec.style.display=show?'block':'none';
   if(he)he.style.display='none';
   const headTitle=document.getElementById('matchesHeadingTitle');
-  if(headTitle)headTitle.textContent=(matchSubPage==='upcoming')?'UPCOMING MATCHES':'LIVE MATCHES';
+  if(headTitle){
+    if(matchSubPage==='upcoming'){
+      headTitle.textContent='UPCOMING MATCHES';
+    }else{
+      headTitle.innerHTML='<span class="head-live-dot"></span><span>LIVE MATCHES</span>';
+    }
+  }
   const cnt=document.getElementById('matchesCount');
   if(cnt)cnt.textContent=vis.length?(vis.length+(vis.length===1?' Match':' Matches')):'0 Matches';
   if(!show)return;
