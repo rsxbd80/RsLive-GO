@@ -1788,7 +1788,14 @@ function initApp(){
     const viewBtn=document.getElementById('viewBtn');if(viewBtn)viewBtn.onclick=()=>{currentView=currentView==='grid'?'list':currentView==='list'?'compact':'grid';applyView();renderGrid(false);};
     const settingsBtn=document.getElementById('settingsBtn');if(settingsBtn)settingsBtn.onclick=()=>openSettings();
     const settingsBack=document.getElementById('settingsBackBtn');if(settingsBack)settingsBack.onclick=()=>closeSettings();
-    const logoTap=document.getElementById('logoTap');if(logoTap)logoTap.onclick=()=>{switchTab(eventsMode?'events':'home');};
+    const logoTap=document.getElementById('logoTap');if(logoTap)logoTap.onclick=()=>{
+  try{
+    const baseUrl=window.location.origin+window.location.pathname;
+    window.location.assign(baseUrl+'?fresh='+Date.now());
+  }catch(e){
+    window.location.href=SITE_URL+'/?fresh='+Date.now();
+  }
+};
     const feat=document.getElementById('featured');
     if(feat)feat.onclick=()=>{
       if(CFG.featUrl){
