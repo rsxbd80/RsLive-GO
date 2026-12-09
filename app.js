@@ -1,5 +1,5 @@
 (function(){try{if(!document.getElementById('rsliveDisplayFont')){var l=document.createElement('link');l.id='rsliveDisplayFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';document.head.appendChild(l);}}catch(e){}})();
-/* Rs Live Go v107 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos + Worker Sports Sync */
+/* Rs Live Go v107 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
 (function(){
   try{
     if(window.top!==window.self){document.documentElement.innerHTML='';location.replace("about:blank");return;}
@@ -68,6 +68,7 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
 .icon-btn:active{transform:scale(.94);background:var(--bg-card-2)}
 .icon-btn svg{width:20px;height:20px;fill:none;stroke:var(--text-primary);stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 
+/* Notification Bell Button & Badge - Clean White Style */
 #headerBellBtn.has-notis{
   background:var(--bg-elev);
   border-color:var(--border-subtle);
@@ -99,7 +100,7 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
   z-index:2;
 }
 
-/* LIVE & UPCOMING SUB-PAGES BAR UNDER HEADER */
+/* LIVE & UPCOMING SUB-PAGES BAR UNDER HEADER - ENHANCED DARK MODE */
 #subPageBar{display:none;background:linear-gradient(180deg,#0A0E14 0%,#080B10 100%);border-bottom:1px solid #1C2430;padding:8px 12px;gap:10px;align-items:center}
 #subPageBar.show{display:grid;grid-template-columns:1fr 1fr}
 .subpage-btn{
@@ -121,6 +122,7 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
 .subpage-btn .sp-dot{width:7px;height:7px;border-radius:999px;flex-shrink:0}
 .subpage-btn .sp-cnt{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid transparent}
 
+/* Live Sub-Tab - Rich Dark Red / Coral Highlight */
 .subpage-btn[data-page="live"]{
   background:linear-gradient(155deg,rgba(239,68,68,.13) 0%,#12151D 100%);
   border-color:rgba(239,68,68,.26);
@@ -151,6 +153,7 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
   border-color:rgba(254,202,202,.35);
 }
 
+/* Upcoming Sub-Tab - Rich Dark Emerald / Green Highlight */
 .subpage-btn[data-page="upcoming"]{
   background:linear-gradient(155deg,rgba(16,185,129,.12) 0%,#10171A 100%);
   border-color:rgba(16,185,129,.25);
@@ -216,7 +219,7 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 #adsBanner img{width:100%;display:block;max-height:120px;object-fit:cover}
 #adsBanner small{display:block;text-align:center;font-size:9px;letter-spacing:2px;color:var(--text-muted);padding:5px;background:#0D1116}
 
-/* EVENTS MATCH CARDS */
+/* EVENTS MATCH CARDS - ENHANCED DARK MODE + LIVE BADGE & PULSING DOT */
 #matchesSection{display:none;padding:10px 10px 6px}
 .matches-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 2px}
 .matches-head strong{font-size:13px;letter-spacing:.75px;color:#E2E8F0;font-weight:800;display:inline-flex;align-items:center;gap:7px}
@@ -240,6 +243,7 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 .match-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;min-width:0}
 .sport-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;max-width:72%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;color:#A6B4C8}
 
+/* Refined Live Base Badge with Animated Pulsing Dot Before "LIVE" */
 .match-badge{
   display:inline-flex;
   align-items:center;
@@ -940,30 +944,20 @@ function normalizeMatch(r){
   else if(m.startTime) m.endTime=new Date(new Date(m.startTime).getTime()+4*3600000).toISOString();
   else m.endTime='';
   const streams=Array.isArray(r.streams)?r.streams:[];
-  const validStreams=streams.filter(s=>s&&(s.stream_url||s.url||s.src)&&String(s.stream_url||s.url||s.src).trim());
-  const good=validStreams.find(s=>String(s.stream_url||s.url||s.src).trim().startsWith('http'))||validStreams[0];
-  m.streams=validStreams;
+  const good=streams.find(s=>s&&(s.stream_url||s.url||s.src)&&String(s.stream_url||s.url||s.src).trim().startsWith('http'));
+  m.streams=streams.filter(s=>s&&(s.stream_url||s.url||s.src)&&String(s.stream_url||s.url||s.src).trim());
   m.url=String((good&&(good.stream_url||good.url||good.src))||r.url||r.stream_url||'').trim();
-  if(good){
-    m.streamReferer=good.referer||'';
-    m.streamUA=good.user_agent||good.userAgent||'';
-    m.streamName=good.channel_name||good.name||'';
-    if(good.kid||good.keyId) m.keyId=good.kid||good.keyId;
-    if(good.key||good.k) m.key=good.key||good.k;
-    if(m.keyId && m.key) m.drm='clearkey';
-  }
+  if(good){ m.streamReferer=good.referer||''; m.streamUA=good.user_agent||good.userAgent||''; m.streamName=good.channel_name||good.name||''; }
   m.status=String(r.status||'').toUpperCase();
   return m;
 }
 function getMatchState(m){
-  const st = String(m.status||'').toUpperCase().trim();
-  if(st === 'LIVE' || st === 'IN_PROGRESS' || st === 'STARTED') return 'live';
-  if(st === 'FINISHED' || st === 'ENDED' || st === 'COMPLETED' || st === 'EXPIRED') return 'expired';
   const now=Date.now();
   const s=Date.parse(m.startTime||'');
   const e=Date.parse(m.endTime||'');
-  if(Number.isFinite(s)&&s>0&&now<s) return 'upcoming';
+  if(m.status==='LIVE') return 'live';
   if(Number.isFinite(e)&&e>0&&now>=e) return 'expired';
+  if(Number.isFinite(s)&&s>0&&now<s) return 'upcoming';
   return 'live';
 }
 function getBadgeInfo(m,state){if(state==='live')return{txt:'LIVE',cls:'live'};const t=Date.parse(m.startTime||'');if(!Number.isFinite(t))return{txt:'UPCOMING',cls:'upcoming'};const diff=t-Date.now();const now=new Date();const st=new Date(t);if(diff<=3600000&&diff>=0)return{txt:'STARTING SOON',cls:'soon'};if(now.toDateString()===st.toDateString())return{txt:'TODAY',cls:'today'};const tm=new Date(now);tm.setDate(now.getDate()+1);if(tm.toDateString()===st.toDateString())return{txt:'TOMORROW',cls:'tomorrow'};return{txt:'UPCOMING',cls:'upcoming'}}
@@ -1113,56 +1107,18 @@ function openCh(u,n,s,g,serial){
   location.href='player.html?'+params.toString();
 }
 let _autoMatchesCache=[];
-function extractMatchesArray(d){
-  if(!d) return [];
-  if(Array.isArray(d)) return d;
-  if(Array.isArray(d.matches)) return d.matches;
-  if(Array.isArray(d.events)) return d.events;
-  if(Array.isArray(d.data)) return d.data;
-  if(d.data && Array.isArray(d.data.matches)) return d.data.matches;
-  if(d.data && Array.isArray(d.data.events)) return d.data.events;
-  if(typeof d === 'object'){
-    const vals = Object.values(d).filter(v => v && typeof v === 'object' && (v.event_name || v.name || v.title || v.teamA || v.team1));
-    if(vals.length) return vals;
-  }
-  return [];
-}
-async function fetchAutoMatches(force=false){
-  const endpoints = [
-    SPORTS_DATA_URL,
-    WORKER_BASE + 'api/sports',
-    WORKER_BASE + 'matches',
-    WORKER_BASE + 'events'
-  ];
-  for(const ep of endpoints){
-    try{
-      const sep = ep.includes('?') ? '&' : '?';
-      const url = ep + sep + 't=' + Date.now() + (force ? '&nocache=1' : '');
-      const r = await fetchWithTimeout(url, 8000);
-      const ct = (r.headers.get('content-type') || '').toLowerCase();
-      const rawText = await r.text();
-      let d = null;
-      try{ d = JSON.parse(rawText); }catch(pe){ d = null; }
-      const rawList = extractMatchesArray(d);
-      if(Array.isArray(rawList) && rawList.length){
-        _autoMatchesCache = rawList.map(normalizeMatch).filter(Boolean);
-        return _autoMatchesCache;
-      }
-    }catch(e){}
-  }
-  if(Array.isArray(window._workerAutoMatches) && window._workerAutoMatches.length){
-    _autoMatchesCache = window._workerAutoMatches.map(normalizeMatch).filter(Boolean);
-  }
-  return _autoMatchesCache;
-}
-function getMatchDedupeKey(m){
-  const tA=normName(m.teamA);
-  const tB=normName(m.teamB);
-  const pair=(tA&&tB)?[tA,tB].sort().join('_vs_'):normName(m.name);
-  const st=String(m.status||'').toUpperCase();
-  const timePart=m.startTime?String(m.startTime).slice(0,16):'notime';
-  const firstStream=Array.isArray(m.streams)&&m.streams[0]?(m.streams[0].stream_url||m.streams[0].url||''):m.url;
-  return pair+'__'+st+'__'+timePart+'__'+String(firstStream).slice(0,40);
+async function fetchAutoMatches(){
+  try{
+    if(Array.isArray(window._workerAutoMatches) && window._workerAutoMatches.length){
+      _autoMatchesCache=window._workerAutoMatches.map(normalizeMatch).filter(Boolean);
+      return _autoMatchesCache;
+    }
+    const r=await fetchWithTimeout(SPORTS_DATA_URL+'?t='+Date.now(),8000);
+    const d=await r.json();
+    const rawList=Array.isArray(d)?d:(d.matches||d.data||[]);
+    _autoMatchesCache=rawList.map(normalizeMatch).filter(Boolean);
+    return _autoMatchesCache;
+  }catch(e){ return _autoMatchesCache; }
 }
 let matchesLoading=false,matchesLoadingPromise=null;
 async function loadMatches(force=false){
@@ -1173,23 +1129,12 @@ async function loadMatches(force=false){
       await loadCloudConfig(force); applyCloudUI();
       let manual=[];
       if(window._cloudMatches && window._cloudMatches.length){ manual=window._cloudMatches.map(normalizeMatch).filter(Boolean); }
-      const auto=await fetchAutoMatches(force);
-      const merged=[];
-      const seenKeys=new Set();
-      [...manual,...auto].forEach(item=>{
-        if(!item) return;
-        const k=getMatchDedupeKey(item);
-        if(seenKeys.has(k)) return;
-        seenKeys.add(k);
-        merged.push(item);
-      });
-      if(merged.length > 0){
-        allMatches=merged;
-      }else if(Array.isArray(window._workerAutoMatches) && window._workerAutoMatches.length){
-        allMatches=window._workerAutoMatches.map(normalizeMatch).filter(Boolean);
-      }
+      const auto=await fetchAutoMatches();
+      let merged=[...manual];
+      auto.forEach(am=>{ if(!merged.some(x=> normName(x.name)===normName(am.name))){ merged.push(am); } });
+      allMatches=merged;
     }catch(e){}
-    finally{ matchesLoading=false; renderMatches(true); matchesLoadingPromise=null; }
+    finally{ matchesLoading=false; renderMatches(false); matchesLoadingPromise=null; }
   })();
   return matchesLoadingPromise;
 }
@@ -1483,10 +1428,11 @@ function renderGrid(reset=true){
   if(currentGroupFilter){
     grid.style.display='grid';if(reset)visibleCount=60;
     let list=[];
-    if(currentGroupFilter==='__fav__'){list=getFav().map(r=>({...r,logo:r.logo||all.find(x=>x.url===r.url)?.logo||''}));}
-    else if(currentGroupFilter==='__recent__'){list=getRecent().map(r=>({...r,logo:r.logo||all.find(x=>x.url===r.url)?.logo||''}));}
-    else if(currentGroupFilter==='__playlist__'){list=all.filter(c=>normName(c.source)===normName(selectedPlaylistName));}
-    else{list=all.filter(c=>normName(cleanGroupName(c.group))===normName(currentGroupFilter));}
+    let titleLabel='Category';
+    if(currentGroupFilter==='__fav__'){list=getFav().map(r=>({...r,logo:r.logo||all.find(x=>x.url===r.url)?.logo||''}));titleLabel='Favorites';}
+    else if(currentGroupFilter==='__recent__'){list=getRecent().map(r=>({...r,logo:r.logo||all.find(x=>x.url===r.url)?.logo||''}));titleLabel='Recent';}
+    else if(currentGroupFilter==='__playlist__'){list=all.filter(c=>normName(c.source)===normName(selectedPlaylistName));titleLabel=selectedPlaylistName;}
+    else{list=all.filter(c=>normName(cleanGroupName(c.group))===normName(currentGroupFilter));titleLabel=currentGroupFilter;}
     currentFiltered=list;
     const show=list.slice(0,visibleCount);
     grid.replaceChildren();
