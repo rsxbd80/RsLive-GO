@@ -350,16 +350,16 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:9px 12px}
 .card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:14px;min-height:66px;height:66px;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:10px 12px;position:relative}
 .card:active{transform:scale(.98);background:var(--bg-card-2)}
-.card img{width:36px;height:36px;min-width:36px;object-fit:contain;background:var(--bg-pill);border:1px solid var(--border-subtle);border-radius:9px;padding:3px;pointer-events:none;flex-shrink:0}
+.card img{width:46px;height:46px;min-width:46px;object-fit:contain;background:var(--bg-pill);border:1px solid var(--border-subtle);border-radius:11px;padding:3px;pointer-events:none;flex-shrink:0}
 .card .c-txt{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;text-align:left;pointer-events:none}
 .card p{font-size:13.5px;line-height:1.25;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;font-weight:700;color:var(--text-primary);pointer-events:none}
 body.view-list #grid{grid-template-columns:1fr!important;gap:9px}
-body.view-list .card{min-height:66px;height:66px;padding:10px 14px}
-body.view-list .card img{width:38px;height:38px;min-width:38px}
+body.view-list .card{min-height:70px;height:70px;padding:10px 14px}
+body.view-list .card img{width:48px;height:48px;min-width:48px}
 body.view-list .card p{font-size:14px}
 body.view-compact #grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
-body.view-compact .card{min-height:58px;height:58px;padding:8px 10px;flex-direction:row;gap:8px;text-align:left}
-body.view-compact .card img{width:28px;height:28px;min-width:28px}
+body.view-compact .card{min-height:60px;height:60px;padding:8px 10px;flex-direction:row;gap:9px;text-align:left}
+body.view-compact .card img{width:36px;height:36px;min-width:36px}
 body.view-compact .card .c-txt{justify-content:flex-start}
 body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
 .fav-pop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;pointer-events:none;z-index:5;background:rgba(0,0,0,.5);border-radius:14px}
@@ -480,8 +480,8 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
 @media(min-width:768px){
   #subPageBar{padding:8px 16px;gap:10px;max-width:520px}
   #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:10px 16px}
-  .card{min-height:70px;height:70px;padding:10px 13px;gap:11px}
-  .card img{width:40px;height:40px;min-width:40px}
+  .card{min-height:74px;height:74px;padding:10px 14px;gap:12px}
+  .card img{width:50px;height:50px;min-width:50px}
   .card p{font-size:14px}
   .cat-box{min-height:68px;height:68px;padding:10px 15px}
   .cat-box .cat-name{font-size:14.5px}
@@ -490,8 +490,8 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
 }
 @media(min-width:1024px){
   #grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px;padding:12px 18px}
-  .card{min-height:74px;height:74px;padding:11px 14px;gap:12px}
-  .card img{width:42px;height:42px;min-width:42px}
+  .card{min-height:78px;height:78px;padding:11px 15px;gap:13px}
+  .card img{width:54px;height:54px;min-width:54px}
   .card p{font-size:14.5px}
   .cat-box{min-height:72px;height:72px;padding:11px 16px}
   .cat-box .cat-name{font-size:15px}
@@ -605,7 +605,7 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
   background:linear-gradient(165deg,#151C26 0%,#10151C 100%);
   border:1px solid #222C3A;
   border-radius:15px;
-  min-height:66px;height:66px;
+  min-height:70px;height:70px;
   padding:10px 12px;
 }
 .card::before{
@@ -621,7 +621,8 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
 .card img{
   background:linear-gradient(145deg,#1A222E,#131820);
   border:1px solid #283344;
-  border-radius:10px;
+  border-radius:11px;
+  padding:2px;
 }
 .card p{
   font-size:13.5px;
