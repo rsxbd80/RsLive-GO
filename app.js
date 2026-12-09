@@ -33,7 +33,7 @@ document.getElementById('app').innerHTML=`
   --live:#EF4444;
 }
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none}
-*:not(.live-dot):not(.live-badge-dot):not(.notif-bell-highlight):not(.notif-pulse-ring){animation:none!important;transition:none!important}
+*:not(.live-dot):not(.head-live-dot):not(.live-badge-dot):not(.notif-bell-highlight):not(.notif-pulse-ring){animation:none!important;transition:none!important}
 @keyframes liveDotPulse{
   0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(248,113,113,.75)}
   70%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(248,113,113,0)}
@@ -253,6 +253,7 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
   display:inline-block!important;
   flex-shrink:0!important;
   animation:liveDotPulse 1.5s infinite!important;
+  will-change:transform,box-shadow!important;
 }
 .match-card:active{transform:scale(.99)}
 .match-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;min-width:0}
