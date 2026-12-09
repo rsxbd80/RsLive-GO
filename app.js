@@ -100,15 +100,24 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
   z-index:2;
 }
 
-/* LIVE & UPCOMING SUB-PAGES BAR UNDER HEADER - CLEAN DARK MODE */
-#subPageBar{display:none;background:var(--bg-main);border-bottom:1px solid #171D25;padding:7px 12px;gap:8px;align-items:center}
+/* LIVE & UPCOMING SUB-PAGES BAR UNDER HEADER - REFINED DARK MODE */
+#subPageBar{
+  display:none;
+  background:linear-gradient(180deg,rgba(12,16,22,.98),rgba(9,12,16,.98));
+  border-bottom:1px solid #1A222E;
+  padding:8px 12px;
+  gap:8px;
+  align-items:center;
+}
 #subPageBar.show{display:grid;grid-template-columns:1fr 1fr}
 .subpage-btn{
-  height:36px;
-  border-radius:11px;
-  border:1px solid var(--border-subtle);
-  background:var(--bg-elev);
-  color:var(--text-secondary);
+  position:relative;
+  overflow:hidden;
+  height:38px;
+  border-radius:12px;
+  border:1px solid #222B38;
+  background:linear-gradient(165deg,#141A23 0%,#0E131A 100%);
+  color:#9AA6B8;
   font-size:12px;
   font-weight:700;
   display:flex;
@@ -118,53 +127,92 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
   cursor:pointer;
   letter-spacing:.2px;
 }
-.subpage-btn:active{transform:scale(.98);background:var(--bg-card-2)}
-.subpage-btn .sp-dot{width:6px;height:6px;border-radius:999px;flex-shrink:0}
+.subpage-btn:active{transform:scale(.98)}
+.subpage-btn .sp-dot{width:6.5px;height:6.5px;border-radius:999px;flex-shrink:0}
 .subpage-btn .sp-cnt{
   font-size:10.5px;
-  font-weight:700;
-  padding:1px 7px;
+  font-weight:800;
+  padding:2px 7.5px;
   border-radius:999px;
-  background:var(--bg-pill);
-  color:var(--text-secondary);
-  border:1px solid var(--border-subtle);
+  background:#171E28;
+  color:#9AA6B8;
+  border:1px solid #253040;
 }
-
-/* Live Sub-Tab - Subtle Dark Mode */
-.subpage-btn[data-page="live"] .sp-dot{
-  background:#E05252;
-}
+.subpage-btn[data-page="live"] .sp-dot{background:#E05252}
 .subpage-btn.active[data-page="live"]{
-  background:var(--bg-card-2);
-  border-color:var(--border-strong);
-  color:var(--text-primary);
+  background:linear-gradient(165deg,#1C1518 0%,#12161E 100%);
+  border-color:rgba(248,113,113,.42);
+  color:#FFFFFF;
 }
 .subpage-btn.active[data-page="live"] .sp-dot{
   background:#FF5A5F;
   animation:liveDotPulse 1.5s infinite;
 }
 .subpage-btn.active[data-page="live"] .sp-cnt{
-  background:#1E1718;
-  color:#F3A6A6;
-  border-color:#332224;
+  background:rgba(239,68,68,.18);
+  color:#FCA5A5;
+  border-color:rgba(248,113,113,.34);
+}
+.subpage-btn[data-page="upcoming"] .sp-dot{background:#34B384}
+.subpage-btn.active[data-page="upcoming"]{
+  background:linear-gradient(165deg,#121D1A 0%,#11161E 100%);
+  border-color:rgba(52,211,153,.38);
+  color:#FFFFFF;
+}
+.subpage-btn.active[data-page="upcoming"] .sp-dot{background:#34D399}
+.subpage-btn.active[data-page="upcoming"] .sp-cnt{
+  background:rgba(16,185,129,.16);
+  color:#6EE7B7;
+  border-color:rgba(52,211,153,.32);
 }
 
-/* Upcoming Sub-Tab - Subtle Dark Mode */
-.subpage-btn[data-page="upcoming"] .sp-dot{
-  background:#34B384;
+/* DYNAMIC SPORT FILTER BAR - REFINED DARK MODE */
+#sportFilterBar{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  overflow-x:auto;
+  padding:2px 2px 10px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
 }
-.subpage-btn.active[data-page="upcoming"]{
-  background:var(--bg-card-2);
-  border-color:var(--border-strong);
-  color:var(--text-primary);
+#sportFilterBar::-webkit-scrollbar{display:none}
+.sport-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:31px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1px solid #222B38;
+  background:linear-gradient(165deg,#141A23 0%,#0E131B 100%);
+  color:#9AA6B8;
+  font-size:11.5px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+  flex-shrink:0;
+  letter-spacing:.15px;
 }
-.subpage-btn.active[data-page="upcoming"] .sp-dot{
-  background:#3CC996;
+.sport-pill:active{transform:scale(.97)}
+.sport-pill .sp-pill-cnt{
+  font-size:10px;
+  font-weight:800;
+  padding:1px 6px;
+  border-radius:999px;
+  background:#18202C;
+  color:#8FA0B5;
+  border:1px solid #253041;
 }
-.subpage-btn.active[data-page="upcoming"] .sp-cnt{
-  background:#131E1B;
-  color:#9CE0C6;
-  border-color:#20332D;
+.sport-pill.active{
+  background:linear-gradient(165deg,#1E2736 0%,#151C27 100%);
+  border-color:#3B4C66;
+  color:#FFFFFF;
+}
+.sport-pill.active .sp-pill-cnt{
+  background:rgba(255,122,0,.16);
+  color:#FFB36B;
+  border-color:rgba(255,122,0,.35);
 }
 
 /* SEARCH BAR */
@@ -613,11 +661,7 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
 </div>
 <div class="desktop-wrap"><div id="cats"></div><div id="mainCol"><div id="scrollArea"><div id="heroBanner"><b id="heroTitleEl"></b><span id="heroSubEl"></span></div><section id="matchesSection">
   <div class="matches-head"><strong id="matchesHeadingTitle">LIVE MATCHES</strong><span id="matchesCount"></span></div>
-  <div id="sportFilterBar" style="display:flex;gap:6px;overflow-x:auto;padding:0 2px 9px;scrollbar-width:none">
-    <button type="button" class="sport-pill active" data-sport="all" onclick="setSportFilter('all')" style="border:1px solid #334155;background:#1A222E;color:#F8FAFC;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">All Sports</button>
-    <button type="button" class="sport-pill" data-sport="cricket" onclick="setSportFilter('cricket')" style="border:1px solid #222B38;background:#12171F;color:#9AA6B8;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">🏏 Cricket</button>
-    <button type="button" class="sport-pill" data-sport="football" onclick="setSportFilter('football')" style="border:1px solid #222B38;background:#12171F;color:#9AA6B8;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0">⚽ Football</button>
-  </div>
+  <div id="sportFilterBar"></div>
   <div id="matchesGrid"></div>
 </section><div id="homeEmpty"><b>No Live / Upcoming Match Right Now</b><span>Showing all channels below</span><br><button onclick="switchTab('home')">All TV</button></div><div id="featured"><div style="font-size:11px;color:#fff;font-weight:800">FEATURED LIVE</div><b id="featName"></b><br><span style="font-size:11px;color:#C8CBD6">Watch Now →</span></div><div id="grid"></div><div id="adsBanner" onclick="if(window._adLink) window.open(window._adLink,'_blank')"><img id="adsImg" src=""><small>ADVERTISEMENT</small></div><div id="loadMoreWrap"><button id="loadMoreBtn" onclick="loadMore()">Load More ↓</button></div><div id="siteFooter"></div></div></div></div>
 <div id="toast"></div>
@@ -1303,16 +1347,44 @@ async function loadMatches(force=false){
 
 
 let currentSportFilter = 'all';
-function setSportFilter(sp){
-  currentSportFilter = sp || 'all';
-  document.querySelectorAll('#sportFilterBar .sport-pill').forEach(btn=>{
-    const active = btn.getAttribute('data-sport') === currentSportFilter;
-    btn.classList.toggle('active', active);
-    btn.style.background = active ? '#1D2634' : '#12171F';
-    btn.style.borderColor = active ? '#3B4B63' : '#222B38';
-    btn.style.color = active ? '#FFFFFF' : '#9AA6B8';
+function renderSportFilterBar(sourceList){
+  const bar = document.getElementById('sportFilterBar');
+  if(!bar) return;
+  const list = Array.isArray(sourceList) ? sourceList : [];
+  const counts = new Map();
+  list.forEach(m => {
+    const sp = getSportInfo(m);
+    const key = sp.label.toLowerCase();
+    if(!counts.has(key)){
+      counts.set(key, { key, label: sp.label, ico: sp.ico, count: 0 });
+    }
+    counts.get(key).count++;
   });
-  renderMatches(true);
+  const sports = [...counts.values()].sort((a, b) => {
+    const pri = { cricket: 0, football: 1 };
+    const pa = pri[a.key] !== undefined ? pri[a.key] : 99;
+    const pb = pri[b.key] !== undefined ? pri[b.key] : 99;
+    if(pa !== pb) return pa - pb;
+    return b.count - a.count;
+  });
+  if(currentSportFilter !== 'all' && !counts.has(currentSportFilter)){
+    currentSportFilter = 'all';
+  }
+  bar.replaceChildren();
+  const makePill = (key, ico, label, count) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sport-pill' + (currentSportFilter === key ? ' active' : '');
+    btn.setAttribute('data-sport', key);
+    btn.innerHTML = (ico ? '<span>' + ico + '</span>' : '') + '<span>' + label + '</span><span class="sp-pill-cnt">' + count + '</span>';
+    btn.addEventListener('click', () => {
+      currentSportFilter = key;
+      renderMatches(true);
+    });
+    return btn;
+  };
+  bar.appendChild(makePill('all', '', 'All Sports', list.length));
+  sports.forEach(s => bar.appendChild(makePill(s.key, s.ico, s.label, s.count)));
 }
 
 let _lastMatchSig = '';
@@ -1343,7 +1415,9 @@ function renderMatches(forceRebuild = false){
   const upCntEl=document.getElementById('upcomingPageCount');
   if(liveCntEl)liveCntEl.textContent=String(liveList.length);
   if(upCntEl)upCntEl.textContent=String(upcomingList.length);
-  let vis=(matchSubPage==='upcoming')?upcomingList:liveList;
+  const pool=(matchSubPage==='upcoming')?upcomingList:liveList;
+  renderSportFilterBar(pool);
+  let vis=pool;
   if(currentSportFilter && currentSportFilter !== 'all'){
     vis = vis.filter(m => getSportInfo(m).label.toLowerCase() === currentSportFilter);
   }
