@@ -240,7 +240,8 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
   background:linear-gradient(165deg,#171822 0%,#10141C 100%);
 }
 .match-card:active{transform:scale(.99)}
-.match-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;min-width:0}
+.match-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;min-width:0}
+.match-event-title{font-size:12.5px;font-weight:800;color:#FFA24C;background:rgba(255,122,0,.08);border:1px solid rgba(255,122,0,.22);border-radius:10px;padding:6px 10px;margin-bottom:10px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
 .sport-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;max-width:72%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;color:#A6B4C8}
 
 /* Refined Live Base Badge with Animated Pulsing Dot Before "LIVE" */
@@ -920,12 +921,18 @@ function normalizeMatch(r){
   if(!r||typeof r!=='object') return null;
   const m={...r};
   const info=r.eventInfo||r.eventinfo||r.info||{};
-  m.name=String(r.event_name||info.eventName||info.event_name||r.name||r.title||r.match||'').trim();
+  const rawEventName=String(
+    r.event_name||r.eventName||r.event||r.tournament||r.league||r.series||r.competition||
+    info.eventName||info.event_name||info.tournament||info.league||
+    r.name||r.title||r.match||''
+  ).trim();
+  m.name=rawEventName;
   if(!m.name) return null;
   m.teamA=String(info.teamA||r.teamA||r.team1||r.homeTeam||r.team1_name||'').trim();
   m.teamB=String(info.teamB||r.teamB||r.team2||r.awayTeam||r.team2_name||'').trim();
   if(!m.teamA||!m.teamB){
-    const p=m.name.split(/\s+(?:vs\.?|v\.?|versus)\s+/i);
+    const cleanMatchPart=m.name.includes(':')?m.name.split(':').slice(1).join(':'):m.name;
+    const p=cleanMatchPart.split(/\s+(?:vs\.?|v\.?|versus)\s+/i);
     if(p.length>=2){ if(!m.teamA) m.teamA=p[0].trim(); if(!m.teamB) m.teamB=p.slice(1).join(' vs ').trim(); }
   }
   if(!m.teamA) m.teamA=m.name;
@@ -1221,10 +1228,13 @@ function renderMatches(forceRebuild = false){
       badge.textContent=bi.txt;
     }
     top.append(se,badge);
+    const eventTitle=document.createElement('div');
+    eventTitle.className='match-event-title';
+    eventTitle.textContent='🏆 '+(m.name || ((m.teamA||'')+(m.teamB?' vs '+m.teamB:'')));
     const teams=document.createElement('div');
     teams.className='match-teams';
     teams.append(teamNode(m.teamA||m.name,m.teamALogo),(()=>{const v=document.createElement('div');v.className='match-vs';v.innerHTML='<span class="vs-txt">VS</span>';return v})(),teamNode(m.teamB||'',m.teamBLogo));
-    card.append(top,teams);
+    card.append(top,eventTitle,teams);
     if(m.venue){
       const vn=document.createElement('div');
       vn.className='match-venue-line';
