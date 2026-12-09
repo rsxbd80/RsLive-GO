@@ -242,7 +242,7 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 .match-card:active{transform:scale(.99)}
 .match-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;min-width:0}
 .sport-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;max-width:34%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;color:#A6B4C8}
-.match-event-title{font-size:11px;font-weight:700;color:#38BDF8;text-align:center;margin:0 0 3px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match-event-title{font-size:10.5px;font-weight:700;color:#8A96A8;text-align:center;margin:0 0 6px;line-height:1.2;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Refined Live Base Badge with Animated Pulsing Dot Before "LIVE" */
 .match-badge{
@@ -284,7 +284,7 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 .team-logo-wrap{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:999px;background:#1A212B;border:1px solid #28313E;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;position:relative}
 .team-logo-wrap img{width:100%;height:100%;object-fit:contain;padding:3px;display:block;content-visibility:visible!important}
 .team-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#1E2632;color:#E2E8F0;font-weight:800;font-size:12px}
-.match-team b{font-size:12.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#F1F5F9;font-weight:700;max-width:100%}
+.match-team b{font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F1F5F9;font-weight:700;max-width:100%}
 .match-vs{display:flex;align-items:center;justify-content:center}
 .match-vs .vs-txt{font-size:9.5px;font-weight:800;letter-spacing:.7px;background:#181F29;color:#8A96A8;border:1px solid #26303D;padding:2px 7px;border-radius:999px}
 .match-venue-line{font-size:10px;color:#8390A2;text-align:center;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1228,7 +1228,7 @@ function renderMatches(forceRebuild = false){
     const teams=document.createElement('div');
     teams.className='match-teams';
     const centerCol=document.createElement('div');
-    centerCol.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0';
+    centerCol.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding-top:2px';
     if(subEventName){
       const eventTitle=document.createElement('div');
       eventTitle.className='match-event-title';
