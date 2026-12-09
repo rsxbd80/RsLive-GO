@@ -5,10 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Rs Live Go - Player</title>
-<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="dns-prefetch" href="//fonts.googleapis.com">
-<link rel="dns-prefetch" href="//fonts.gstatic.com">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/shaka-player@4.16.2/dist/shaka-player.compiled.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
@@ -51,7 +47,7 @@ video::-webkit-media-controls{display:none!important}
 #player-wrapper.ios-pseudo-fs #watermark{bottom:52px;left:28px;right:auto;top:auto;font-size:12.5px;letter-spacing:3.8px;color:rgba(255,255,255,.22)}
 
 /* ===== Modern Player Loading Animation ===== */
-#loader{position:absolute;inset:0;background:radial-gradient(circle at center,#24242d 0%,#17171c 100%);display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:99;pointer-events:none;padding:8px 0;transition:opacity .12s ease,visibility .12s ease}
+#loader{position:absolute;inset:0;background:radial-gradient(circle at center,#24242d 0%,#17171c 100%);display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:99;pointer-events:none;padding:8px 0;transition:opacity .28s ease,visibility .28s ease}
 #loader.hide-now{opacity:0!important;visibility:hidden!important}
 .tuner{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;max-width:380px;padding:6px 16px}
 .loader-ring-wrap{position:relative;width:58px;height:58px;display:flex;align-items:center;justify-content:center}
@@ -929,16 +925,16 @@ async function loadSuggestions(){
       var cd=await cr.json();
       if(cd && Array.isArray(cd.playlists)) plUrls=cd.playlists.map(function(p){return p.url;}).filter(Boolean);
     }
-    var targets=plUrls.slice(0,3);
-    var results=await Promise.all(targets.map(async function(u){
+    var allCh=[];
+    for(var i=0;i<Math.min(plUrls.length,3);i++){
       try{
-        var r=await fetch(u);
-        if(!r.ok) return [];
-        var txt=await r.text();
-        return parseM3U(txt,u);
-      }catch(e){return [];}
-    }));
-    var allCh=[].concat.apply([],results);
+        var r=await fetch(plUrls[i]);
+        if(r.ok){
+          var txt=await r.text();
+          allCh=allCh.concat(parseM3U(txt,plUrls[i]));
+        }
+      }catch(e){}
+    }
     if(allCh.length){
       try{localStorage.setItem('rslive_suggest_cache',JSON.stringify({t:Date.now(),list:allCh.slice(0,300)}));}catch(e){}
       renderSuggestList(allCh,myCat,grid);
@@ -1100,16 +1096,6 @@ async function startPlayer(){
         var player=new shaka.Player();
         await player.attach(video);
         window._shaka=player;
-        player.configure({
-          streaming:{
-            lowLatencyMode:true,
-            bufferingGoal:2,
-            rebufferingGoal:1,
-            bufferBehind:15,
-            retryParameters:{timeout:6000,maxAttempts:2,baseDelay:200,backoffFactor:1.2}
-          },
-          abr:{enabled:true,switchInterval:1,bandwidthUpgradeTarget:0.85,bandwidthDowngradeTarget:0.95}
-        });
         var drmCfg=getDrmConfig();
         if(Object.keys(drmCfg).length) player.configure({drm:drmCfg});
         if(DRM_TOKEN || Object.keys(DRM_HEADERS).length){
@@ -1144,16 +1130,9 @@ async function startPlayer(){
       enableWorker:true,
       lowLatencyMode:true,
       startLevel:(selectedQuality!==-1 && selectedQuality<=360)?0:-1,
-      maxBufferLength:12,
-      maxMaxBufferLength:24,
-      backBufferLength:20,
-      manifestLoadingTimeOut:6000,
-      manifestLoadingMaxRetry:2,
-      manifestRetryDelay:250,
-      levelLoadingTimeOut:6000,
-      levelLoadingMaxRetry:2,
-      fragLoadingTimeOut:8000,
-      fragLoadingMaxRetry:2
+      backBufferLength:30,
+      manifestLoadingTimeOut:12000,
+      fragLoadingTimeOut:15000
     });
     window._hls=hls;
     hls.loadSource(playUrl);
@@ -1203,7 +1182,7 @@ async function startPlayer(){
     if(!playbackStartedForCurrent && document.querySelector('#player video')){
       tryAutoPlay(document.querySelector('#player video'));
     }
-  }, 1200);
+  }, 2500);
 }
 
 playBtn.addEventListener('click',function(e){
