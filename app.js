@@ -240,9 +240,10 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
   background:linear-gradient(165deg,#171822 0%,#10141C 100%);
 }
 .match-card:active{transform:scale(.99)}
-.match-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;min-width:0}
-.sport-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;max-width:34%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;color:#A6B4C8}
-.match-event-title{font-size:10.5px;font-weight:700;color:#8A96A8;text-align:center;margin:0 0 6px;line-height:1.2;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;min-width:0}
+.match-top-left{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow:hidden}
+.sport-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;color:#A6B4C8}
+.match-event-title{font-size:10.5px;font-weight:700;color:#8A96A8;text-align:left;margin:0;line-height:1.2;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Refined Live Base Badge with Animated Pulsing Dot Before "LIVE" */
 .match-badge{
@@ -279,13 +280,13 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 .match-badge.today{background:rgba(245,158,11,.13);color:#FCD34D;border-color:rgba(245,158,11,.25)}
 .match-badge.tomorrow{background:rgba(56,189,248,.12);color:#7DD3FC;border-color:rgba(56,189,248,.24)}
 
-.match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:1px 2px}
+.match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:2px 2px}
 .match-team{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}
 .team-logo-wrap{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:999px;background:#1A212B;border:1px solid #28313E;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;position:relative}
 .team-logo-wrap img{width:100%;height:100%;object-fit:contain;padding:3px;display:block;content-visibility:visible!important}
 .team-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#1E2632;color:#E2E8F0;font-weight:800;font-size:12px}
-.match-team b{font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F1F5F9;font-weight:700;max-width:100%}
-.match-vs{display:flex;align-items:center;justify-content:center}
+.match-team b{font-size:11.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F1F5F9;font-weight:700;max-width:100%}
+.match-vs{display:flex;align-items:center;justify-content:center;align-self:center}
 .match-vs .vs-txt{font-size:9.5px;font-weight:800;letter-spacing:.7px;background:#181F29;color:#8A96A8;border:1px solid #26303D;padding:2px 7px;border-radius:999px}
 .match-venue-line{font-size:10px;color:#8390A2;text-align:center;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .match-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;padding-top:7px;border-top:1px solid #1E2530;min-width:0;flex-wrap:nowrap}
@@ -1206,11 +1207,23 @@ function renderMatches(forceRebuild = false){
     card.addEventListener('click',()=>{if(state==='live'&&m.url)openMatch(m,idx)});
     const top=document.createElement('div');
     top.className='match-top';
+    const topLeft=document.createElement('div');
+    topLeft.className='match-top-left';
     const sp=getSportInfo(m);
-    const labelText=formatEventLabel(m);
     const se=document.createElement('span');
     se.className='sport-badge';
-    se.innerHTML='<span>'+sp.ico+'</span><span>'+labelText+'</span>';
+    se.innerHTML='<span>'+sp.ico+'</span><span>'+sp.label+'</span>';
+    topLeft.appendChild(se);
+    const subEventName=(m.eventTitle||'').trim();
+    if(subEventName){
+      const sep=document.createElement('span');
+      sep.style.cssText='color:#475569;font-size:10px;flex-shrink:0';
+      sep.textContent='•';
+      const eventTitle=document.createElement('span');
+      eventTitle.className='match-event-title';
+      eventTitle.textContent=subEventName;
+      topLeft.append(sep,eventTitle);
+    }
     const bi=getBadgeInfo(m,state);
     const badge=document.createElement('span');
     badge.className='match-badge '+bi.cls;
@@ -1223,23 +1236,13 @@ function renderMatches(forceRebuild = false){
     }else{
       badge.textContent=bi.txt;
     }
-    top.append(se,badge);
-    const subEventName=(m.eventTitle||'').trim();
+    top.append(topLeft,badge);
     const teams=document.createElement('div');
     teams.className='match-teams';
-    const centerCol=document.createElement('div');
-    centerCol.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding-top:2px';
-    if(subEventName){
-      const eventTitle=document.createElement('div');
-      eventTitle.className='match-event-title';
-      eventTitle.textContent=subEventName;
-      centerCol.appendChild(eventTitle);
-    }
     const v=document.createElement('div');
     v.className='match-vs';
     v.innerHTML='<span class="vs-txt">VS</span>';
-    centerCol.appendChild(v);
-    teams.append(teamNode(m.teamA||m.name,m.teamALogo),centerCol,teamNode(m.teamB||'',m.teamBLogo));
+    teams.append(teamNode(m.teamA||m.name,m.teamALogo),v,teamNode(m.teamB||'',m.teamBLogo));
     card.append(top,teams);
     if(m.venue){
       const vn=document.createElement('div');
