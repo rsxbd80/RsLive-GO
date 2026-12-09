@@ -221,9 +221,9 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 
 /* EVENTS MATCH CARDS - ENHANCED DARK MODE + LIVE BADGE & PULSING DOT */
 #matchesSection{display:none;padding:10px 10px 6px}
-.matches-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 2px}
-.matches-head strong{font-size:13px;letter-spacing:.75px;color:#E2E8F0;font-weight:800;display:inline-flex;align-items:center;gap:7px}
-.matches-head span{background:linear-gradient(145deg,#161D28,#11161E);color:#B8C4D6;border:1px solid #263140;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.matches-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding:0 2px;flex-wrap:nowrap}
+.matches-head strong{font-size:13px;letter-spacing:.75px;color:#E2E8F0;font-weight:800;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex-shrink:0;border:none!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.matches-head > span{background:linear-gradient(145deg,#161D28,#11161E);color:#B8C4D6;border:1px solid #263140;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
 #matchesGrid{display:grid;grid-template-columns:1fr;gap:10px}
 .match-card{
   background:linear-gradient(165deg,#141A23 0%,#0F131A 100%);
@@ -240,13 +240,19 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
   background:linear-gradient(165deg,#141A23 0%,#0F131A 100%);
 }
 .matches-head .head-live-dot{
-  width:7px;
-  height:7px;
-  min-width:7px;
-  border-radius:999px;
-  background:#EF4444;
-  display:inline-block;
-  animation:liveDotPulse 1.5s infinite;
+  width:6.5px!important;
+  height:6.5px!important;
+  min-width:6.5px!important;
+  max-width:6.5px!important;
+  min-height:6.5px!important;
+  max-height:6.5px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#FF5A5F!important;
+  display:inline-block!important;
+  flex-shrink:0!important;
+  animation:liveDotPulse 1.5s infinite!important;
 }
 .match-card:active{transform:scale(.99)}
 .match-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;min-width:0}
@@ -1189,7 +1195,7 @@ function renderMatches(forceRebuild = false){
     if(matchSubPage==='upcoming'){
       headTitle.textContent='UPCOMING MATCHES';
     }else{
-      headTitle.innerHTML='<span class="head-live-dot"></span><span>LIVE MATCHES</span>';
+      headTitle.innerHTML='<span class="head-live-dot"></span>LIVE MATCHES';
     }
   }
   const cnt=document.getElementById('matchesCount');
