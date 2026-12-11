@@ -7,47 +7,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0B0B10;--card:#17171F;--card2:#20202B;--border:#2A2A38;--yellow:#FFC107;--yellow2:#FF8F00;--green:#00E676;--red:#FF5252;--blue:#448AFF;--text:#fff;--dim:#9A9AB5}
+:root{--bg:#0B0B10;--card:#17171F;--card2:#20202B;--border:#2A2A38;--orange:#FF7A00;--orange2:#E06200;--green:#00E676;--red:#FF5252;--blue:#448AFF;--text:#fff;--dim:#9A9AB5}
 body{background:var(--bg);color:var(--text);font-family:'Poppins','Hind Siliguri',sans-serif;min-height:100vh;overflow-x:hidden}
 button,input,textarea,select{font-family:inherit}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#3a3a4a;border-radius:99px}
-#login{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#2a2410,#0B0B10 70%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+#login{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#2b1808,#0B0B10 70%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
 #login .box{background:rgba(23,23,31,.95);border:1px solid #3a3a4a;border-radius:24px;padding:32px 24px;width:100%;max-width:380px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7)}
-#login .logo{font-size:36px;font-weight:900} #login .logo i{font-style:normal;color:var(--yellow)}
+#login .logo{font-size:36px;font-weight:900} #login .logo i{font-style:normal;color:var(--orange)}
 #login .tag{font-size:10px;letter-spacing:3px;color:var(--dim);font-weight:700;margin:8px 0 20px}
 #login input{width:100%;padding:15px;border-radius:14px;border:1px solid #444;background:#20202B;color:#fff;font-size:14px;outline:none;margin-bottom:12px}
-#login input:focus{border-color:var(--yellow)}
-#login .btn{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#FFC107,#FF8F00);color:#000;font-weight:800;font-size:15px;cursor:pointer}
+#login input:focus{border-color:var(--orange)}
+#login .btn{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#FF7A00,#E06200);color:#090C10;font-weight:800;font-size:15px;cursor:pointer}
 .admin{display:flex;min-height:100vh}
 .sidebar{width:272px;flex-shrink:0;background:#121218;border-right:1px solid #22222E;padding:16px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto;z-index:300;transition:transform .3s ease}
-.sidebar .logo{font-size:25px;font-weight:900;padding:6px 10px 14px} .sidebar .logo i{font-style:normal;color:var(--yellow)}
+.sidebar .logo{font-size:25px;font-weight:900;padding:6px 10px 14px} .sidebar .logo i{font-style:normal;color:var(--orange)}
 .sidebar .logo small{display:block;font-size:9px;letter-spacing:2.5px;color:var(--dim);font-weight:700;margin-top:6px}
 .menu-label{font-size:10px;letter-spacing:2px;color:var(--dim);font-weight:700;padding:18px 10px 7px}
 .nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;border-radius:13px;background:transparent;color:#C8CBD6;font-size:14px;font-weight:600;cursor:pointer;text-align:left;transition:.2s}
 .nav-btn .ico{width:34px;height:34px;min-width:34px;border-radius:10px;background:#20202B;display:flex;align-items:center;justify-content:center;font-size:17px}
 .nav-btn:hover{background:#20202B;color:#fff}
-.nav-btn.active{background:linear-gradient(135deg,#FFC107,#FF8F00);color:#000;box-shadow:0 8px 22px rgba(255,193,7,.35)}
+.nav-btn.active{background:linear-gradient(135deg,#FF7A00,#E06200);color:#090C10;box-shadow:0 8px 22px rgba(255,122,0,.35)}
 .nav-btn.active .ico{background:rgba(0,0,0,.15)}
 .nav-btn .badge{margin-left:auto;background:#FF3B30;color:#fff;font-size:10px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .sidebar .foot{margin-top:auto;padding-top:16px;border-top:1px solid #22222E}
 .user-box{display:flex;align-items:center;gap:10px;padding:10px;background:#17171F;border-radius:14px;margin-bottom:10px}
-.user-box .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FFC107,#FF8F00);color:#000;font-weight:900;display:flex;align-items:center;justify-content:center}
+.user-box .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF7A00,#E06200);color:#090C10;font-weight:900;display:flex;align-items:center;justify-content:center}
 .user-box b{font-size:13px;display:block} .user-box span{font-size:11px;color:var(--green)}
 .main{flex:1;min-width:0;padding:14px 18px 110px;max-width:1250px;margin:0 auto;width:100%}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;background:#14141B;border:1px solid #22222E;border-radius:18px;padding:12px 14px;position:sticky;top:10px;z-index:100;backdrop-filter:blur(10px)}
 .ham{display:none;width:46px;height:46px;min-width:46px;border-radius:13px;border:1px solid #3a3a4a;background:#20202B;color:#fff;font-size:21px;cursor:pointer;align-items:center;justify-content:center;z-index:101}
-.ham:active{transform:scale(.92);background:var(--yellow);color:#000}
-.topbar h1{font-size:21px;font-weight:900;line-height:1.1} .topbar h1 span{color:var(--yellow)}
+.ham:active{transform:scale(.92);background:var(--orange);color:#090C10}
+.topbar h1{font-size:21px;font-weight:900;line-height:1.1} .topbar h1 span{color:var(--orange)}
 .topbar p{font-size:11px;color:var(--dim);margin-top:2px}
 .topbar .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFC107,#FF8F00);color:#000;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:.2s;white-space:nowrap}
+.btn{padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#FF7A00,#E06200);color:#090C10;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:.2s;white-space:nowrap}
 .btn:active{transform:scale(.96)}
 .btn2{background:#20202B;color:#fff;border:1px solid #3a3a4a} .btn-red{background:#2e1515;color:#ff6b6b} .btn-green{background:#142e1a;color:var(--green)} .btn-block{width:100%;padding:14px}
-.sync{position:fixed;top:0;left:0;right:0;background:var(--yellow);color:#000;text-align:center;font-size:12px;font-weight:800;padding:9px;z-index:9999;display:none}
+.sync{position:fixed;top:0;left:0;right:0;background:var(--orange);color:#090C10;text-align:center;font-size:12px;font-weight:800;padding:9px;z-index:9999;display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e1e2e;border:1px solid #444;padding:12px 22px;border-radius:99px;font-size:13px;font-weight:700;z-index:9999;display:none;white-space:nowrap;box-shadow:0 15px 40px rgba(0,0,0,.6);max-width:90vw;text-align:center}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .stat{background:linear-gradient(145deg,#1B1B24,#15151D);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden}
-.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--yellow)}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--orange)}
 .stat:nth-child(2):before{background:var(--green)} .stat:nth-child(3):before{background:var(--blue)} .stat:nth-child(4):before{background:var(--red)}
 .stat .ico{width:48px;height:48px;min-width:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
 .stat b{font-size:23px;display:block;line-height:1} .stat span{font-size:11px;color:var(--dim)} .stat small{font-size:10px;color:var(--green);font-weight:700}
@@ -58,7 +58,7 @@ button,input,textarea,select{font-family:inherit}
 .card h2 .tag{margin-left:auto;font-size:10px;background:#20202B;padding:5px 10px;border-radius:99px;color:var(--dim);font-weight:700}
 label{font-size:11px;letter-spacing:1px;color:var(--dim);font-weight:700;display:block;margin:13px 0 6px;text-transform:uppercase}
 input,textarea,select{width:100%;padding:13px 14px;border-radius:13px;border:1px solid #33333f;background:#20202B;color:#fff;font-size:14px;outline:none;transition:.2s}
-input:focus,textarea:focus,select:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,193,7,.15);background:#24242F}
+input:focus,textarea:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,0,.16);background:#24242F}
 textarea{min-height:75px;resize:vertical}
 .row{display:flex;gap:10px} .row>*{flex:1}
 .toggle{display:flex;justify-content:space-between;align-items:center;background:#20202B;border:1px solid #2E2E3A;border-radius:14px;padding:13px 14px;margin-top:9px;gap:10px;transition:.2s}
@@ -66,44 +66,44 @@ textarea{min-height:75px;resize:vertical}
 .toggle b{font-size:14px} .toggle small{display:block;font-size:11px;color:var(--dim);font-weight:500;margin-top:2px}
 .sw{width:54px;height:30px;min-width:54px;border-radius:99px;border:1.5px solid #5a5a6a;position:relative;cursor:pointer;background:#1a1a22;flex-shrink:0;transition:.25s;-webkit-tap-highlight-color:transparent}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#9a9ab5;transition:.25s cubic-bezier(.34,1.56,.64,1)}
-.sw.on{border-color:var(--yellow);background:#2a2410;box-shadow:0 0 14px rgba(255,193,7,.35)} .sw.on:after{left:27px;background:var(--yellow);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.sw.on{border-color:var(--orange);background:rgba(255,122,0,.22);box-shadow:0 0 14px rgba(255,122,0,.3)} .sw.on:after{left:27px;background:var(--orange);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .item{background:#20202B;border:1px solid #2E2E3A;border-radius:14px;padding:12px 13px;margin-top:9px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .item .thumb{width:38px;height:38px;border-radius:9px;background:#fff;padding:3px;object-fit:contain;flex-shrink:0}
 .item b{flex:1;min-width:140px;font-size:13px;word-break:break-word;line-height:1.4}
 .item small{display:block;font-size:11px;color:var(--dim);font-weight:500;word-break:break-all}
 .item button{border:0;padding:8px 13px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0}
 .item .edit{background:#1e3a5f;color:#6db3ff} .item .del{background:#3a1a1a;color:#ff6b6b}
-.color-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap} .color-opt{flex:1;min-width:70px;height:42px;border-radius:12px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#000}
+.color-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap} .color-opt{flex:1;min-width:70px;height:42px;border-radius:12px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#090C10}
 .color-opt.sel{border-color:#fff;transform:scale(1.05)}
 .tab{display:none} .tab.active{display:block;animation:fade .25s} @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .empty{padding:24px;text-align:center;color:var(--dim);font-size:12px}
 .preview{border-radius:14px;overflow:hidden;border:1px solid #444;margin-top:12px}
 .preview .p-head{background:#0B0B10;padding:13px 15px;display:flex;align-items:center;gap:8px}
-.preview .p-head b{font-size:17px} .preview .p-head b i{font-style:normal;color:var(--yellow)}
+.preview .p-head b{font-size:17px} .preview .p-head b i{font-style:normal;color:var(--orange)}
 .preview .p-body{padding:14px;background:#20202B;font-size:12px;color:var(--dim);line-height:1.6}
 .match-badge{font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;flex-shrink:0}
 .match-badge.live{background:#3a1a1a;color:#ff8fa0;border:1px solid #5a2a2a}
-.match-badge.upcoming{background:#2a2a1a;color:#e8b26a;border:1px solid #4a3a1a}
+.match-badge.upcoming{background:#2b1a0c;color:#FFB36B;border:1px solid #522f14}
 .match-badge.expired{background:#222;color:#888;border:1px solid #333}
-.match-badge.drm{background:#2a1a0a;color:#FFC107;border:1px solid #FF8F00}
+.match-badge.drm{background:#2b1808;color:#FF7A00;border:1px solid #E06200}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:250;display:none;backdrop-filter:blur(2px)}
 .server-box{background:#121218;border:1px dashed #555;border-radius:12px;padding:10px;margin-top:8px}
 .server-row{display:flex;gap:8px;margin-bottom:8px} .server-row input{flex:1}
 .server-row .sname{max-width:110px}
 .server-row .sdel{background:#3a1a1a;color:#ff6b6b;border:0;border-radius:10px;padding:0 13px;font-weight:800;cursor:pointer}
 .server-card{background:#1A1A22;border:1px solid #2E2E3A;border-radius:12px;padding:10px;margin-bottom:10px}
-.server-card.drm-on{border-color:#FF8F00;background:#241A08}
+.server-card.drm-on{border-color:#E06200;background:#241408}
 .drm-toggle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-top:8px;cursor:pointer}
-.drm-toggle input{width:16px;height:16px;accent-color:#FFC107}
+.drm-toggle input{width:16px;height:16px;accent-color:#FF7A00}
 .drm-fields{display:none;margin-top:10px;background:#121218;border:1px solid #3a3a4a;border-radius:10px;padding:10px}
 .drm-fields.show{display:block}
 .drm-fields label{margin:8px 0 4px;font-size:10px}
 .drm-fields input,.drm-fields select{padding:10px;font-size:13px}
-.drm-test{margin-top:8px;background:#20202B;color:#FFC107;border:1px solid #FFC107;padding:8px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;width:100%}
+.drm-test{margin-top:8px;background:#20202B;color:#FF7A00;border:1px solid #FF7A00;padding:8px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;width:100%}
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .filter-row button{border:1px solid #444;background:#20202B;color:#fff;padding:8px 14px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer}
-.filter-row button.on{background:var(--yellow);color:#000;border-color:var(--yellow)}
-.section-title{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--yellow);margin:18px 0 2px;text-transform:uppercase}
+.filter-row button.on{background:var(--orange);color:#090C10;border-color:var(--orange)}
+.section-title{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--orange);margin:18px 0 2px;text-transform:uppercase}
 .hint{font-size:11px;color:#00E676;margin-top:5px;font-weight:600}
 .venue-chip{display:inline-flex;align-items:center;gap:5px;background:#1e3a5f;color:#6db3ff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-top:5px}
 .worker-pill{display:inline-flex;align-items:center;gap:6px;background:#142e1a;border:1px solid #23542d;color:var(--green);font-size:11px;font-weight:700;padding:5px 11px;border-radius:99px;margin-top:6px}
@@ -128,7 +128,7 @@ textarea{min-height:75px;resize:vertical}
 <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
 <div id="login"><div class="box">
 <div class="logo">RsLive <i>Go</i></div><div class="tag">PREMIUM ADMIN • V2.3 WORKER SYNC</div>
-<h2 style="font-size:19px">Welcome Back, Boss 👑</h2><p style="font-size:12px;color:var(--dim);margin:6px 0 18px">সবকিছু এখন সরাসরি মেইন সাইটের সাথে কানেক্টেড</p>
+<h2 style="font-size:19px">Welcome Back, Boss 👑</h2><p style="font-size:12px;color:var(--dim);margin:6px 0 18px">সবকিছু এখন তোমার হাতের নাগালে</p>
 <input id="passInput" type="password" placeholder="Admin Password" onkeydown="if(event.key==='Enter')doLogin()">
 <button class="btn" onclick="doLogin()">Login →</button>
 </div></div>
@@ -160,12 +160,12 @@ textarea{min-height:75px;resize:vertical}
 <main class="main">
 <div class="topbar">
 <button class="ham" id="hamBtn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
-<div style="min-width:0;flex:1"><h1>RsLive <span>Go</span> Admin</h1><p id="topSub">Worker Config Live Sync • সব আপডেট সাথে সাথে মেইন সাইটে যাবে</p></div>
+<div style="min-width:0;flex:1"><h1>RsLive <span>Go</span> Admin</h1><p id="topSub">Worker Config Live Sync • সব আপডেট সাথে সাথে app.js ও মেইন সাইটে যাবে</p></div>
 <div class="actions"><button class="btn btn2" onclick="loadConfigSmart(true)">↻ Refresh</button><button class="btn" onclick="publishAll('Manual sync')">☁️ Publish All</button></div>
 </div>
 <div class="tab active" id="tab-dashboard">
 <div class="stats">
-<div class="stat"><div class="ico" style="background:#2a2410">📺</div><div><b id="stPl">0</b><span>Playlists</span><br><small>● Active</small></div></div>
+<div class="stat"><div class="ico" style="background:#2b1808">📺</div><div><b id="stPl">0</b><span>Playlists</span><br><small>● Active</small></div></div>
 <div class="stat"><div class="ico" style="background:#1a3a1a">🏏</div><div><b id="stMatch">0</b><span>Matches</span><br><small>Live & Upcoming</small></div></div>
 <div class="stat"><div class="ico" style="background:#1e3a5f">🔔</div><div><b id="stNoti">0</b><span>Notifications</span><br><small>Sent to all</small></div></div>
 <div class="stat"><div class="ico" style="background:#3a1a1a">☁️</div><div><b id="stSync">Worker</b><span>Config Source</span><br><small id="stSyncSub">Connected</small></div></div>
@@ -179,7 +179,7 @@ textarea{min-height:75px;resize:vertical}
 </div>
 <div class="tab" id="tab-github">
 <div class="grid2">
-<div class="card"><h2>⚡ Cloudflare Worker Config <span class="tag">LIVE SYNC</span></h2><p class="desc">মেইন সাইট এবং অ্যাডমিন প্যানেল সরাসরি এই Cloudflare Worker (KV) থেকে কনফিগ পড়ে ও সেভ করে</p>
+<div class="card"><h2>⚡ Cloudflare Worker Config <span class="tag">LIVE SYNC</span></h2><p class="desc">মেইন সাইট (app.js) এবং অ্যাডমিন প্যানেল সরাসরি এই Cloudflare Worker (KV) থেকে কনফিগ পড়ে ও সেভ করে</p>
 <label>Worker Config URL</label><input id="workerUrl" value="https://rslive.bestiptv-pro.workers.dev/">
 <label>Worker Admin PIN (যদি Worker-এ সেট করা থাকে)</label><input id="workerPin" type="password" placeholder="Optional X-Admin-Pin">
 <div class="worker-pill" id="workerStatusPill">● https://rslive.bestiptv-pro.workers.dev/</div>
@@ -212,8 +212,8 @@ textarea{min-height:75px;resize:vertical}
 <div class="grid2">
 <div class="card"><h2>🎨 1. Theme Color</h2><p class="desc">মেইন কালার বদলাও</p>
 <div class="color-row">
-<div class="color-opt sel" style="background:#FF7A00;color:#fff" onclick="pickColor(this,'#FF7A00')">Orange</div>
-<div class="color-opt" style="background:#FFC107" onclick="pickColor(this,'#FFC107')">Yellow</div>
+<div class="color-opt sel" style="background:#FF7A00;color:#090C10" onclick="pickColor(this,'#FF7A00')">Orange</div>
+<div class="color-opt" style="background:#FF5500;color:#fff" onclick="pickColor(this,'#FF5500')">Deep Orange</div>
 <div class="color-opt" style="background:#FF3B30;color:#fff" onclick="pickColor(this,'#FF3B30')">Red</div>
 <div class="color-opt" style="background:#00E676" onclick="pickColor(this,'#00E676')">Green</div>
 <div class="color-opt" style="background:#448AFF;color:#fff" onclick="pickColor(this,'#448AFF')">Blue</div>
@@ -336,7 +336,7 @@ textarea{min-height:75px;resize:vertical}
 <label>Token / Headers</label><input id="featToken" placeholder="Token (যদি থাকে)">
 </div>
 <button class="btn btn-block" onclick="saveFeatured()">💾 Save Featured ☁️</button></div>
-<div class="card"><h2>👀 Preview</h2><div class="preview"><div class="p-body"><b style="color:#fff" id="featPreview">FEATURED LIVE</b><br><span id="featPreview2">No featured set</span><br><br><span style="color:#FFC107">Watch Now →</span></div></div></div>
+<div class="card"><h2>👀 Preview</h2><div class="preview"><div class="p-body"><b style="color:#fff" id="featPreview">FEATURED LIVE</b><br><span id="featPreview2">No featured set</span><br><br><span style="color:#FF7A00">Watch Now →</span></div></div></div>
 </div></div>
 <div class="tab" id="tab-ads">
 <div class="grid2">
@@ -357,9 +357,7 @@ textarea{min-height:75px;resize:vertical}
 <div class="card"><h2>🔐 Security</h2>
 <label>New Admin Password</label><input id="newPass" type="password" placeholder="Min 4 char">
 <button class="btn btn-block" onclick="changePass()">Change Password</button>
-<label style="margin-top:16px">Token Hide / Show</label>
-<button class="btn btn-block btn2" onclick="toggleTokenView()">👁️ Token দেখো / লুকাও</button>
-<button class="btn btn-block btn-red" style="margin-top:8px" onclick="logout()">🚪 Logout</button></div>
+<button class="btn btn-block btn-red" style="margin-top:12px" onclick="logout()">🚪 Logout</button></div>
 <div class="card"><h2>💾 Backup & Reset</h2>
 <button class="btn btn-block btn2" onclick="exportData()">⬇ Export Backup (JSON)</button>
 <button class="btn btn-block btn2" style="margin-top:8px" onclick="document.getElementById('importFile').click()">⬆ Import Backup</button>
@@ -395,7 +393,7 @@ function showTab(id,btn){
   const tab=document.getElementById('tab-'+id); if(tab) tab.classList.add('active');
   if(btn) btn.classList.add('active');
   document.querySelector(`.nav-btn[data-tab="${id}"]`)?.classList.add('active');
-  const titles={dashboard:'Worker Config Live Sync • সব আপডেট সাথে সাথে মেইন সাইটে যাবে',general:'Site Info / Search / Modes',appearance:'Theme / Logo / Background',home:'Home Sections ON/OFF',playlist:'Playlist Add / Edit',match:'Match Add / Edit / Live',player:'Player Settings & Quality',notice:'Notice & Popup',noti:'Notification পাঠাও',reports:'User Reports',featured:'Featured Live',ads:'Ads & SEO',github:'Cloudflare Worker Connection',settings:'Security / Backup'};
+  const titles={dashboard:'Worker Config Live Sync • সব আপডেট সাথে সাথে app.js ও মেইন সাইটে যাবে',general:'Site Info / Search / Modes',appearance:'Theme / Logo / Background',home:'Home Sections ON/OFF',playlist:'Playlist Add / Edit',match:'Match Add / Edit / Live',player:'Player Settings & Quality',notice:'Notice & Popup',noti:'Notification পাঠাও',reports:'User Reports',featured:'Featured Live',ads:'Ads & SEO',github:'Cloudflare Worker Connection',settings:'Security / Backup'};
   document.getElementById('topSub').textContent=titles[id]||'';
   toggleSidebar(false); window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -484,7 +482,7 @@ async function publishAll(msg){
     const resData=await wr.json().catch(()=>({}));
     if(!wr.ok || resData.ok===false) throw new Error(resData.error||('Worker Save Failed '+wr.status));
     bar.style.display='none';
-    toast('✅ Published! মেইন সাইটে আপডেট হয়ে গেছে');
+    toast('✅ Published! app.js ও মেইন সাইটে আপডেট হয়ে গেছে');
   }catch(e){
     bar.style.display='none';
     toast('❌ '+e.message);
@@ -845,17 +843,7 @@ const TEAM_LOGOS={
   'switzerland':'https://flagcdn.com/w320/ch.png','turkey':'https://flagcdn.com/w320/tr.png',
   'egypt':'https://flagcdn.com/w320/eg.png','nigeria':'https://flagcdn.com/w320/ng.png',
   'senegal':'https://flagcdn.com/w320/sn.png','saudi':'https://flagcdn.com/w320/sa.png',
-  'saudi arabia':'https://flagcdn.com/w320/sa.png','iran':'https://flagcdn.com/w320/ir.png',
-  'csk':'https://upload.wikimedia.org/wikipedia/en/2/2b/Chennai_Super_Kings_Logo.svg',
-  'mi':'https://upload.wikimedia.org/wikipedia/en/c/cd/Mumbai_Indians_Logo.svg',
-  'rcb':'https://upload.wikimedia.org/wikipedia/en/9/9b/Royal_Challengers_Bengaluru_Logo.png',
-  'kkr':'https://upload.wikimedia.org/wikipedia/en/4/4c/Kolkata_Knight_Riders_Logo.svg',
-  'srh':'https://upload.wikimedia.org/wikipedia/en/8/81/Sunrisers_Hyderabad.svg',
-  'dc':'https://upload.wikimedia.org/wikipedia/en/9/92/Delhi_Capitals.svg',
-  'rr':'https://upload.wikimedia.org/wikipedia/en/8/84/Rajasthan_Royals_Logo.png',
-  'pbks':'https://upload.wikimedia.org/wikipedia/en/d/d4/Punjab_Kings_Logo.svg',
-  'lsg':'https://upload.wikimedia.org/wikipedia/en/a/aa/Lucknow_Super_Giants_Logo.svg',
-  'gt':'https://upload.wikimedia.org/wikipedia/en/0/09/Gujarat_Titans_Logo.svg'
+  'saudi arabia':'https://flagcdn.com/w320/sa.png','iran':'https://flagcdn.com/w320/ir.png'
 };
 const VENUES={
   'mirpur':'Sher-e-Bangla National Stadium, Mirpur',
