@@ -782,7 +782,7 @@ async function loadCloudConfig(force=false){
   _cloudPromise=(async()=>{
     try{
       const sep=CONFIG_URL.includes('?')?'&':'?';
-      const r=await fetchWithTimeout(CONFIG_URL+sep+'t='+Date.now(),12000);
+      const r=await fetchWithTimeout(CONFIG_URL+sep+'t='+Date.now(),5000);
       const cloud=await r.json();
       if(!cloud||typeof cloud!=='object'||Array.isArray(cloud))throw new Error('Invalid Worker Config');
       if(Array.isArray(cloud.playlists)) CFG.playlists=cloud.playlists.filter(p=>p&&typeof p.url==='string'&&p.url.trim());
@@ -805,6 +805,7 @@ async function loadCloudConfig(force=false){
       _cloudLoaded=true;
       return true;
     }catch(e){
+      _cloudLoaded=true;
       return false;
     }finally{
       _cloudPromise=null;
@@ -1561,7 +1562,8 @@ async function loadOne(p){
   try{const proxy=(CFG.proxyUrl||PROXY_BASE_FALLBACK)+encodeURIComponent(playlistUrl);return await tf(proxy)}catch(e){return[]}
 }
 function parse(t){
-  const lines=t.split(/?
+  const lines=t.split(/
+?
 /);const out=[];let ch=null;
   for(const line of lines){
     const x=line.trim();
@@ -1585,8 +1587,15 @@ function parse(t){
 async function loadAll(){
   if(window._rsliveLoadAllPromise) return window._rsliveLoadAllPromise;
   window._rsliveLoadAllPromise=(async()=>{
-    isPlaylistLoading=true; renderGrid();
-    setTimeout(()=>{ if(isPlaylistLoading){ isPlaylistLoading=false; renderGrid(); } }, 8000);
+    isPlaylistLoading=true;
+    renderGrid();
+    const safetyTimer=setTimeout(()=>{
+      if(isPlaylistLoading){
+        isPlaylistLoading=false;
+        renderGrid();
+      }
+    },4000);
+
     try{
       await loadCloudConfig();
       applyCloudUI();
@@ -1595,24 +1604,47 @@ async function loadAll(){
       const custom=getCustomPl();
       const combined=[...base,...custom];
       const seen=new Set();
-      CFG.playlists=combined.filter(p=>{const u=String(p?.url||'').trim();if(!u||seen.has(u)) return false; seen.add(u); return true;});
+      CFG.playlists=combined.filter(p=>{
+        const u=String(p?.url||'').trim();
+        if(!u||seen.has(u)) return false;
+        seen.add(u);
+        return true;
+      });
       try{localStorage.setItem('rslive_config',JSON.stringify(CFG))}catch(e){}
-      if(!CFG.playlists.length){ isPlaylistLoading=false; renderGrid(); return; }
-      CFG.playlists.forEach(p=>{
+
+      if(!CFG.playlists.length){
+        clearTimeout(safetyTimer);
+        isPlaylistLoading=false;
+        renderGrid();
+        return;
+      }
+
+      await Promise.allSettled(CFG.playlists.map(p=>
         loadOne(p).then(list=>{
           for(const ch of list){
             ch.source=p.name||'TV';
             if(isGenericGroup(ch.group) && p.cat) ch.group=p.cat;
             const ex=all.find(y=>y.url===ch.url);
             if(!ex) all.push(ch);
-            else{ if(isGenericGroup(ex.group)&&!isGenericGroup(ch.group)) ex.group=ch.group; if(!ex.logo&&ch.logo) ex.logo=ch.logo; }
+            else{
+              if(isGenericGroup(ex.group)&&!isGenericGroup(ch.group)) ex.group=ch.group;
+              if(!ex.logo&&ch.logo) ex.logo=ch.logo;
+            }
           }
           _catCache=null;
           isPlaylistLoading=false;
-          renderGrid(); renderMatches(false);
-        }).catch(()=>{ isPlaylistLoading=false; renderGrid(); });
-      });
-    }catch(e){ isPlaylistLoading=false; renderGrid(); }
+          renderGrid();
+          renderMatches(false);
+        })
+      ));
+    }catch(e){
+      console.error(e);
+    }finally{
+      clearTimeout(safetyTimer);
+      isPlaylistLoading=false;
+      renderGrid();
+      renderMatches(false);
+    }
   })();
   return window._rsliveLoadAllPromise;
 }
