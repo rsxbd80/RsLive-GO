@@ -1,5 +1,5 @@
 (function(){try{if(!document.getElementById('rsliveDisplayFont')){var l=document.createElement('link');l.id='rsliveDisplayFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';document.head.appendChild(l);}}catch(e){}})();
-/* Rs Live Go v107 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
+/* Rs Live Tv v107 - Full Admin Sync + Worker Config + Dark Red/Green Text Event Buttons + Fixed Team Logos */
 (function(){
   try{
     if(window.top!==window.self){document.documentElement.innerHTML='';location.replace("about:blank");return;}
@@ -100,94 +100,111 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
   z-index:2;
 }
 
-/* LIVE & UPCOMING SUB-PAGES BAR UNDER HEADER - REFINED DARK MODE */
+/* LIVE & UPCOMING + SPORT FILTERS SEGMENTED PILL BAR - DARK GLASS STYLE */
 #subPageBar{
   display:none;
-  background:linear-gradient(180deg,rgba(12,16,22,.98),rgba(9,12,16,.98));
-  border-bottom:1px solid #1A222E;
-  padding:8px 12px;
-  gap:8px;
-  align-items:center;
+  background:rgba(9,12,16,.98);
+  border-bottom:1px solid #161C24;
+  padding:8px 12px 10px;
 }
-#subPageBar.show{display:grid;grid-template-columns:1fr 1fr}
-.subpage-btn{
-  position:relative;
-  overflow:hidden;
-  height:38px;
-  border-radius:12px;
-  border:1px solid #222B38;
-  background:linear-gradient(165deg,#141A23 0%,#0E131A 100%);
-  color:#9AA6B8;
-  font-size:12px;
-  font-weight:700;
+#subPageBar.show{display:block}
+.filter-segmented-shell{
   display:flex;
   align-items:center;
-  justify-content:center;
-  gap:7px;
-  cursor:pointer;
-  letter-spacing:.2px;
-}
-.subpage-btn:active{transform:scale(.98)}
-.subpage-btn .sp-dot{width:6.5px;height:6.5px;border-radius:999px;flex-shrink:0}
-.subpage-btn .sp-cnt{
-  font-size:10.5px;
-  font-weight:800;
-  padding:2px 7.5px;
+  gap:6px;
+  padding:5px;
   border-radius:999px;
-  background:#171E28;
-  color:#9AA6B8;
-  border:1px solid #253040;
-}
-.subpage-btn[data-page="live"] .sp-dot{background:#E05252}
-.subpage-btn.active[data-page="live"]{
-  background:linear-gradient(165deg,#1C1518 0%,#12161E 100%);
-  border-color:rgba(248,113,113,.42);
-  color:#FFFFFF;
-}
-.subpage-btn.active[data-page="live"] .sp-dot{
-  background:#FF5A5F;
-  animation:liveDotPulse 1.5s infinite;
-}
-.subpage-btn.active[data-page="live"] .sp-cnt{
-  background:rgba(239,68,68,.18);
-  color:#FCA5A5;
-  border-color:rgba(248,113,113,.34);
-}
-.subpage-btn[data-page="upcoming"] .sp-dot{background:#34B384}
-.subpage-btn.active[data-page="upcoming"]{
-  background:linear-gradient(165deg,#121D1A 0%,#11161E 100%);
-  border-color:rgba(52,211,153,.38);
-  color:#FFFFFF;
-}
-.subpage-btn.active[data-page="upcoming"] .sp-dot{background:#34D399}
-.subpage-btn.active[data-page="upcoming"] .sp-cnt{
-  background:rgba(16,185,129,.16);
-  color:#6EE7B7;
-  border-color:rgba(52,211,153,.32);
-}
-
-/* DYNAMIC SPORT FILTER BAR - REFINED DARK MODE */
-#sportFilterBar{
-  display:flex;
-  align-items:center;
-  gap:7px;
+  background:linear-gradient(180deg,#12161E 0%,#0D1017 100%);
+  border:1px solid #222936;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 6px 18px rgba(0,0,0,.35);
   overflow-x:auto;
-  padding:2px 2px 10px;
   scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
 }
-#sportFilterBar::-webkit-scrollbar{display:none}
+.filter-segmented-shell::-webkit-scrollbar{display:none}
+.subpage-btn{
+  position:relative;
+  overflow:hidden;
+  height:34px;
+  padding:0 13px;
+  border-radius:999px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#A8B2C1;
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  cursor:pointer;
+  white-space:nowrap;
+  flex-shrink:0;
+  letter-spacing:.15px;
+}
+.subpage-btn:active{transform:scale(.97)}
+.subpage-btn .sp-dot{width:6px;height:6px;border-radius:999px;flex-shrink:0}
+.subpage-btn .sp-cnt{
+  font-size:10px;
+  font-weight:800;
+  padding:1.5px 6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  color:#94A3B8;
+}
+.subpage-btn[data-page="live"] .sp-dot{background:#EF4444}
+.subpage-btn.active[data-page="live"]{
+  background:linear-gradient(135deg,#DC2626 0%,#B91C1C 100%);
+  border-color:rgba(248,113,113,.5);
+  color:#FFFFFF;
+  box-shadow:0 4px 14px rgba(220,38,38,.36),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.subpage-btn.active[data-page="live"] .sp-dot{
+  background:#FFFFFF;
+  animation:liveDotPulse 1.5s infinite;
+}
+.subpage-btn.active[data-page="live"] .sp-cnt{
+  background:rgba(0,0,0,.28);
+  color:#FFFFFF;
+}
+.subpage-btn[data-page="upcoming"] .sp-dot{background:#10B981}
+.subpage-btn.active[data-page="upcoming"]{
+  background:linear-gradient(135deg,#059669 0%,#047857 100%);
+  border-color:rgba(52,211,153,.45);
+  color:#FFFFFF;
+  box-shadow:0 4px 14px rgba(5,150,105,.32),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.subpage-btn.active[data-page="upcoming"] .sp-dot{background:#FFFFFF}
+.subpage-btn.active[data-page="upcoming"] .sp-cnt{
+  background:rgba(0,0,0,.26);
+  color:#FFFFFF;
+}
+.filter-seg-divider{
+  width:1px;
+  height:18px;
+  background:#242C3A;
+  flex-shrink:0;
+  margin:0 1px;
+}
+
+/* INLINE SPORT FILTER PILLS INSIDE SEGMENTED BAR */
+#sportFilterBar{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  flex-shrink:0;
+}
 .sport-pill{
   display:inline-flex;
   align-items:center;
   gap:5px;
-  height:31px;
+  height:34px;
   padding:0 12px;
   border-radius:999px;
-  border:1px solid #222B38;
-  background:linear-gradient(165deg,#141A23 0%,#0E131B 100%);
-  color:#9AA6B8;
-  font-size:11.5px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#A8B2C1;
+  font-size:12px;
   font-weight:700;
   cursor:pointer;
   white-space:nowrap;
@@ -198,21 +215,20 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
 .sport-pill .sp-pill-cnt{
   font-size:10px;
   font-weight:800;
-  padding:1px 6px;
+  padding:1.5px 6px;
   border-radius:999px;
-  background:#18202C;
+  background:rgba(255,255,255,.06);
   color:#8FA0B5;
-  border:1px solid #253041;
 }
 .sport-pill.active{
-  background:linear-gradient(165deg,#1E2736 0%,#151C27 100%);
-  border-color:#3B4C66;
+  background:linear-gradient(180deg,#232A37 0%,#1A202B 100%);
+  border-color:#343F52;
   color:#FFFFFF;
+  box-shadow:0 2px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
 }
 .sport-pill.active .sp-pill-cnt{
-  background:rgba(255,122,0,.16);
+  background:rgba(255,122,0,.2);
   color:#FFB36B;
-  border-color:rgba(255,122,0,.35);
 }
 
 /* SEARCH BAR */
@@ -499,20 +515,7 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
 }
 
 /* SIGNATURE POLISH: EVENTS, HOME, CATEGORIES & FUTURE-READY DEPTH */
-.subpage-btn{
-  position:relative;
-  overflow:hidden;
-}
-.subpage-btn.active[data-page="live"]{
-  background:linear-gradient(180deg,#1A1517 0%,#12151C 100%);
-  border-color:rgba(248,113,113,.38);
-  color:#FFFFFF;
-}
-.subpage-btn.active[data-page="upcoming"]{
-  background:linear-gradient(180deg,#121C19 0%,#11161D 100%);
-  border-color:rgba(52,211,153,.36);
-  color:#FFFFFF;
-}
+
 .match-card{
   position:relative;
   background:linear-gradient(170deg,#161D27 0%,#10151D 55%,#0C1016 100%);
@@ -654,15 +657,18 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
 <div id="searchCountBar"><span id="searchCount"></span></div>
 <div id="noticeBar"></div>
 <div class="sticky">
-  <header><div class="header-top"><div class="logo" id="logoTap"><img id="headerLogoImg" src="" alt=""><div class="logo-text"><div class="name" id="siteTitleEl">RS <i>LIVE</i> GO</div><div class="tag" id="taglineEl">LIVE TV • BANGLADESH</div></div></div><div class="top-actions"><button class="icon-btn" id="searchBtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><button class="icon-btn" id="viewBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><button class="icon-btn" id="headerBellBtn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notifBadge">0</span></button><button class="icon-btn" id="settingsBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l-.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h0a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51h0a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v0a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button></div></div></header>
+  <header><div class="header-top"><div class="logo" id="logoTap"><img id="headerLogoImg" src="" alt=""><div class="logo-text"><div class="name" id="siteTitleEl">RS <i>LIVE</i> TV</div><div class="tag" id="taglineEl">LIVE TV • BANGLADESH</div></div></div><div class="top-actions"><button class="icon-btn" id="searchBtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><button class="icon-btn" id="viewBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><button class="icon-btn" id="headerBellBtn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notifBadge">0</span></button><button class="icon-btn" id="settingsBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l-.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h0a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51h0a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v0a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button></div></div></header>
   <div id="subPageBar">
-    <button class="subpage-btn active" id="subPageLive" data-page="live" onclick="switchMatchSubPage('live')"><span class="sp-dot"></span><span>Live</span><span class="sp-cnt" id="livePageCount">0</span></button>
-    <button class="subpage-btn" id="subPageUpcoming" data-page="upcoming" onclick="switchMatchSubPage('upcoming')"><span class="sp-dot"></span><span>Upcoming</span><span class="sp-cnt" id="upcomingPageCount">0</span></button>
+    <div class="filter-segmented-shell">
+      <button class="subpage-btn active" id="subPageLive" data-page="live" onclick="switchMatchSubPage('live')"><span class="sp-dot"></span><span>Live</span><span class="sp-cnt" id="livePageCount">0</span></button>
+      <button class="subpage-btn" id="subPageUpcoming" data-page="upcoming" onclick="switchMatchSubPage('upcoming')"><span class="sp-dot"></span><span>Upcoming</span><span class="sp-cnt" id="upcomingPageCount">0</span></button>
+      <span class="filter-seg-divider"></span>
+      <div id="sportFilterBar"></div>
+    </div>
   </div>
 </div>
 <div class="desktop-wrap"><div id="cats"></div><div id="mainCol"><div id="scrollArea"><div id="heroBanner"><b id="heroTitleEl"></b><span id="heroSubEl"></span></div><section id="matchesSection">
   <div class="matches-head"><strong id="matchesHeadingTitle">LIVE MATCHES</strong><span id="matchesCount"></span></div>
-  <div id="sportFilterBar"></div>
   <div id="matchesGrid"></div>
 </section><div id="homeEmpty"><b>No Live / Upcoming Match Right Now</b><span>Showing all channels below</span><br><button onclick="switchTab('home')">All TV</button></div><div id="featured"><div style="font-size:11px;color:#fff;font-weight:800">FEATURED LIVE</div><b id="featName"></b><br><span style="font-size:11px;color:#C8CBD6">Watch Now →</span></div><div id="grid"></div><div id="adsBanner" onclick="if(window._adLink) window.open(window._adLink,'_blank')"><img id="adsImg" src=""><small>ADVERTISEMENT</small></div><div id="loadMoreWrap"><button id="loadMoreBtn" onclick="loadMore()">Load More ↓</button></div><div id="siteFooter"></div></div></div></div>
 <div id="toast"></div>
@@ -689,15 +695,15 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
 <div class="set-row" id="whatsappRow" style="display:none"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div><span>WhatsApp</span></div>
 <div class="set-row" id="aboutRow"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="1" fill="#fff" stroke="none"/></svg></div><span>About</span><span class="arrow">›</span></div>
 </div></div>
-<div id="aboutOverlay"><div class="about-head"><button class="set-back" id="aboutBackBtn"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>About</h2></div><div class="about-body"><div class="about-logo"><img id="aboutLogoImg" src="https://i.postimg.cc/8zt8qftS/rslivego.png" alt="Rs Live Go Logo" onerror="this.onerror=null;this.src='https://i.postimg.cc/hvk9Sqqf/rsgo.png';"></div><h1 id="aboutSiteName">RS <i>LIVE</i> GO</h1><div class="ver">Version 2.3</div><div class="about-info"><b>Developed By : Rs Live Team</b><span id="aboutCustomText">App : Rs Live Go</span><span>Dhaka, Bangladesh</span></div><div class="about-thanks"><b>Thanks for using Rs Live Go.</b><p>Join Telegram for updates & support.</p></div><button class="about-btn" id="aboutTeleBtn">Join our Telegram</button><button class="about-btn" id="aboutShareBtn">Share this app</button><div class="about-copy" id="aboutCopyText">© 2026 Rs Live Go. All rights reserved.</div></div></div>
+<div id="aboutOverlay"><div class="about-head"><button class="set-back" id="aboutBackBtn"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>About</h2></div><div class="about-body"><div class="about-logo"><img id="aboutLogoImg" src="https://i.postimg.cc/d10VB4YX/rs-live-tv-logo-cropped-90-512.png" alt="Rs Live Tv Logo" onerror="this.onerror=null;this.src='https://i.postimg.cc/d10VB4YX/rs-live-tv-logo-cropped-90-512.png';"></div><h1 id="aboutSiteName">RS <i>LIVE</i> TV</h1><div class="ver">Version 2.3</div><div class="about-info"><b>Developed By : Rs Live Team</b><span id="aboutCustomText">App : Rs Live Tv</span><span>Dhaka, Bangladesh</span></div><div class="about-thanks"><b>Thanks for using Rs Live Tv.</b><p>Join Telegram for updates & support.</p></div><button class="about-btn" id="aboutTeleBtn">Join our Telegram</button><button class="about-btn" id="aboutShareBtn">Share this app</button><div class="about-copy" id="aboutCopyText">© 2026 Rs Live Tv. All rights reserved.</div></div></div>
 <a class="tele" id="teleBtn" href="https://t.me/RsLiveGo" target="_blank" rel="noopener"></a>
 <nav id="bottomNav"><button class="bnav active" id="navEvents" onclick="switchTab('events')"><span class="b-ico"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M8 6H5a3 3 0 003 5M16 6h3a3 3 0 01-3 5"/><path d="M12 13v4M8 20h8M10 17h4"/></svg></span><span class="b-txt">Events</span></button><button class="bnav" id="navHome" onclick="switchTab('home')"><span class="b-ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="b-txt">Home</span></button><button class="bnav" id="navCategory" onclick="switchTab('category')"><span class="b-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="b-txt">Categories</span></button></nav>
 `;
-const ABOUT_LOGO_URL='https://i.postimg.cc/8zt8qftS/rslivego.png';
+const ABOUT_LOGO_URL='https://i.postimg.cc/d10VB4YX/rs-live-tv-logo-cropped-90-512.png';
 const ADMIN_PANEL_URL='https://rsgoadmin.bestiptv-pro.workers.dev/';
 const SITE_URL='https://rslivego.pages.dev';
 const DEFAULT={
-  siteName:'RS LIVE GO',
+  siteName:'RS LIVE TV',
   tagline:'LIVE TV • BANGLADESH',
   telegram:'https://t.me/RsLiveGo',
   whatsapp:'',
@@ -739,13 +745,13 @@ const DEFAULT={
   popupTitle:'Telegram এ জয়েন করো',
   popupBtn:'Join Now →',
   waterMark:true,
-  waterText:'RS LIVE GO',
+  waterText:'RS LIVE TV',
   seoTitle:'',
   seoDesc:'',
   seoKey:'',
   gaId:'G-WFG156QL5T'
 };
-const DEFAULT_CAT_LOGO='https://i.postimg.cc/hvk9Sqqf/rsgo.png';
+const DEFAULT_CAT_LOGO='https://i.postimg.cc/d10VB4YX/rs-live-tv-logo-cropped-90-512.png';
 const PROXY_BASE_FALLBACK='https://api.allorigins.win/raw?url=';
 const WORKER_BASE='https://rslive.bestiptv-pro.workers.dev/';
 const CONFIG_URL=WORKER_BASE;
@@ -818,7 +824,7 @@ function applyTheme(){
 }
 
 function renderSiteBrand(name){
-  const raw=(name||'RS LIVE GO').trim();
+  const raw=(name||'RS LIVE TV').trim();
   const titleEl=document.getElementById('siteTitleEl');
   const aboutTitleEl=document.getElementById('aboutSiteName');
   const parts=raw.split(/\s+/);
@@ -1291,7 +1297,7 @@ function openMatch(m,idx){
   let s0 = (Array.isArray(m.streams) && m.streams[0]) ? m.streams[0] : {};
   let drmObj = { drm: s0.drm || m.drm || '', license: s0.license || m.license || '', keyId: s0.keyId || s0.kid || m.keyId || m.kid || '', key: s0.key || s0.k || m.key || m.k || '', token: s0.token || m.token || '', headers: s0.headers || m.headers || '' };
   if(drmObj.keyId && drmObj.keyId.includes(':') && !drmObj.key){ let parts=drmObj.keyId.split(':'); drmObj.keyId=parts[0]; drmObj.key=parts[1]; }
-  const p=new URLSearchParams({url:m.url,name:m.name,src:'Live Sports',group:m.matchType||m.category||'Sports',serial:String((idx||0)+1),fs:CFG.fullBtn===false?'0':'1',autoplay:CFG.autoPlay===false?'0':'1',quality:String(CFG.quality||'auto'),water:CFG.waterMark===false?'0':'1',waterText:CFG.waterText||'RS LIVE GO'});
+  const p=new URLSearchParams({url:m.url,name:m.name,src:'Live Sports',group:m.matchType||m.category||'Sports',serial:String((idx||0)+1),fs:CFG.fullBtn===false?'0':'1',autoplay:CFG.autoPlay===false?'0':'1',quality:String(CFG.quality||'auto'),water:CFG.waterMark===false?'0':'1',waterText:CFG.waterText||'RS LIVE TV'});
   if(drmObj.drm) p.set('drm',drmObj.drm);
   if(drmObj.license) p.set('license',drmObj.license);
   if(drmObj.keyId) p.set('keyId',drmObj.keyId);
@@ -1304,7 +1310,7 @@ function openCh(u,n,s,g,serial){
   if(!u){showToast('Stream link not available');return;}
   const ch=all.find(x=>x.url===u)||{};
   saveRecent({url:u,name:n,logo:ch.logo||'',source:s,group:g});
-  const params=new URLSearchParams({url:u,name:n,src:s,group:g,serial:String(serial||1),fs:CFG.fullBtn===false?'0':'1',autoplay:CFG.autoPlay===false?'0':'1',quality:String(CFG.quality||'auto'),water:CFG.waterMark===false?'0':'1',waterText:CFG.waterText||'RS LIVE GO'});
+  const params=new URLSearchParams({url:u,name:n,src:s,group:g,serial:String(serial||1),fs:CFG.fullBtn===false?'0':'1',autoplay:CFG.autoPlay===false?'0':'1',quality:String(CFG.quality||'auto'),water:CFG.waterMark===false?'0':'1',waterText:CFG.waterText||'RS LIVE TV'});
   if(ch.drm)params.set('drm',ch.drm);
   if(ch.license)params.set('license',ch.license);
   if(ch.keyId)params.set('keyId',ch.keyId);
@@ -1384,7 +1390,7 @@ function renderSportFilterBar(sourceList){
     });
     return btn;
   };
-  bar.appendChild(makePill('all', '', 'All Sports', list.length));
+  bar.appendChild(makePill('all', '', 'All', list.length));
   sports.forEach(s => bar.appendChild(makePill(s.key, s.ico, s.label, s.count)));
 }
 
@@ -1555,7 +1561,8 @@ async function loadOne(p){
   try{const proxy=(CFG.proxyUrl||PROXY_BASE_FALLBACK)+encodeURIComponent(playlistUrl);return await tf(proxy)}catch(e){return[]}
 }
 function parse(t){
-  const lines=t.split(/\r?\n/);const out=[];let ch=null;
+  const lines=t.split(/?
+/);const out=[];let ch=null;
   for(const line of lines){
     const x=line.trim();
     if(x.startsWith('#EXTINF')){
@@ -1744,7 +1751,7 @@ function updateInstallBtnVisibility(){const b=document.getElementById('settingsI
 function renderNotis(){
   const list=document.getElementById('notifList');const badge=document.getElementById('notifBadge');const bellBtn=document.getElementById('headerBellBtn');
   let notis=Array.isArray(window._cloudNotis)?window._cloudNotis:[];
-  if(!notis.length){notis=[{title:'Welcome to Rs Live Go',body:'Live TV, Sports & Events - সব এক জায়গায়।',time:''}]}
+  if(!notis.length){notis=[{title:'Welcome to Rs Live Tv',body:'Live TV, Sports & Events - সব এক জায়গায়।',time:''}]}
   if(list){
     list.innerHTML='';
     notis.slice().reverse().forEach(n=>{
@@ -1828,168 +1835,80 @@ function initApp(){
     };
     const aboutBack=document.getElementById('aboutBackBtn');if(aboutBack)aboutBack.onclick=closeAboutOverlay;
     const aboutTele=document.getElementById('aboutTeleBtn');if(aboutTele)aboutTele.onclick=()=>window.open(CFG.telegram||'https://t.me/RsLiveGo','_blank');
-    const aboutShare=document.getElementById('aboutShareBtn');if(aboutShare)aboutShare.onclick=()=>{if(navigator.share)navigator.share({title:CFG.siteName||'Rs Live Go',url:SITE_URL});else{try{navigator.clipboard.writeText(SITE_URL);showToast('Link Copied')}catch(e){showToast(SITE_URL)}}};
+    const aboutShare=document.getElementById('aboutShareBtn');if(aboutShare)aboutShare.onclick=()=>{if(navigator.share)navigator.share({title:CFG.siteName||'Rs Live Tv',url:SITE_URL});else{navigator.clipboard?.writeText(SITE_URL);showToast('Link Copied');}};
+    const instBtn=document.getElementById('settingsInstallBtn');if(instBtn)instBtn.onclick=()=>{if(window._deferredPrompt){window._deferredPrompt.prompt();window._deferredPrompt.userChoice.then(()=>{window._deferredPrompt=null;updateInstallBtnVisibility();});}else{showToast('Browser menu থেকে Add to Home Screen করো');}};
     const closeNotifOverlay=()=>{
       document.getElementById('notifOverlay').classList.remove('open');
       unregisterBackHandler('notif');
     };
-    const bell=document.getElementById('headerBellBtn');if(bell)bell.onclick=()=>{
-      document.getElementById('notifOverlay').classList.add('open');
-      renderNotis();
-      registerBackHandler('notif',closeNotifOverlay);
-    };
+    const bellBtn=document.getElementById('headerBellBtn');if(bellBtn)bellBtn.onclick=()=>{renderNotis();document.getElementById('notifOverlay').classList.add('open');registerBackHandler('notif',closeNotifOverlay);};
+    const notifOverlay=document.getElementById('notifOverlay');if(notifOverlay)notifOverlay.onclick=e=>{if(e.target===notifOverlay)closeNotifOverlay();};
+    const notifClose=document.getElementById('notifCloseBtn');if(notifClose)notifClose.onclick=closeNotifOverlay;
+    const adminRow=document.getElementById('adminPanelRow');
     const closeAdminOverlay=()=>{
+      document.getElementById('adminOverlay').classList.remove('open');
       unregisterBackHandler('admin');
-      const overlay=document.getElementById('adminOverlay');
-      const frame=document.getElementById('adminFrame');
-      if(overlay) overlay.classList.remove('open');
-      if(frame) frame.src='about:blank';
       _cloudLoaded=false;
       window._rsliveLoadAllPromise=null;
       loadAll();
     };
-    const adminRow=document.getElementById('adminPanelRow');
-    if(adminRow) adminRow.onclick=()=>{
+    if(adminRow)adminRow.onclick=()=>{
       document.getElementById('settingsOverlay').classList.remove('open');
       unregisterBackHandler('settings');
-      const overlay=document.getElementById('adminOverlay');
-      const frame=document.getElementById('adminFrame');
-      if(frame) frame.src=ADMIN_PANEL_URL;
-      if(overlay) overlay.classList.add('open');
+      const af=document.getElementById('adminFrame');
+      if(af)af.src=ADMIN_PANEL_URL;
+      document.getElementById('adminOverlay').classList.add('open');
       registerBackHandler('admin',closeAdminOverlay);
     };
     const adminClose=document.getElementById('adminCloseBtn');
-    if(adminClose) adminClose.onclick=closeAdminOverlay;
-    const triggerNativeInstall=async()=>{
-      if(!window._deferredPrompt) return false;
-      try{
-        const promptEvt=window._deferredPrompt;
-        window._deferredPrompt=null;
-        await promptEvt.prompt();
-        const choice=await promptEvt.userChoice;
-        if(choice&&choice.outcome==='accepted'){
-          showToast('Rs Live Go ইনস্টল হচ্ছে...');
-          updateInstallBtnVisibility();
-        }else{
-          showToast('ইনস্টল বাতিল করা হয়েছে');
-        }
-        return true;
-      }catch(e){
-        return false;
-      }
-    };
-    const settingsInstall=document.getElementById('settingsInstallBtn');
-    if(settingsInstall) settingsInstall.onclick=async()=>{
-      if(isAppInstalled()){
-        showToast('অ্যাপটি ইতিমধ্যে ইনস্টল করা আছে');
+    if(adminClose)adminClose.onclick=closeAdminOverlay;
+
+    window.addEventListener('popstate',()=>{
+      if(_handlingPopState) return;
+      if(_backNavStack.length>0){
+        const top=_backNavStack.pop();
+        _handlingPopState=true;
+        try{ if(top && typeof top.closeFn==='function') top.closeFn(); }catch(e){}
+        setTimeout(()=>{ _handlingPopState=false; }, 30);
         return;
       }
-      document.getElementById('settingsOverlay').classList.remove('open');
-      unregisterBackHandler('settings');
-      const triggered=await triggerNativeInstall();
-      if(!triggered){
-        showToast('ব্রাউজারের ⋮ মেনু থেকে Add to Home Screen চাপুন');
+      if(currentTab!=='events' && eventsMode){
+        switchTab('events');
       }
-    };
+    });
+
+    applyCloudUI();
+    switchTab(currentTab);
+    loadAll();
+    setInterval(()=>{
+      if(!document.hidden && currentTab==='events' && !isSearchOpen()){
+        if(matchSubPage==='upcoming') updateMatchCountdownsOnly();
+        else renderMatches(false);
+      }
+    },1000);
+    setInterval(()=>{ if(!document.hidden && currentTab==='events'){ loadMatches(true); } },30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){_cloudLoaded=false;window._rsliveLoadAllPromise=null;loadAll();}});
   }catch(e){}
 }
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initApp);else initApp();
 
-try{
-  applyView();applyCloudUI();initApp();
-  if(currentTab !== 'events'){
-    switchTab(currentTab);
-  }else{
-    const gridEl=document.getElementById('grid');
-    if(gridEl) gridEl.style.display='none';
-    syncSubPageBar();
-  }
-  window.addEventListener('load',()=>{applyCloudUI()});
-  window.addEventListener('storage',(e)=>{
-    if(e.key==='rslive_config' && e.newValue){
-      try{
-        const nc=JSON.parse(e.newValue);
-        Object.assign(CFG,nc);
-        if(Array.isArray(nc.matches)) window._cloudMatches=nc.matches;
-        if(Array.isArray(nc.notis)) window._cloudNotis=nc.notis;
-        applyCloudUI();
-        renderMatches(true);
-        renderGrid(true);
-      }catch(err){}
-    }
+/* Auto-Injected DRM Helper for Featured Live */
+window.openFeaturedWithDRM = function(CFG){
+  if(!CFG || !CFG.featUrl) return;
+  var p = new URLSearchParams({
+    url: CFG.featUrl,
+    name: CFG.featName || 'Featured Live',
+    src: 'Featured',
+    fs: CFG.fullBtn===false?'0':'1',
+    autoplay: CFG.autoPlay===false?'0':'1',
+    quality: String(CFG.quality||'auto'),
+    water: CFG.waterMark===false?'0':'1',
+    waterText: CFG.waterText||'RS LIVE TV'
   });
-  loadAll();
-  renderNotis();
-
-  try{ history.replaceState({ rsliveBase: true }, ''); }catch(e){}
-  window.addEventListener('popstate',()=>{
-    if(_handlingPopState) return;
-    _handlingPopState = true;
-    try{
-      if(document.getElementById('adminOverlay')?.classList.contains('open')){
-        const overlay=document.getElementById('adminOverlay');
-        const frame=document.getElementById('adminFrame');
-        if(overlay) overlay.classList.remove('open');
-        if(frame) frame.src='about:blank';
-        unregisterBackHandler('admin');
-        _cloudLoaded=false;window._rsliveLoadAllPromise=null;loadAll();
-        openSettings();
-        return;
-      }
-      if(document.getElementById('aboutOverlay')?.classList.contains('open')){
-        document.getElementById('aboutOverlay').classList.remove('open');
-        unregisterBackHandler('about');
-        openSettings();
-        return;
-      }
-      if(document.getElementById('telePopup')?.classList.contains('open')){
-        document.getElementById('telePopup').classList.remove('open');
-        unregisterBackHandler('tele');
-        return;
-      }
-      if(document.getElementById('notifOverlay')?.classList.contains('open')){
-        document.getElementById('notifOverlay').classList.remove('open');
-        unregisterBackHandler('notif');
-        return;
-      }
-      if(document.getElementById('settingsOverlay')?.classList.contains('open')){
-        document.getElementById('settingsOverlay').classList.remove('open');
-        unregisterBackHandler('settings');
-        return;
-      }
-      if(isSearchOpen()){
-        document.getElementById('searchOverlay').classList.remove('open');
-        document.body.classList.remove('search-open');
-        const si=document.getElementById('search');
-        if(si) si.value='';
-        document.getElementById('searchCountBar').style.display='none';
-        unregisterBackHandler('search');
-        syncSubPageBar();
-        renderGrid(true);
-        renderMatches(true);
-        return;
-      }
-      if(currentGroupFilter){
-        currentGroupFilter=null;
-        selectedPlaylistName='All';
-        categoryHomeMode=true;
-        currentTab='category';
-        unregisterBackHandler('cat_channels');
-        document.querySelectorAll('.bnav').forEach(b=>b.classList.remove('active'));
-        document.getElementById('navCategory')?.classList.add('active');
-        renderGrid(true);
-        const sa=document.getElementById('scrollArea');
-        if(sa)sa.scrollTop=0;
-        window.scrollTo({top:0});
-        return;
-      }
-      if(eventsMode && currentTab !== 'events'){
-        switchTab('events');
-        return;
-      }
-    }finally{
-      setTimeout(()=>{ _handlingPopState = false; }, 50);
-    }
-  });
-  setInterval(()=>loadMatches(true),60000);
-  setInterval(()=>renderMatches(false),1000);
-}catch(e){}
+  if(CFG.featDrm) p.set('drm', CFG.featDrm);
+  if(CFG.featLicense) p.set('license', CFG.featLicense);
+  if(CFG.featKeyId) p.set('keyId', CFG.featKeyId);
+  if(CFG.featKey) p.set('key', CFG.featKey);
+  if(CFG.featToken) p.set('token', CFG.featToken);
+  location.href = 'player.html?' + p.toString();
+};
