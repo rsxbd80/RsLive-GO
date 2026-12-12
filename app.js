@@ -149,78 +149,49 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
   background:#1A2029;
   box-shadow:inset 0 2px 5px rgba(0,0,0,.45);
 }
+.sport-icon-item .sport-circle{
+  border:1.5px solid rgba(255,255,255,.16);
+  box-shadow:0 0 0 2px rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.42),inset 0 2px 5px rgba(0,0,0,.35);
+}
 .sport-icon-item[data-sport="all"] .sport-circle{
-  background:radial-gradient(circle at 35% 28%, #1E2633 0%, #0E131A 100%);
-  border:1.5px solid rgba(255,255,255,.24);
-  box-shadow:0 0 0 3px rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);
+  background:radial-gradient(circle at 35% 30%, #1E2530 0%, #10141C 100%);
 }
 .sport-icon-item[data-sport="cricket"] .sport-circle{
-  background:radial-gradient(circle at 35% 28%, #1C2636 0%, #0F141D 100%);
-  border:1.5px solid rgba(255,255,255,.14);
-  box-shadow:0 0 0 2.5px rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.48);
-  color:#60A5FA;
+  background:radial-gradient(circle at 35% 30%, #3A475C 0%, #242D3B 100%);
 }
 .sport-icon-item[data-sport="football"] .sport-circle{
-  background:radial-gradient(circle at 35% 28%, #182B26 0%, #0D1714 100%);
-  border:1.5px solid rgba(255,255,255,.14);
-  box-shadow:0 0 0 2.5px rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.48);
-  color:#34D399;
+  background:radial-gradient(circle at 35% 30%, #63857B 0%, #456159 100%);
 }
 .sport-icon-item[data-sport="basketball"] .sport-circle{
-  background:radial-gradient(circle at 35% 28%, #2E1E14 0%, #17100B 100%);
-  border:1.5px solid rgba(255,255,255,.14);
-  box-shadow:0 0 0 2.5px rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.48);
-  color:#FB923C;
+  background:radial-gradient(circle at 35% 30%, #2C415E 0%, #1B293D 100%);
 }
 .sport-icon-item[data-sport="hockey"] .sport-circle{
-  background:radial-gradient(circle at 35% 28%, #1D2430 0%, #10141B 100%);
-  border:1.5px solid rgba(255,255,255,.14);
-  box-shadow:0 0 0 2.5px rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.48);
-  color:#38BDF8;
+  background:radial-gradient(circle at 35% 30%, #3F4754 0%, #282E38 100%);
 }
 .sport-icon-item[data-sport="tennis"] .sport-circle{
-  background:radial-gradient(circle at 35% 28%, #242B16 0%, #13170B 100%);
-  border:1.5px solid rgba(255,255,255,.14);
-  box-shadow:0 0 0 2.5px rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.48);
-  color:#A3E635;
+  background:radial-gradient(circle at 35% 30%, #1F5B73 0%, #133B4B 100%);
 }
 .sport-icon-item[data-sport="boxing"] .sport-circle{
-  background:radial-gradient(circle at 35% 28%, #2E181C 0%, #180C0E 100%);
-  border:1.5px solid rgba(255,255,255,.14);
-  box-shadow:0 0 0 2.5px rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.48);
-  color:#F87171;
+  background:radial-gradient(circle at 35% 30%, #A96C38 0%, #7C4B22 100%);
 }
 
 .sport-icon-item.active .sport-circle{
-  border:2px solid var(--accent);
-  box-shadow:0 0 0 3px rgba(255,122,0,.18),0 6px 16px rgba(0,0,0,.55);
-}
-.sport-icon-item[data-sport="all"].active .sport-circle{
-  border:2px solid var(--accent);
-  box-shadow:0 0 0 3px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.58);
+  border:1.5px solid rgba(255,255,255,.32);
+  box-shadow:0 0 0 2.5px rgba(255,255,255,.08),0 6px 14px rgba(0,0,0,.48);
 }
 .sport-circle-glyph{
-  width:24px;
-  height:24px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
+  font-size:23px;
   line-height:1;
-}
-.sport-circle-glyph svg{
-  width:22px;
-  height:22px;
-  display:block;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));
 }
 .sport-circle-glyph.wall-text{
-  width:auto;
-  height:auto;
   font-family:'Outfit','Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:12.5px;
+  font-size:13px;
   font-weight:900;
-  letter-spacing:.9px;
+  letter-spacing:.7px;
   color:#FFFFFF;
-  text-shadow:0 1px 4px rgba(0,0,0,.65);
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+  filter:none;
 }
 .sport-label{
   font-size:11.5px;
@@ -1401,17 +1372,16 @@ let currentSportFilter = 'all';
 let currentTimeFilter = 'all';
 
 function getSportCircleGlyph(key, ico){
-  const svgs = {
+  const map = {
     all: 'ALL',
-    cricket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="15.5" r="5" fill="currentColor" fill-opacity=".16"/><path d="M13.8 12.2l3.4 6.6"/><path d="M12.5 14.2l6 2.6"/><path d="M4.5 19.5l6.8-6.8"/><path d="M9.8 11.2l3 3"/><path d="M11.5 9.5l2.5-2.5a1.6 1.6 0 0 1 2.2 2.2l-2.5 2.5"/></svg>',
-    football: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><polygon points="12 8.2 15.4 10.7 14.1 14.7 9.9 14.7 8.6 10.7" fill="currentColor" fill-opacity=".35"/><path d="M12 3v5.2M20.5 9.2l-5.1 1.5M17.3 19.6l-3.2-4.9M6.7 19.6l3.2-4.9M3.5 9.2l5.1 1.5"/></svg>',
-    basketball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><path d="M3 12h18"/><path d="M12 3v18"/><path d="M5.6 5.6a12.5 12.5 0 0 1 0 12.8"/><path d="M18.4 5.6a12.5 12.5 0 0 0 0 12.8"/></svg>',
-    hockey: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4L9.2 17.5a2.2 2.2 0 0 1-1.9 1H5.5a1.5 1.5 0 0 1-1.5-1.5v-.5a1.5 1.5 0 0 1 1.5-1.5h1.2L15 4"/><ellipse cx="17.5" cy="18.2" rx="3.2" ry="1.6" fill="currentColor" fill-opacity=".28"/></svg>',
-    tennis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".15"/><path d="M5.6 5.6a9.5 9.5 0 0 1 0 12.8"/><path d="M18.4 5.6a9.5 9.5 0 0 0 0 12.8"/></svg>',
-    boxing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16v4h10v-4"/><path d="M6.5 16C4.8 14.6 4 12.3 4.3 9.7 4.7 6.5 7.4 4.5 11.5 4.5c4.3 0 7.5 1.8 8.1 5 .4 2.2-.4 4.5-2.1 6.5H6.5z" fill="currentColor" fill-opacity=".16"/><path d="M15.5 7.2h2.2a1.8 1.8 0 0 1 0 3.6h-2.2"/><path d="M9.5 16v4M14.5 16v4"/></svg>'
+    cricket: '🏏',
+    football: '⚽',
+    basketball: '🏀',
+    hockey: '🏑',
+    tennis: '🎾',
+    boxing: '🥊'
   };
-  if(svgs[key]) return svgs[key];
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" fill="currentColor" fill-opacity=".15"/><path d="M12 8v8M8 12h8"/></svg>';
+  return map[key] || ico || '🏅';
 }
 
 function getMatchDayBucket(m){
@@ -1461,11 +1431,7 @@ function renderSportFilterBar(sourceList){
     circle.className = 'sport-circle';
     const glyph = document.createElement('span');
     glyph.className = 'sport-circle-glyph' + (key === 'all' ? ' wall-text' : '');
-    if(key === 'all'){
-      glyph.textContent = getSportCircleGlyph(key, ico);
-    }else{
-      glyph.innerHTML = getSportCircleGlyph(key, ico);
-    }
+    glyph.textContent = getSportCircleGlyph(key, ico);
     circle.appendChild(glyph);
     const lbl = document.createElement('span');
     lbl.className = 'sport-label';
