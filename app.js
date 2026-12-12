@@ -283,9 +283,6 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 
 /* EVENTS MATCH CARDS - ENHANCED DARK MODE + LIVE BADGE & PULSING DOT */
 #matchesSection{display:none;padding:10px 10px 6px}
-.matches-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding:0 2px;flex-wrap:nowrap}
-.matches-head strong{font-size:13px;letter-spacing:.75px;color:#E2E8F0;font-weight:800;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex-shrink:0;border:none!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
-.matches-head > span{background:linear-gradient(145deg,#161D28,#11161E);color:#B8C4D6;border:1px solid #263140;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
 #matchesGrid{display:grid;grid-template-columns:1fr;gap:10px}
 .match-card{
   background:linear-gradient(165deg,#141A23 0%,#0F131A 100%);
@@ -300,22 +297,6 @@ body.search-open #searchCountBar{padding:4px 12px 2px!important;margin:0!importa
 .match-card.is-live{
   border-color:#222B38;
   background:linear-gradient(165deg,#141A23 0%,#0F131A 100%);
-}
-.matches-head .head-live-dot{
-  width:6.5px!important;
-  height:6.5px!important;
-  min-width:6.5px!important;
-  max-width:6.5px!important;
-  min-height:6.5px!important;
-  max-height:6.5px!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:999px!important;
-  background:#FF5A5F!important;
-  display:inline-block!important;
-  flex-shrink:0!important;
-  animation:liveDotPulse 1.5s infinite!important;
-  will-change:transform,box-shadow!important;
 }
 .match-card:active{transform:scale(.99)}
 .match-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;min-width:0}
@@ -683,7 +664,6 @@ body.view-compact .card p{font-size:12px;text-align:left;-webkit-line-clamp:1}
     <div id="sportFilterBar"></div>
     <div id="timeFilterBar"></div>
   </div>
-  <div class="matches-head"><strong id="matchesHeadingTitle"><span class="head-live-dot"></span>ALL MATCHES</strong><span id="matchesCount"></span></div>
   <div id="matchesGrid"></div>
 </section><div id="homeEmpty"><b>No Live / Upcoming Match Right Now</b><span>Showing all channels below</span><br><button onclick="switchTab('home')">All TV</button></div><div id="featured"><div style="font-size:11px;color:#fff;font-weight:800">FEATURED LIVE</div><b id="featName"></b><br><span style="font-size:11px;color:#C8CBD6">Watch Now →</span></div><div id="grid"></div><div id="adsBanner" onclick="if(window._adLink) window.open(window._adLink,'_blank')"><img id="adsImg" src=""><small>ADVERTISEMENT</small></div><div id="loadMoreWrap"><button id="loadMoreBtn" onclick="loadMore()">Load More ↓</button></div><div id="siteFooter"></div></div></div></div>
 <div id="toast"></div>
@@ -1543,23 +1523,7 @@ function renderMatches(forceRebuild = false){
   sec.style.display=show?'block':'none';
   if(he)he.style.display='none';
 
-  const headTitle=document.getElementById('matchesHeadingTitle');
-  const sportTitle = currentSportFilter === 'all' ? 'ALL' : currentSportFilter.toUpperCase();
-  if(headTitle){
-    if(currentTimeFilter === 'upcoming'){
-      headTitle.textContent='UPCOMING ' + sportTitle + ' MATCHES';
-    }else if(currentTimeFilter === 'tomorrow'){
-      headTitle.textContent="TOMORROW'S " + sportTitle + ' MATCHES';
-    }else if(currentTimeFilter === 'today'){
-      headTitle.textContent="TODAY'S " + sportTitle + ' MATCHES';
-    }else if(currentTimeFilter === 'live'){
-      headTitle.innerHTML='<span class="head-live-dot"></span>LIVE ' + sportTitle + ' MATCHES';
-    }else{
-      headTitle.innerHTML='<span class="head-live-dot"></span>' + sportTitle + ' MATCHES';
-    }
-  }
-  const cnt=document.getElementById('matchesCount');
-  if(cnt)cnt.textContent=vis.length?(vis.length+(vis.length===1?' Match':' Matches')):'0 Matches';
+
   if(!show)return;
 
   const sig = currentTimeFilter + '|' + currentSportFilter + '|' + matchesLoading + '|' + vis.map(m => (m.name||'') + ':' + getMatchState(m) + ':' + (m.url||'') + ':' + (m.teamALogo||'') + ':' + (m.teamBLogo||'')).join('~');
