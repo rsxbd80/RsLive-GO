@@ -60,10 +60,10 @@ body{-webkit-user-select:none;user-select:none}
 #player-wrapper:fullscreen #player video,
 #player-wrapper.ios-pseudo-fs #player video{width:100vw!important;height:100dvh!important;object-fit:contain!important;background:#000!important}
 video::-webkit-media-controls{display:none!important}
-#watermark{position:absolute;bottom:52px;left:22px;right:auto;top:auto;z-index:60;color:rgba(243,246,250,.24);font-size:10.5px;font-weight:400;letter-spacing:3.2px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.45);display:none;font-family:'Outfit','Plus Jakarta Sans',sans-serif;mix-blend-mode:screen}
+#watermark{position:absolute;bottom:54px;left:22px;right:auto;top:auto;z-index:60;color:rgba(243,246,250,.24);font-size:10.5px;font-weight:400;letter-spacing:3.2px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.45);display:none;font-family:'Outfit','Plus Jakarta Sans',sans-serif;mix-blend-mode:screen}
 #watermark.show{display:block}
 #player-wrapper:fullscreen #watermark,
-#player-wrapper.ios-pseudo-fs #watermark{bottom:64px;left:28px;right:auto;top:auto;font-size:12.5px;letter-spacing:3.8px;color:rgba(243,246,250,.22)}
+#player-wrapper.ios-pseudo-fs #watermark{bottom:66px;left:28px;right:auto;top:auto;font-size:12.5px;letter-spacing:3.8px;color:rgba(243,246,250,.22)}
 
 /* ===== Fast & Clean Player Loading Animation ===== */
 #loader{position:absolute;inset:0;background:radial-gradient(circle at center,#141B24 0%,#090C10 100%);display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:99;pointer-events:none;padding:8px 0;opacity:1;visibility:visible;transition:opacity .12s ease,visibility .12s ease}
@@ -86,7 +86,7 @@ video::-webkit-media-controls{display:none!important}
 .state-content p.title{font-size:12px;font-weight:700;line-height:1.4;color:var(--text-primary)}.state-content p.sub{font-family:monospace;font-size:9px;color:var(--text-secondary);margin-top:5px;line-height:1.5}
 .retry-btn{margin-top:10px;padding:8px 18px;font-weight:800;font-size:11px;color:#090C10;background:#FF7A00!important;border:none;border-radius:999px;cursor:pointer}
 
-/* ===== Premium Player Controls & Glass Dock ===== */
+/* ===== Clean White-Icon Player Controls & Compact Volume Dot ===== */
 #controls{
   position:absolute;
   bottom:0;left:0;right:0;
@@ -95,11 +95,11 @@ video::-webkit-media-controls{display:none!important}
   align-items:center;
   gap:8px;
   padding:22px 12px calc(12px + env(safe-area-inset-bottom));
-  background:linear-gradient(0deg,rgba(9,12,16,.95) 0%,rgba(9,12,16,.65) 55%,transparent 100%);
+  background:linear-gradient(0deg,rgba(9,12,16,.95) 0%,rgba(9,12,16,.62) 58%,transparent 100%);
   opacity:0;
   visibility:hidden;
   transform:translateY(4px);
-  transition:opacity .22s ease,visibility .22s ease,transform .22s ease;
+  transition:opacity .2s ease,visibility .2s ease,transform .2s ease;
 }
 #player-wrapper.show-controls #controls{
   opacity:1;
@@ -110,102 +110,99 @@ video::-webkit-media-controls{display:none!important}
   background:rgba(20,26,34,.82)!important;
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.12)!important;
-  color:var(--text-primary)!important;
-  width:38px!important;
-  height:38px!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:#F3F6FA!important;
+  width:36px!important;
+  height:36px!important;
   border-radius:50%;
   cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
   flex-shrink:0;
-  box-shadow:0 4px 14px rgba(0,0,0,.45);
-  transition:transform .14s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,.45);
+  transition:transform .14s ease,border-color .16s ease,background .16s ease;
 }
 #controls button:hover{
-  background:rgba(255,122,0,.18)!important;
-  border-color:rgba(255,122,0,.55)!important;
-  box-shadow:0 0 14px rgba(255,122,0,.28);
+  background:rgba(30,38,50,.95)!important;
+  border-color:rgba(255,255,255,.28)!important;
 }
 #controls button:active{
   transform:scale(.90);
-  background:rgba(255,122,0,.25)!important;
-}
-#controls #playBtn{
-  background:linear-gradient(135deg,#FF8A1E 0%,#FF6A00 100%)!important;
-  border:1px solid rgba(255,255,255,.25)!important;
-  color:#090C10!important;
-  box-shadow:0 4px 16px rgba(255,122,0,.42);
-}
-#controls #playBtn:hover{
-  transform:scale(1.05);
-  box-shadow:0 6px 20px rgba(255,122,0,.55);
-}
-#controls #playBtn:active{
-  transform:scale(.92);
+  background:rgba(38,48,62,.98)!important;
 }
 #controls .ctrl-ico{
-  width:18px!important;
-  height:18px!important;
+  width:17px!important;
+  height:17px!important;
   fill:none;
-  stroke:var(--text-primary);
+  stroke:#F3F6FA;
   stroke-width:2;
   stroke-linecap:round;
   stroke-linejoin:round;
-  transition:stroke .16s ease,transform .16s ease;
 }
 #controls .ctrl-ico-fill{
-  width:17px!important;
-  height:17px!important;
-  fill:#090C10;
+  width:16px!important;
+  height:16px!important;
+  fill:#F3F6FA;
   stroke:none;
-}
-#controls button:hover .ctrl-ico{
-  stroke:#FF9E44;
 }
 #controls #pipBtn.pip-active,
 #controls #settingsBtn.menu-open{
-  background:rgba(255,122,0,.2)!important;
-  border-color:#FF7A00!important;
-  box-shadow:0 0 14px rgba(255,122,0,.35);
+  background:rgba(255,255,255,.16)!important;
+  border-color:rgba(255,255,255,.45)!important;
 }
-#controls #pipBtn.pip-active .ctrl-ico,
-#controls #settingsBtn.menu-open .ctrl-ico{
-  stroke:#FF7A00!important;
+
+.vol-wrap{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
 }
-#seek{
+#volSlider{
   -webkit-appearance:none;
   appearance:none;
-  flex:1;
-  height:5px;
-  background:rgba(243,246,250,.22);
+  width:68px;
+  height:3px;
   border-radius:999px;
   outline:none;
-  min-width:0;
   cursor:pointer;
-  transition:height .15s ease;
+  background:linear-gradient(to right,#F3F6FA 0%,#F3F6FA var(--vol-pct,100%),rgba(243,246,250,.24) var(--vol-pct,100%),rgba(243,246,250,.24) 100%);
+  transition:width .16s ease;
 }
-#seek:hover{
-  height:6px;
-}
-#seek::-webkit-slider-thumb{
+#volSlider::-webkit-slider-thumb{
   -webkit-appearance:none;
-  width:13px;
-  height:13px;
+  appearance:none;
+  width:9px;
+  height:9px;
   border-radius:50%;
-  background:#FF7A00;
-  border:2px solid #FFFFFF;
-  box-shadow:0 0 10px rgba(255,122,0,.85);
+  background:#FFFFFF;
+  box-shadow:0 0 6px rgba(0,0,0,.75);
   cursor:pointer;
-  transition:transform .15s ease;
+  transition:transform .14s ease;
 }
-#seek::-webkit-slider-thumb:hover{
-  transform:scale(1.18);
+#volSlider::-webkit-slider-thumb:hover{
+  transform:scale(1.22);
+}
+#volSlider::-moz-range-thumb{
+  width:9px;
+  height:9px;
+  border:none;
+  border-radius:50%;
+  background:#FFFFFF;
+  box-shadow:0 0 6px rgba(0,0,0,.75);
+  cursor:pointer;
+}
+@media(min-width:640px){
+  #volSlider{width:84px;}
+}
+
+.ctrl-spacer{
+  flex:1;
+  min-width:4px;
 }
 
 /* ===== Quality Menu Inside Player + Scrollable ===== */
-#qualityMenu{position:absolute;bottom:58px;right:12px;z-index:85;display:none;background:rgba(17,22,29,.97);backdrop-filter:blur(12px);border:1px solid var(--border-strong);border-radius:14px;padding:6px;width:172px;max-height:calc(100% - 66px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 12px 32px rgba(0,0,0,.8)}
+#qualityMenu{position:absolute;bottom:56px;right:12px;z-index:85;display:none;background:rgba(17,22,29,.97);backdrop-filter:blur(12px);border:1px solid var(--border-strong);border-radius:14px;padding:6px;width:172px;max-height:calc(100% - 64px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 12px 32px rgba(0,0,0,.8)}
 #qualityMenu::-webkit-scrollbar{width:3px}
 #qualityMenu::-webkit-scrollbar-thumb{background:#FF7A00;border-radius:99px}
 #qualityMenu.show{display:block}
@@ -220,7 +217,7 @@ video::-webkit-media-controls{display:none!important}
 #qualityMenu button .q-tick{font-size:11px;color:#FF7A00!important;font-weight:800;opacity:0}
 #qualityMenu button.sel .q-tick{opacity:1}
 #player-wrapper:fullscreen #qualityMenu,
-#player-wrapper.ios-pseudo-fs #qualityMenu{bottom:68px;right:16px;width:188px;max-height:260px}
+#player-wrapper.ios-pseudo-fs #qualityMenu{bottom:66px;right:16px;width:188px;max-height:260px}
 
 .suggest{display:block!important;visibility:visible!important;opacity:1!important;margin:16px 0 0;width:100%;overflow:hidden}
 .suggest-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 12px;min-width:0}
@@ -298,6 +295,7 @@ video::-webkit-media-controls{display:none!important}
 .sug-card:focus-visible,
 .srv-card:focus-visible,
 #controls button:focus-visible,
+#volSlider:focus-visible,
 #qualityMenu button:focus-visible,
 .suggest-head a:focus-visible,
 .retry-btn:focus-visible{
@@ -309,7 +307,7 @@ video::-webkit-media-controls{display:none!important}
 }
 #controls button.tv-focus,
 #controls button:focus-visible{
-  background:#FF7A00!important;
+  background:#FFFFFF!important;
   color:#090C10!important;
   border-color:#FFFFFF!important;
 }
@@ -323,8 +321,9 @@ video::-webkit-media-controls{display:none!important}
 }
 @media (pointer:coarse) and (min-width:900px), (min-width:1280px){
   html{font-size:17px}
-  #controls button{width:46px!important;height:46px!important}
-  #controls .ctrl-ico,#controls .ctrl-ico-fill{width:21px!important;height:21px!important}
+  #controls button{width:44px!important;height:44px!important}
+  #controls .ctrl-ico,#controls .ctrl-ico-fill{width:20px!important;height:20px!important}
+  #volSlider{width:92px;}
 }
 </style>
 </head>
@@ -332,7 +331,6 @@ video::-webkit-media-controls{display:none!important}
 <div class="topbar"><div class="brand" onclick="goHome()"><div class="brand-text"><div class="pg">RS <i>LIVE</i> GO</div><div class="tag">LIVE TV • BANGLADESH</div></div></div><div class="divider"></div><div class="ch-info"><div id="chName">Rs Live Go</div><div id="chSub">● <b>Now Playing</b> • HD Live</div></div><div class="drm-badge" id="drmBadge">🔒 DRM</div><div class="live-pill"><i></i> LIVE</div></div>
 <div class="main-layout"><div class="player-col"><div id="player-wrapper"><div id="loader"><div class="tuner"><div class="loader-ring-wrap"><div class="loader-glow"></div><div class="loader-ring"></div><div class="loader-play-core"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z"/></svg></div></div><div class="brand-name"><b>RS</b> <i>LIVE</i> <b>GO</b></div><div class="dots"><span></span><span></span><span></span></div><div class="status-line" id="status-line">INSTANT PLAY</div></div></div><div id="player"></div><div id="watermark">Rs Live Go</div><div id="qualityMenu"><div class="q-head">VIDEO QUALITY</div><div id="qList"></div></div>
 
-<!-- ===== Updated Premium Control Bar & Icons ===== -->
 <div id="controls">
   <button id="playBtn" title="Play / Pause" aria-label="Play or Pause">
     <svg id="playIconSvg" class="ctrl-ico-fill" viewBox="0 0 24 24">
@@ -344,21 +342,24 @@ video::-webkit-media-controls{display:none!important}
     </svg>
   </button>
 
-  <button id="muteBtn" title="Mute / Unmute" aria-label="Mute or Unmute">
-    <svg class="ctrl-ico" viewBox="0 0 24 24">
-      <path d="M11 5.5L6.5 9H3.5A1.5 1.5 0 0 0 2 10.5v3A1.5 1.5 0 0 0 3.5 15h3l4.5 3.5V5.5z"/>
-      <g id="muteWave">
-        <path d="M15.2 8.8a4.5 4.5 0 0 1 0 6.4"/>
-        <path d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
-      </g>
-      <g id="muteCross" style="display:none">
-        <line x1="21.5" y1="9.5" x2="16.5" y2="14.5"/>
-        <line x1="16.5" y1="9.5" x2="21.5" y2="14.5"/>
-      </g>
-    </svg>
-  </button>
+  <div class="vol-wrap">
+    <button id="muteBtn" title="Mute / Unmute" aria-label="Mute or Unmute">
+      <svg class="ctrl-ico" viewBox="0 0 24 24">
+        <path d="M11 5.5L6.5 9H3.5A1.5 1.5 0 0 0 2 10.5v3A1.5 1.5 0 0 0 3.5 15h3l4.5 3.5V5.5z"/>
+        <g id="muteWave">
+          <path d="M15.2 8.8a4.5 4.5 0 0 1 0 6.4"/>
+          <path d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+        </g>
+        <g id="muteCross" style="display:none">
+          <line x1="21.5" y1="9.5" x2="16.5" y2="14.5"/>
+          <line x1="16.5" y1="9.5" x2="21.5" y2="14.5"/>
+        </g>
+      </svg>
+    </button>
+    <input type="range" id="volSlider" value="100" min="0" max="100" aria-label="Volume">
+  </div>
 
-  <input type="range" id="seek" value="0" min="0" max="100" aria-label="Seek">
+  <div class="ctrl-spacer"></div>
 
   <button id="pipBtn" title="Picture-in-Picture" aria-label="Picture in Picture">
     <svg class="ctrl-ico" viewBox="0 0 24 24">
@@ -408,7 +409,7 @@ const _E={
   logo:_u("aHR0cHM6Ly9pLnBvc3RpbmcuY2MvVDFwdzlWMDIvZmlsZS0wMDAwMDAwMDUzMGM4MjBhODIwNzYxMjIwNWI0YjA0Zi5wbmc="),
   px:[
     _u("aHR0cHM6Ly9zdHJlYW0tdGhyb3VnaC1zcGFyay5sb3ZhYmxlLmFwcC9hcGkvcHJveHk/dT0="),
-    _u("aHR0cHM6Ly9hcGkuYWxsb3JpZ2lucy53a4vcmF3P3VybD0="),
+    _u("aHR0cHM6Ly9hcGkuYWxsb3JpZ2lucy53aW4vcmF3P3VybD0="),
     _u("aHR0cHM6Ly9hcGkuY29kZXRhYnMuY29tL3YxL3Byb3h5P3F1ZXN0PQ=="),
     _u("aHR0cHM6Ly9jb3JzcHJveHkuaW8vP3VybD0=")
   ]
@@ -563,12 +564,37 @@ let currentName='';let currentGroup='';
 try{if(chNameParam){currentName=chNameParam;document.getElementById('chName').textContent=chNameParam;document.getElementById('chName2').textContent=chNameParam;document.title=chNameParam+' - Rs Live Go';}}catch(e){}
 try{if(groupParam)currentGroup=groupParam;}catch(e){}
 showDrmBadge();
-const loaderEl=document.getElementById('loader');const statusEl=document.getElementById('status-line');const wrapper=document.getElementById('player-wrapper');const playBtn=document.getElementById('playBtn');const fsBtn=document.getElementById('fsBtn');if(FS_PARAM==='0'&&fsBtn)fsBtn.style.display='none';const muteBtnEl=document.getElementById('muteBtn');const pipBtnEl=document.getElementById('pipBtn');const settingsBtnEl=document.getElementById('settingsBtn');
+const loaderEl=document.getElementById('loader');const statusEl=document.getElementById('status-line');const wrapper=document.getElementById('player-wrapper');const playBtn=document.getElementById('playBtn');const fsBtn=document.getElementById('fsBtn');if(FS_PARAM==='0'&&fsBtn)fsBtn.style.display='none';const muteBtnEl=document.getElementById('muteBtn');const volSliderEl=document.getElementById('volSlider');const pipBtnEl=document.getElementById('pipBtn');const settingsBtnEl=document.getElementById('settingsBtn');
+let lastVolumeLevel=1.0;
+try{
+  var savedVol=parseFloat(localStorage.getItem('rslive_volume')||'1');
+  if(!isNaN(savedVol) && savedVol>=0 && savedVol<=1){
+    lastVolumeLevel = savedVol > 0 ? savedVol : 1.0;
+  }
+}catch(e){}
+
+const DEFAULT_LOADER_HTML='<div class="tuner"><div class="loader-ring-wrap"><div class="loader-glow"></div><div class="loader-ring"></div><div class="loader-play-core"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z"/></svg></div></div><div class="brand-name"><b>RS</b> <i>LIVE</i> <b>GO</b></div><div class="dots"><span></span><span></span><span></span></div><div class="status-line" id="status-line">INSTANT PLAY</div></div>';
 const statusMessages=['INSTANT PLAY','CONNECTING','FAST STREAM'];let statusIdx=0;
-let statusTimer=setInterval(function(){if(loaderEl.classList.contains('hide-now') || countdownSec>0)return;statusIdx=(statusIdx+1)%statusMessages.length;if(statusEl)statusEl.textContent=statusMessages[statusIdx];},1100);
-function showLoader(){loaderEl.classList.remove('hide-now')}
+function ensureStatusTimer(){
+  if(statusTimer) return;
+  statusTimer=setInterval(function(){
+    if(loaderEl.classList.contains('hide-now') || countdownSec>0)return;
+    statusIdx=(statusIdx+1)%statusMessages.length;
+    var curStatus=document.getElementById('status-line')||statusEl;
+    if(curStatus)curStatus.textContent=statusMessages[statusIdx];
+  },1100);
+}
+let statusTimer=null;
+ensureStatusTimer();
+function showLoader(){
+  if(!loaderEl.querySelector('.tuner')){
+    loaderEl.innerHTML=DEFAULT_LOADER_HTML;
+    ensureStatusTimer();
+  }
+  loaderEl.classList.remove('hide-now');
+}
 function hideLoader(){loaderEl.classList.add('hide-now')}
-function showState(html){clearInterval(statusTimer);loaderEl.innerHTML=html;showLoader();}
+function showState(html){if(statusTimer){clearInterval(statusTimer);statusTimer=null;}loaderEl.innerHTML=html;loaderEl.classList.remove('hide-now');}
 function brandBlock(){return '<div class="brand-name"><b>RS</b> <i>LIVE</i> <b>GO</b></div>';}
 let wakeLock=null;let wakeLockWanted=false;
 async function requestWakeLock(){wakeLockWanted=true;if(!('wakeLock' in navigator))return;if(wakeLock)return;if(document.visibilityState!=='visible')return;try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null});}catch(e){wakeLock=null}}
@@ -634,7 +660,7 @@ if(IS_IOS){
     try{if(document.webkitExitFullscreen)await document.webkitExitFullscreen();}catch(e){}
     try{if(document.exitFullscreen)await document.exitFullscreen();}catch(e){}
   }else{
-    try{v.muted=false;v.volume=1.0;updateMuteUI(v);v.play().catch(()=>{});}catch(e){}
+    try{v.muted=false;v.volume=lastVolumeLevel>0?lastVolumeLevel:1.0;updateMuteUI(v);v.play().catch(()=>{});}catch(e){}
     var triedNative=false;
     try{
       if(typeof v.webkitEnterFullscreen==='function'){
@@ -883,7 +909,8 @@ function getCategory(name,group){var t=(String(name||'')+' '+String(group||'')).
 function shuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}return arr;}
 const CONFIG_URL=_E.cfg;
 const DEFAULT_LOGO=_E.logo;
-function parseM3U(text,srcUrl){var lines=text.split("\n");var out=[];var cur=null;for(var i=0;i<lines.length;i++){var line=lines[i].trim();if(line.indexOf("#EXTINF")===0){var nm=line.split(",").pop().trim();var lm=line.match(/tvg-logo="([^"]+)"/);var gm=line.match(/group-title="([^"]+)"/);cur={name:nm,logo:lm?lm[1]:"",group:gm?gm[1]:"General",src:srcUrl.includes('Tapmad')?'Tapmad':srcUrl.includes('Ayna')?'AynaOTT':srcUrl.includes('jago')?'JagoBD':'Bangladesh'};}else if(line.indexOf("http")===0&&cur){cur.url=line;if(cur.name&&cur.url)out.push(cur);cur=null;}if(out.length>400) break;}return out;}
+function parseM3U(text,srcUrl){var lines=text.split("
+");var out=[];var cur=null;for(var i=0;i<lines.length;i++){var line=lines[i].trim();if(line.indexOf("#EXTINF")===0){var nm=line.split(",").pop().trim();var lm=line.match(/tvg-logo="([^"]+)"/);var gm=line.match(/group-title="([^"]+)"/);cur={name:nm,logo:lm?lm[1]:"",group:gm?gm[1]:"General",src:srcUrl.includes('Tapmad')?'Tapmad':srcUrl.includes('Ayna')?'AynaOTT':srcUrl.includes('jago')?'JagoBD':'Bangladesh'};}else if(line.indexOf("http")===0&&cur){cur.url=line;if(cur.name&&cur.url)out.push(cur);cur=null;}if(out.length>400) break;}return out;}
 
 /* ===== Smart Server 1, Server 2, Server 3 + Fast Failover + Manual Lock ===== */
 let matchServerList=[];
@@ -978,6 +1005,8 @@ function applyServerItem(item,idx,isManual){
   playbackStartedForCurrent=false;
   currentServerIdx=idx;
   streamSource=item.url;
+  availableHeights=[];
+  renderQualityList();
   DRM_TYPE=String(item.drm||'').toLowerCase();
   DRM_LICENSE=String(item.license||'');
   DRM_KEYID=String(item.keyId||'');
@@ -1006,8 +1035,8 @@ function triggerNextServerAuto(){
 
 function updateCountdownText(){
   var nextItem=(matchServerList && currentServerIdx>=0 && currentServerIdx<matchServerList.length-1) ? matchServerList[currentServerIdx+1] : null;
-  if(statusEl && countdownSec>0 && nextItem){
-    statusEl.textContent='SWITCHING TO '+nextItem.serverLabel.toUpperCase()+' IN '+countdownSec+'S';
+  var _st=document.getElementById('status-line')||statusEl;if(_st && countdownSec>0 && nextItem){
+    _st.textContent='SWITCHING TO '+nextItem.serverLabel.toUpperCase()+' IN '+countdownSec+'S';
   }
   var subs=document.querySelectorAll('#suggestGrid.server-mode .srv-sub');
   subs.forEach(function(el,i){
@@ -1182,23 +1211,68 @@ async function loadSuggestions(){
   }catch(e){}
 }
 
-/* ===== Fast Player Engine (Sound On + Instant Start + Suggest Always Visible) ===== */
+/* ===== Fast Player Engine (Volume Slider + Sound On + Instant Start + Suggest Always Visible) ===== */
+function syncVolumeSliderUI(v){
+  var pct=100;
+  if(v){
+    pct = v.muted ? 0 : Math.round(Math.max(0, Math.min(1, v.volume)) * 100);
+  }else if(volSliderEl){
+    pct = parseInt(volSliderEl.value || '100', 10);
+  }
+  if(volSliderEl){
+    volSliderEl.value = String(pct);
+    volSliderEl.style.setProperty('--vol-pct', pct + '%');
+  }
+}
+
+function applyVolumePercent(pct, v){
+  var target = v || getVideoEl();
+  var clamped = Math.max(0, Math.min(100, parseInt(pct, 10) || 0));
+  var volFloat = clamped / 100;
+  if(volFloat > 0){
+    lastVolumeLevel = volFloat;
+    try{localStorage.setItem('rslive_volume', String(volFloat));}catch(e){}
+  }
+  if(target){
+    try{
+      target.volume = volFloat;
+      target.muted = (clamped === 0);
+      target.defaultMuted = (clamped === 0);
+      if(clamped > 0 && typeof target.removeAttribute === 'function'){
+        target.removeAttribute('muted');
+      }
+    }catch(e){}
+    updateMuteUI(target);
+  }else{
+    if(volSliderEl){
+      volSliderEl.value = String(clamped);
+      volSliderEl.style.setProperty('--vol-pct', clamped + '%');
+    }
+    var wv=document.getElementById('muteWave');
+    var cr=document.getElementById('muteCross');
+    if(wv) wv.style.display = clamped === 0 ? 'none' : 'block';
+    if(cr) cr.style.display = clamped === 0 ? 'block' : 'none';
+  }
+}
+
 function enableSound(v){
   if(!v) return;
+  var targetVol = lastVolumeLevel > 0 ? lastVolumeLevel : 1.0;
   try{
     v.muted=false;
     v.defaultMuted=false;
-    v.volume=1.0;
+    v.volume=targetVol;
     if(typeof v.removeAttribute==='function') v.removeAttribute('muted');
   }catch(e){}
   updateMuteUI(v);
 }
 function updateMuteUI(v){
-  var m=v?v.muted:false;
+  var isMuted = v ? (v.muted || v.volume <= 0.005) : false;
   var wv=document.getElementById('muteWave');
   var cr=document.getElementById('muteCross');
-  if(wv) wv.style.display=m?'none':'block';
-  if(cr) cr.style.display=m?'block':'none';
+  if(wv) wv.style.display=isMuted?'none':'block';
+  if(cr) cr.style.display=isMuted?'block':'none';
+  syncVolumeSliderUI(v);
 }
 function updatePlayUI(v){
   var isPlaying=!!(v && !v.paused);
@@ -1258,10 +1332,6 @@ function bindVideoEvents(v){
   v.addEventListener('playing',function(){enableSound(v);markPlaybackActive(v);});
   v.addEventListener('timeupdate',function(){
     if(v.currentTime>0.05) markPlaybackActive(v);
-    var seek=document.getElementById('seek');
-    if(seek && isFinite(v.duration) && v.duration>0){
-      seek.value=String(Math.floor((v.currentTime/v.duration)*100));
-    }
   });
   v.addEventListener('canplay',function(){
     if(v.paused && (urlParams.get('autoplay')||'1')!=='0'){
@@ -1271,7 +1341,7 @@ function bindVideoEvents(v){
     ensureSuggestVisible();
   });
   v.addEventListener('waiting',function(){
-    if(!playbackStartedForCurrent && statusEl && countdownSec<=0) statusEl.textContent='FAST BUFFER';
+    var _stW=document.getElementById('status-line')||statusEl;if(!playbackStartedForCurrent && _stW && countdownSec<=0) _stW.textContent='FAST BUFFER';
     if(!playbackStartedForCurrent) showLoader();
   });
   v.addEventListener('pause',function(){
@@ -1302,12 +1372,13 @@ function tryAutoPlay(v){
       v.play().then(function(){
         hideLoader();
         updatePlayUI(v);
+        clearUnlockSound();
         var unlockSound=function(){
+          clearUnlockSound();
           enableSound(v);
           if(v.paused) v.play().catch(function(){});
-          document.removeEventListener('touchstart',unlockSound);
-          document.removeEventListener('click',unlockSound);
         };
+        activeUnlockSound=unlockSound;
         document.addEventListener('touchstart',unlockSound,{once:true,passive:true});
         document.addEventListener('click',unlockSound,{once:true});
       }).catch(function(){
@@ -1322,7 +1393,16 @@ function showErrorState(msg){
   clearAutoFailover();
   showState('<div class="state-content">'+brandBlock()+'<div class="glyph">⚠</div><p class="title">'+(msg||'Stream offline or blocked')+'</p><p class="sub">Try another server or reload</p><button class="retry-btn" onclick="location.reload()">Retry ↻</button></div>');
 }
+let activeUnlockSound=null;
+function clearUnlockSound(){
+  if(activeUnlockSound){
+    document.removeEventListener('touchstart',activeUnlockSound);
+    document.removeEventListener('click',activeUnlockSound);
+    activeUnlockSound=null;
+  }
+}
 function destroyExistingInstances(){
+  clearUnlockSound();
   if(window._hls){try{window._hls.destroy();}catch(e){}window._hls=null;}
   if(window._shaka){try{window._shaka.destroy();}catch(e){}window._shaka=null;}
 }
@@ -1334,7 +1414,7 @@ async function startPlayer(){
     return;
   }
   showLoader();
-  if(statusEl && countdownSec<=0) statusEl.textContent='INSTANT PLAY';
+  var _stI=document.getElementById('status-line')||statusEl;if(_stI && countdownSec<=0) _stI.textContent='INSTANT PLAY';
   var container=document.getElementById('player');
   container.innerHTML='';
   var video=document.createElement('video');
@@ -1345,7 +1425,7 @@ async function startPlayer(){
   video.playsInline=true;
   video.preload='auto';
   video.muted=false;
-  video.volume=1.0;
+  video.volume=lastVolumeLevel>0?lastVolumeLevel:1.0;
   const AUTOPLAY_ON=(urlParams.get('autoplay')||'1')!=='0';
   video.autoplay=AUTOPLAY_ON;
   container.appendChild(video);
@@ -1484,11 +1564,34 @@ playBtn.addEventListener('click',function(e){
 muteBtnEl.addEventListener('click',function(e){
   e.stopPropagation();
   var v=getVideoEl();if(!v)return;
-  v.muted=!v.muted;
-  if(!v.muted) v.volume=1.0;
+  if(v.muted || v.volume <= 0.005){
+    var restoreVol = lastVolumeLevel > 0.05 ? lastVolumeLevel : 1.0;
+    v.muted = false;
+    v.volume = restoreVol;
+  }else{
+    if(v.volume > 0.005) lastVolumeLevel = v.volume;
+    v.muted = true;
+  }
   updateMuteUI(v);
   showControls();
 });
+if(volSliderEl){
+  volSliderEl.addEventListener('click',function(e){e.stopPropagation();showControls();});
+  volSliderEl.addEventListener('touchstart',function(e){e.stopPropagation();clearTimeout(hideCtrlTimer);},{passive:true});
+  volSliderEl.addEventListener('input',function(e){
+    e.stopPropagation();
+    applyVolumePercent(e.target.value, getVideoEl());
+    showControls();
+  });
+  volSliderEl.addEventListener('change',function(e){
+    e.stopPropagation();
+    applyVolumePercent(e.target.value, getVideoEl());
+    showControls();
+  });
+  var initPct = Math.round((lastVolumeLevel || 1.0) * 100);
+  volSliderEl.value = String(initPct);
+  volSliderEl.style.setProperty('--vol-pct', initPct + '%');
+}
 if(pipBtnEl){
   pipBtnEl.addEventListener('click',function(e){
     e.stopPropagation();
@@ -1501,13 +1604,6 @@ fsBtn.addEventListener('click',function(e){
   toggleFullscreen();
 });
 
-document.getElementById('seek').addEventListener('input',function(e){
-  var v=getVideoEl();
-  if(v && isFinite(v.duration) && v.duration>0){
-    v.currentTime=(parseFloat(e.target.value)/100)*v.duration;
-  }
-});
-
 loadSuggestions();
 startPlayer();
 
@@ -1517,11 +1613,11 @@ startPlayer();
   if(isTV) document.documentElement.classList.add('is-smart-tv');
 
   function setFocusableAttrs(){
-    var selectors = ['.brand', '#viewAllLink', '#controls button', '.srv-card', '.sug-card', '#qualityMenu button', '.retry-btn'];
+    var selectors = ['.brand', '#viewAllLink', '#controls button', '#volSlider', '.srv-card', '.sug-card', '#qualityMenu button', '.retry-btn'];
     selectors.forEach(function(sel){
       document.querySelectorAll(sel).forEach(function(el){
         if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
-        if(!el.hasAttribute('role')) el.setAttribute('role', 'button');
+        if(!el.hasAttribute('role') && el.tagName !== 'INPUT') el.setAttribute('role', 'button');
       });
     });
   }
@@ -1596,6 +1692,14 @@ startPlayer();
       showControls();
     }
 
+    if(document.activeElement === volSliderEl && (key === 'ArrowLeft' || key === 'ArrowRight' || code === 37 || code === 39)){
+      e.preventDefault();
+      var curPct = parseInt(volSliderEl.value || '100', 10);
+      var delta = (key === 'ArrowRight' || code === 39) ? 10 : -10;
+      applyVolumePercent(curPct + delta, v);
+      return;
+    }
+
     if(key === 'ArrowLeft' || code === 37){ e.preventDefault(); moveSpatialFocus('left'); return; }
     if(key === 'ArrowRight' || code === 39){ e.preventDefault(); moveSpatialFocus('right'); return; }
     if(key === 'ArrowUp' || code === 38){ e.preventDefault(); moveSpatialFocus('up'); return; }
@@ -1665,4 +1769,4 @@ startPlayer();
 })();
 </script>
 </body>
-    </html>
+</html>
