@@ -64,9 +64,9 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
 .logo-text .name i{font-style:normal;color:var(--accent)!important;font-weight:800;letter-spacing:.5px}
 .logo-text .tag{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:8.5px;letter-spacing:2.6px;color:var(--text-secondary)!important;font-weight:700;margin-top:4px;white-space:nowrap;text-transform:uppercase}
 .top-actions{margin-left:auto;display:flex;gap:7px;flex-shrink:0}
-.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-elev);color:var(--text-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid #242E3C;background:linear-gradient(165deg,#151C26 0%,#0F141C 100%);color:var(--text-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .icon-btn:active{transform:scale(.94);background:var(--bg-card-2)}
-.icon-btn svg{width:20px;height:20px;fill:none;stroke:var(--text-primary);stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn svg{width:19px;height:19px;fill:none;stroke:#E2E8F0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 /* Notification Bell Button & Badge - Clean White Style */
 #headerBellBtn.has-notis{
@@ -145,47 +145,62 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
   align-items:center;
   justify-content:center;
   position:relative;
-  border:2px solid #2A323E;
-  background:#1A2029;
-  box-shadow:inset 0 2px 5px rgba(0,0,0,.45);
+  border:1.5px solid #2A3444;
+  background:linear-gradient(155deg,#1A222E 0%,#10151D 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px rgba(0,0,0,.38);
 }
 .sport-icon-item[data-sport="all"] .sport-circle{
-  background:radial-gradient(circle at 35% 30%, #F2B84B 0%, #D99226 100%);
-  border-color:#E8A838;
+  background:linear-gradient(155deg,#2B2118 0%,#16120E 100%);
+  border-color:rgba(255,122,0,.45);
+  color:#FF9A3C;
 }
 .sport-icon-item[data-sport="cricket"] .sport-circle{
-  background:radial-gradient(circle at 35% 30%, #3A475C 0%, #242D3B 100%);
-  border-color:#354154;
+  background:linear-gradient(155deg,#1B2838 0%,#111822 100%);
+  border-color:#2D3E54;
+  color:#7DD3FC;
 }
 .sport-icon-item[data-sport="football"] .sport-circle{
-  background:radial-gradient(circle at 35% 30%, #63857B 0%, #456159 100%);
-  border-color:#5A7A71;
+  background:linear-gradient(155deg,#182D26 0%,#0F1C18 100%);
+  border-color:#284A3F;
+  color:#6EE7B7;
 }
 .sport-icon-item[data-sport="basketball"] .sport-circle{
-  background:radial-gradient(circle at 35% 30%, #2C415E 0%, #1B293D 100%);
-  border-color:#2C415E;
+  background:linear-gradient(155deg,#2B1E18 0%,#18120F 100%);
+  border-color:#4A3227;
+  color:#FDBA74;
 }
 .sport-icon-item[data-sport="hockey"] .sport-circle{
-  background:radial-gradient(circle at 35% 30%, #3F4754 0%, #282E38 100%);
-  border-color:#3C4452;
+  background:linear-gradient(155deg,#1E2433 0%,#121620 100%);
+  border-color:#333D54;
+  color:#A5B4FC;
 }
 .sport-icon-item[data-sport="tennis"] .sport-circle{
-  background:radial-gradient(circle at 35% 30%, #1F5B73 0%, #133B4B 100%);
-  border-color:#236580;
+  background:linear-gradient(155deg,#172B2E 0%,#0E1A1C 100%);
+  border-color:#26494E;
+  color:#67E8F9;
 }
 .sport-icon-item[data-sport="boxing"] .sport-circle{
-  background:radial-gradient(circle at 35% 30%, #A96C38 0%, #7C4B22 100%);
-  border-color:#9C6130;
+  background:linear-gradient(155deg,#2E1B20 0%,#1A1013 100%);
+  border-color:#4F2C35;
+  color:#FDA4AF;
 }
-
 .sport-icon-item.active .sport-circle{
-  border:2.5px solid var(--accent);
-  box-shadow:0 0 0 2px rgba(255,122,0,.22),0 6px 14px rgba(0,0,0,.45);
+  border:2px solid var(--accent);
+  background:linear-gradient(155deg,#2B1E12 0%,#14100C 100%);
+  color:#FF9A3C;
+  box-shadow:0 0 0 3px rgba(255,122,0,.18),0 8px 18px rgba(0,0,0,.5);
 }
 .sport-circle-glyph{
-  font-size:23px;
-  line-height:1;
-  filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+}
+.sport-circle-glyph svg{
+  width:22px;
+  height:22px;
+  display:block;
 }
 .sport-label{
   font-size:11.5px;
@@ -1365,17 +1380,17 @@ async function loadMatches(force=false){
 let currentSportFilter = 'all';
 let currentTimeFilter = 'all';
 
-function getSportCircleGlyph(key, ico){
-  const map = {
-    all: '👟',
-    cricket: '🏏',
-    football: '⚽',
-    basketball: '🏀',
-    hockey: '🏑',
-    tennis: '🎾',
-    boxing: '🥊'
+function getSportCircleSvg(key){
+  const icons = {
+    all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/></svg>',
+    cricket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 9.5L4.5 19.5"/><path d="M13 6l5 5-3 3-5-5z"/><circle cx="18.5" cy="5.5" r="2.2"/></svg>',
+    football: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="12 7.5 15.8 10.3 14.3 14.8 9.7 14.8 8.2 10.3"/><path d="M12 3v4.5M20.5 9.5l-4.7.8M17.5 19.8l-3.2-5M6.5 19.8l3.2-5M3.5 9.5l4.7.8"/></svg>',
+    basketball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.5 3.6 3.5 9.2 0 12.8"/><path d="M18.4 5.6c-3.5 3.6-3.5 9.2 0 12.8"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>',
+    hockey: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4L9.5 17.5a3.5 3.5 0 0 1-3.1 1.8H5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2h1.6"/><circle cx="18.5" cy="18.5" r="2.2"/></svg>',
+    tennis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.3 6.2a10 10 0 0 1 0 11.6"/><path d="M18.7 6.2a10 10 0 0 0 0 11.6"/></svg>',
+    boxing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-5a5 5 0 0 0-5-5H9a4 4 0 0 0-4 4v1z"/><path d="M18 9h1.5a2.5 2.5 0 0 1 0 5H18"/><path d="M8 19v2h8v-2"/></svg>'
   };
-  return map[key] || ico || '🏅';
+  return icons[key] || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M12 13v4M8 20h8M10 17h4"/></svg>';
 }
 
 function getMatchDayBucket(m){
@@ -1425,7 +1440,7 @@ function renderSportFilterBar(sourceList){
     circle.className = 'sport-circle';
     const glyph = document.createElement('span');
     glyph.className = 'sport-circle-glyph';
-    glyph.textContent = getSportCircleGlyph(key, ico);
+    glyph.innerHTML = getSportCircleSvg(key);
     circle.appendChild(glyph);
     const lbl = document.createElement('span');
     lbl.className = 'sport-label';
@@ -1591,9 +1606,10 @@ function renderMatches(forceRebuild = false){
     const topLeft=document.createElement('div');
     topLeft.className='match-top-left';
     const sp=getSportInfo(m);
+    const spKey=sp.label.toLowerCase();
     const se=document.createElement('span');
     se.className='sport-badge';
-    se.innerHTML='<span>'+sp.ico+'</span><span>'+sp.label+'</span>';
+    se.innerHTML='<span style="display:inline-flex;align-items:center;width:13px;height:13px;color:var(--accent)">'+getSportCircleSvg(spKey).replace('width="22" height="22"','width="13" height="13"')+'</span><span>'+sp.label+'</span>';
     topLeft.appendChild(se);
     const subEventName=(m.eventTitle||'').trim();
     if(subEventName){
