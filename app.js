@@ -1126,7 +1126,14 @@ function normalizeMatch(r){
   const m={...r};
   const info=r.eventInfo||r.eventinfo||r.info||{};
   m.name=String(r.event_name||info.eventName||info.event_name||r.name||r.title||r.match||'').trim();
-  m.eventTitle=String(info.eventName||info.event_name||r.eventName||info.tournament||info.league||r.tournament||r.league||'').trim();
+  m.eventTitle=String(info.eventName||info.event_name||r.eventName||r.event||info.tournament||info.league||r.tournament||r.league||r.series||'').trim();
+  if(!m.eventTitle){
+    const rawCat=String(r.Category||r.category||r.matchType||info.category||'').trim();
+    const sep=rawCat.includes('•')?'•':(rawCat.includes('|')?'|':(rawCat.includes('-')?'-':''));
+    if(sep){
+      m.eventTitle=rawCat.split(sep).slice(1).join(sep).trim();
+    }
+  }
   if(!m.name && !m.eventTitle) return null;
   if(!m.name) m.name=m.eventTitle;
   m.teamA=String(info.teamA||r.teamA||r.team1||r.homeTeam||r.team1_name||'').trim();
