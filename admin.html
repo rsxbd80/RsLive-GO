@@ -267,9 +267,9 @@ textarea{min-height:75px;resize:vertical}
 <div class="row"><div><label>Team A Logo (Auto)</label><input id="mLogoA" placeholder="Auto আসবে..."></div><div><label>Team B Logo (Auto)</label><input id="mLogoB" placeholder="Auto আসবে..."></div></div>
 <div id="logoPreviewA" class="hint" style="display:none"></div>
 <div id="logoPreviewB" class="hint" style="display:none"></div>
-<div class="row">
-  <div><label>Sport / Category</label><input id="mCat" list="sportPresets" placeholder="Cricket"><datalist id="sportPresets"><option value="Cricket"><option value="Football"><option value="Kabaddi"><option value="Tennis"><option value="Hockey"><option value="Badminton"></datalist></div>
-  <div><label>🏆 Event / Tournament Name</label><input id="mEvent" placeholder="Ex: ICC U19 Women's / Asia Cup"></div>
+<div class="row" style="align-items:flex-end">
+  <div><label style="white-space:nowrap">Sport / Category</label><input id="mCat" list="sportPresets" placeholder="Cricket"><datalist id="sportPresets"><option value="Cricket"><option value="Football"><option value="Kabaddi"><option value="Tennis"><option value="Hockey"><option value="Badminton"></datalist></div>
+  <div><label style="white-space:nowrap">🏆 Event Name</label><input id="mEvent" placeholder="Ex: Asia Cup / BPL"></div>
 </div>
 <input id="mType" type="hidden">
 <label>📍 Venue / Stadium (Auto)</label><input id="mVenue" placeholder="Mirpur / Eden Gardens / Dubai..." oninput="autoVenue()">
