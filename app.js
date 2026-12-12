@@ -187,6 +187,15 @@ header{background:rgba(9,12,16,.96);padding:12px 12px 10px;border-bottom:1px sol
   line-height:1;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));
 }
+.sport-circle-glyph.wall-text{
+  font-family:'Outfit','Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:13.5px;
+  font-weight:900;
+  letter-spacing:.4px;
+  color:#1E1404;
+  text-shadow:0 1px 0 rgba(255,244,214,.45);
+  filter:none;
+}
 .sport-label{
   font-size:11.5px;
   font-weight:600;
@@ -1367,7 +1376,7 @@ let currentTimeFilter = 'all';
 
 function getSportCircleGlyph(key, ico){
   const map = {
-    all: '👟',
+    all: 'ALL',
     cricket: '🏏',
     football: '⚽',
     basketball: '🏀',
@@ -1424,7 +1433,7 @@ function renderSportFilterBar(sourceList){
     const circle = document.createElement('span');
     circle.className = 'sport-circle';
     const glyph = document.createElement('span');
-    glyph.className = 'sport-circle-glyph';
+    glyph.className = 'sport-circle-glyph' + (key === 'all' ? ' wall-text' : '');
     glyph.textContent = getSportCircleGlyph(key, ico);
     circle.appendChild(glyph);
     const lbl = document.createElement('span');
